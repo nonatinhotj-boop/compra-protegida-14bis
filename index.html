@@ -228,6 +228,33 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 }
 
 </style>
+<style id="cadastros-responsivos">
+/* Layout dos cadastros: largura disponível, sem alterar o zoom do navegador. */
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm),
+#modal .dialog {container-type:inline-size}
+.view-section form .formgrid, #modal .formgrid {
+  grid-template-columns: minmax(0,1fr);
+  gap:12px 16px;
+  align-items:start;
+}
+.view-section form .group, #modal .group {min-width:0}
+.view-section form .field, #modal .field {min-width:0;max-width:100%}
+.view-section form .group.full, #modal .group.full {grid-column:1/-1}
+@container (min-width:520px) {
+  .view-section form .formgrid, #modal .formgrid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@container (min-width:850px) {
+  .view-section form .formgrid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+#customerForm .actions, #modal .actions {display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@container (max-width:519px) {
+  #customerForm .actions button, #modal .actions button {flex:1 1 130px}
+}
+</style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
