@@ -495,7 +495,8 @@ function showView(view){
  if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
  const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',backup:'Backup e restauração'};
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
- if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}\n if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
+ if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}
+ if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
  if(view==='customers'&&typeof window.loadClientCompanies==='function'){window.loadClientCompanies()}
  window.scrollTo({top:0,behavior:'smooth'});
 }
