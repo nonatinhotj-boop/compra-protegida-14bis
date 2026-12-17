@@ -503,7 +503,8 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   <section class="view-section" data-section="plans" hidden>
     <div class="view-heading"><div><h2>Planos do sistema</h2><p>Conheça as modalidades disponíveis no Compra Protegida 14bis.</p></div></div>
     <div id="plansList" class="report-grid"><div class="panel">Carregando planos...</div></div>
-    <div class="notice">Os valores e recursos exibidos serão os cadastrados pela administração do sistema. A escolha de um plano nesta tela não gera cobrança nem contratação automática.</div>
+    <div class="panel" style="margin-top:14px" id="subscriptionAccountPanel"><h3>Minha assinatura</h3><div id="subscriptionCurrent" class="mini">Carregando situação da assinatura...</div><div id="subscriptionHistory" class="mini" style="margin-top:12px"></div></div>
+    <div class="notice">Os planos já estão cadastrados. A contratação, cobrança recorrente e alteração automática do plano dependem da integração com o gateway de pagamentos, que ainda não foi conectada. Nenhuma cobrança será simulada.</div>
   </section>
   <section class="panel view-section" data-section="backup" hidden>
     <div class="view-heading" style="margin-top:0"><div><h2>Backup e restauração</h2><p>Proteja seus dados e mantenha uma cópia segura das compras e reclamações.</p></div></div>
@@ -515,7 +516,22 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
     <input type="file" id="backupFile" accept="application/json,.json" hidden>
   </section>
   <section class="panel radar-section view-section" id="radarSection" data-section="radar">
-    <div class="radar-hero"><div><h3 style="margin:0 0 4px">🛡️ Radar de Proteção</h3><div class="p-meta">Pesquise alertas públicos e acompanhe reclamações sem sair desta área.</div></div><span class="status warn">Acompanhamento manual</span></div>
+    <div class="radar-hero"><div><h3 style="margin:0 0 4px">🛡️ Radar de Proteção</h3><div class="p-meta">Monitoramento periódico de avisos públicos relacionados às suas compras e termos salvos.</div></div><span class="status" id="radarAutoStatus">Preparando monitoramento</span></div>
+    <div class="panel" style="margin-top:14px">
+      <div class="radar-hero"><div><h3>Radar automático</h3><p class="mini">O sistema pesquisa notícias indexadas com filtros para fontes públicas brasileiras, cruza os resultados com seus produtos e monitoramentos e guarda os alertas nesta conta.</p></div><button class="primary" id="radarRunNow" type="button">↻ Verificar agora</button></div>
+      <div class="formgrid" style="margin-top:12px">
+        <div class="group"><label for="radarEnabled">Monitoramento automático</label><select class="field" id="radarEnabled"><option value="true">Ativado enquanto o sistema estiver aberto</option><option value="false">Pausado</option></select></div>
+        <div class="group"><label for="radarInterval">Frequência de verificação</label><select class="field" id="radarInterval"><option value="6">A cada 6 horas</option><option value="12" selected>A cada 12 horas</option><option value="24">Uma vez por dia</option></select></div>
+      </div>
+      <div class="radar-actions"><button class="secondary" id="radarSaveSettings" type="button">Salvar configuração</button><span class="mini" id="radarLastRun">Aguardando primeira verificação.</span></div>
+      <div class="report-grid" style="margin-top:12px">
+        <div class="report-card"><small>Alertas encontrados</small><div class="report-value" id="radarAlertCount">0</div></div>
+        <div class="report-card"><small>Última verificação</small><div class="report-value" id="radarRunTime" style="font-size:16px">Ainda não realizada</div></div>
+        <div class="report-card"><small>Termos monitorados</small><div class="report-value" id="radarTermCount">0</div></div>
+      </div>
+      <div id="radarAlertsList" class="intel-list"><div class="empty">Os alertas automáticos aparecerão aqui.</div></div>
+      <p class="mini">A coleta usa Google Notícias RSS com filtros para domínios públicos. O resultado é um aviso preliminar: abra sempre a fonte original e confirme se o modelo, lote e versão correspondem ao produto comprado. A verificação periódica ocorre enquanto o aplicativo estiver aberto; agendamento contínuo em segundo plano será ativado numa etapa posterior.</p>
+    </div>
     <div class="report-grid" style="margin-top:14px">
       <div class="report-card"><small>Não entrega / atraso</small><div class="report-value">23,09%</div><small>Principal problema citado no boletim Consumidor.gov.br 2025</small></div>
       <div class="report-card"><small>Atraso / dificuldade de reembolso</small><div class="report-value">19,33%</div><small>Entre os principais problemas registrados no comércio eletrônico</small></div>
@@ -636,9 +652,15 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   <section class="view-section" data-section="creditQueries" hidden>
 <div class="view-heading"><div><h2>Consultas de Crédito</h2><p>Central de consultas Serasa e SPC Brasil do Compra Protegida 14bis.</p></div></div>
 <div class="stats" style="margin-bottom:18px"><div class="stat stat-blue"><small>Minha carteira</small><strong id="creditBalance">--</strong><span>Créditos disponíveis</span><i>💳</i></div><div class="stat stat-purple"><small>Consultas realizadas</small><strong id="creditUsed">0</strong><span>Histórico desta conta</span><i>🔎</i></div><div class="stat stat-green"><small>Provedores</small><strong>2</strong><span>Serasa e SPC Brasil</span><i>🏦</i></div></div>
+<div class="report-grid" style="margin-bottom:16px">
+  <div class="report-card"><small>Créditos disponíveis</small><div class="report-value" id="creditWalletBalance">0</div></div>
+  <div class="report-card"><small>Créditos utilizados</small><div class="report-value" id="creditWalletUsed">0</div></div>
+  <div class="report-card"><small>Provedores separados</small><div class="report-value">2</div><small>Serasa · SPC Brasil</small></div>
+</div>
 <div class="panel" style="margin-bottom:18px"><h3>Nova consulta</h3><div style="padding:14px;border-radius:10px;background:#eff6ff;color:#1e40af;margin:10px 0 16px">A integração está em preparação. As consultas reais serão liberadas após contratação, recebimento das credenciais e homologação com Serasa e SPC Brasil. Nenhuma consulta ou cobrança será simulada nesta etapa.</div>
 <div class="formgrid"><div class="group"><label for="creditProvider">Órgão de proteção ao crédito</label><select class="field" id="creditProvider"><option value="serasa">Serasa Experian</option><option value="spc">SPC Brasil</option></select></div><div class="group"><label for="creditPersonType">Tipo de documento</label><select class="field" id="creditPersonType"><option value="cpf">CPF — Pessoa Física</option><option value="cnpj">CNPJ — Pessoa Jurídica</option></select></div><div class="group"><label for="creditDocument">CPF ou CNPJ</label><input class="field" id="creditDocument" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Digite o CPF" aria-describedby="creditTestHelp"><small id="creditTestHelp" class="muted">Modo de teste: digite apenas números; a máscara será aplicada automaticamente. Nenhuma consulta será enviada.</small></div></div>
 <button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed;margin-top:14px">Consultas serão liberadas após homologação</button></div>
+<div class="panel" style="margin-bottom:16px"><h3>Extrato da carteira de créditos</h3><div id="creditLedgerList" class="mini">Nenhuma movimentação registrada.</div></div>
 <div class="panel"><h3>Histórico de consultas</h3><p class="muted">As consultas realizadas, protocolos, créditos utilizados e respectivos resultados aparecerão aqui, separados por conta.</p><div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Órgão</th><th>Documento</th><th>Solicitante</th><th>Protocolo</th><th>Status</th><th>Créditos</th></tr></thead><tbody><tr><td colspan="7" class="muted">Nenhuma consulta registrada.</td></tr></tbody></table></div></div></section>
 <section class="layout view-section" data-section="purchases" hidden>
     <div class="panel">
@@ -744,6 +766,8 @@ function showView(view){
  const settingsToggle=document.getElementById('settingsNavToggle');
  if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
  const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',occurrences:'Registro de ocorrências',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',creditQueries:'Consultas de Crédito',backup:'Backup e restauração'};
+ if(view==='radar'&&typeof window.cpLoadRadar==='function')window.cpLoadRadar().catch(e=>console.warn('Radar:',e.message));
+ if((view==='plans'||view==='creditQueries')&&typeof window.cpLoadCommercial==='function')window.cpLoadCommercial().catch(e=>console.warn('Carteira/assinatura:',e.message));
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
  if(view==='occurrences'){if(typeof renderOccurrences==='function')renderOccurrences();setTimeout(()=>{const panel=document.getElementById('occurrenceFormPanel');if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});const first=document.getElementById('occurrenceType');if(first)first.focus({preventScroll:true});}},80);}
  if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}
