@@ -315,6 +315,21 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 }
 </style>
 
+<style id="cadastro-compra-integrado">
+/* Cadastro de compra integrado ao mesmo painel visual dos demais cadastros. */
+.purchase-form-area[hidden]{display:none!important}
+.purchase-form-card{width:100%;max-width:none;padding:clamp(16px,2vw,24px);margin:16px 0 0;border-radius:16px;background:linear-gradient(145deg,#121d35,#0f192e);border:1px solid #293958;box-shadow:0 10px 28px #0002;color:#e8edff}
+.purchase-form-card .dialog-head{align-items:flex-start;margin-bottom:18px}
+.purchase-form-card .dialog-head h3{margin:0 0 5px;color:#f3f6ff;font-size:22px}
+.purchase-form-card .dialog-head .mini{margin:0}
+.purchase-form-card .close{background:#20304d;color:#d8e5ff}
+.purchase-form-card .formgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 16px}
+.purchase-form-card .group label{color:#b9c6e2}
+.purchase-form-card .field{background:#0a1428;border:1px solid #30415f;color:#e8edff}
+.purchase-form-card .actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.purchase-form-card .actions button{min-width:140px;min-height:42px}
+@media(max-width:700px){.purchase-form-card .formgrid{grid-template-columns:minmax(0,1fr)}.purchase-form-card .actions{justify-content:stretch}.purchase-form-card .actions button{flex:1 1 140px}}
+</style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
@@ -632,7 +647,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 
   <div class="footer">COMPRA PROTEGIDA 14bis · Sistema em evolução · Conta individual com sincronização em nuvem.</div>
 </main>
-<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">Registrar compra</h3><button class="close" id="closeBtn">✕</button></div>
+<section class="view-section purchase-form-area" data-section="purchases" id="modal" hidden><div class="panel purchase-form-card"><div class="dialog-head"><div><h3 id="modalTitle">Registrar compra</h3><p class="mini">Preencha os dados abaixo para manter sua compra organizada e protegida.</p></div><button class="close" id="closeBtn" type="button">✕ Fechar</button></div>
 <form id="purchaseForm"><input type="hidden" id="editId"><div id="xmlImportArea" class="notice" style="margin:0 0 14px">A compra pode ser preenchida manualmente ou por arquivo XML de NF-e. <button type="button" class="secondary" id="xmlReadButton">Leitura de XML</button><input type="file" id="xmlFile" accept=".xml,text/xml,application/xml" hidden><div id="xmlReadMessage" class="mini"></div></div><div class="formgrid">
 <div class="group"><label for="product">Produto / serviço *</label><input class="field" id="product" required maxlength="90" placeholder="Ex.: Celular Samsung"></div>
 <div class="group"><label for="store">Loja / fornecedor *</label><input class="field" id="store" required maxlength="90" placeholder="Ex.: Loja Central"></div>
@@ -645,7 +660,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 <div class="group"><label for="refundStatus">Reembolso / benefício</label><select class="field" id="refundStatus"><option value="none">Não se aplica</option><option value="requested">Solicitado / pendente</option><option value="received">Recebido</option><option value="discount">Desconto concedido</option><option value="repair">Reparo coberto</option><option value="replacement">Produto substituído</option></select></div>
 <div class="group"><label for="refundAmount">Valor recuperado / solicitado (R$)</label><input class="field" id="refundAmount" type="number" min="0" step="0.01" placeholder="0,00"></div>
 <div class="group full"><label for="notes">Observações / protocolo / providências</label><textarea class="field" id="notes" rows="3" maxlength="1200" placeholder="Descreva defeitos, contatos realizados ou números de protocolo..."></textarea></div>
-</div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></div>
+</div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></section>
 <div class="modal" id="viewModal"><div class="dialog"><div class="dialog-head"><h3>Detalhes da compra</h3><button class="close" id="viewClose">✕</button></div><div id="details"></div></div></div>
 <div id="customerSwitchConfirm" role="dialog" aria-modal="true" aria-labelledby="customerSwitchConfirmTitle"><div class="confirm-card"><h3 id="customerSwitchConfirmTitle">Deseja concluir o cadastro?</h3><p>Há informações preenchidas neste cadastro. Se escolher Não, os dados não salvos serão descartados para mudar o tipo de pessoa.</p><div class="confirm-actions"><button type="button" id="customerSwitchYes">Sim</button><button type="button" id="customerSwitchNo">Não</button></div></div>
 <script>
@@ -723,8 +738,8 @@ const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'Não informado';
 const days=s=>s?Math.ceil((new Date(s+'T23:59:59')-new Date())/86400000):null;
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(items));render()};
-function openForm(item){$('purchaseForm').reset();$('editId').value=item?.id||'';$('modalTitle').textContent=item?'Editar compra':'Registrar compra';$('product').value=item?.product||'';$('store').value=item?.store||'';$('price').value=item?.price??'';$('purchaseDate').value=item?.purchaseDate||new Date().toISOString().slice(0,10);$('returnDate').value=item?.returnDate||'';$('warrantyDate').value=item?.warrantyDate||'';$('receipt').value=item?.receipt||'';$('issue').value=item?.issue||'ok';$('refundStatus').value=item?.refundStatus||'none';$('refundAmount').value=item?.refundAmount??'';$('notes').value=item?.notes||'';$('modal').classList.add('open')}
-function closeForm(){$('modal').classList.remove('open')}
+function openForm(item){$('purchaseForm').reset();$('editId').value=item?.id||'';$('modalTitle').textContent=item?'Editar compra':'Registrar compra';$('product').value=item?.product||'';$('store').value=item?.store||'';$('price').value=item?.price??'';$('purchaseDate').value=item?.purchaseDate||new Date().toISOString().slice(0,10);$('returnDate').value=item?.returnDate||'';$('warrantyDate').value=item?.warrantyDate||'';$('receipt').value=item?.receipt||'';$('issue').value=item?.issue||'ok';$('refundStatus').value=item?.refundStatus||'none';$('refundAmount').value=item?.refundAmount??'';$('notes').value=item?.notes||'';$('modal').hidden=false;$('modal').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeForm(){$('modal').hidden=true}
 function status(item){if(item.issue==='issue')return ['Com problema','bad'];if(item.issue==='resolved')return ['Resolvido',''];let d=days(item.warrantyDate);if(d===null)return ['Sem prazo informado',''];if(d<0)return ['Garantia vencida','bad'];if(d<=30)return ['Vence em '+d+' dias','warn'];return ['Garantia ativa','']}
 function render(){
  const total=items.length,sum=items.reduce((a,x)=>a+Number(x.price||0),0),active=items.filter(x=>x.warrantyDate&&days(x.warrantyDate)>=0&&x.issue!=='resolved'&&x.issue!=='issue').length,attention=items.filter(x=>(x.warrantyDate&&days(x.warrantyDate)<=30)||x.issue==='issue'||(x.returnDate&&days(x.returnDate)>=0&&days(x.returnDate)<=7)).length+occurrences.filter(x=>['open','progress'].includes(x.status)).length;
