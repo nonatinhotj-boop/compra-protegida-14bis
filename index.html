@@ -330,6 +330,70 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 .purchase-form-card .actions button{min-width:140px;min-height:42px}
 @media(max-width:700px){.purchase-form-card .formgrid{grid-template-columns:minmax(0,1fr)}.purchase-form-card .actions{justify-content:stretch}.purchase-form-card .actions button{flex:1 1 140px}}
 </style>
+
+<style id="modelo-unico-janelas-cadastro">
+/* Modelo único de janela modal para formulários de cadastro do sistema */
+:root{--cadastro-modal-bg:#101b31;--cadastro-modal-border:#304363;--cadastro-modal-shadow:0 24px 80px #0008}
+#modal:not([hidden]){
+ position:fixed!important;inset:0!important;z-index:1200!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:clamp(10px,2.5vw,30px)!important;overflow:auto!important;
+ background:#030817b8!important;backdrop-filter:blur(3px)
+}
+#modal .purchase-form-card{
+ width:min(1120px,100%)!important;max-width:1120px!important;max-height:92vh!important;
+ overflow:auto!important;margin:auto!important;position:relative!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:var(--cadastro-modal-shadow)!important
+}
+#customerFormPanel:not([hidden]){
+ position:fixed!important;z-index:1200!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:min(1120px,calc(100vw - 32px))!important;
+ max-height:90vh!important;overflow:auto!important;padding:clamp(18px,2vw,26px)!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:0 0 0 100vmax #030817b8,var(--cadastro-modal-shadow)!important
+}
+.view-section[data-section="profile"]:not([hidden]) > .panel{
+ position:relative;z-index:1
+}
+.view-section[data-section="profile"]:not([hidden]) > .panel:has(#profileForm){
+ position:fixed!important;z-index:1200!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:min(1120px,calc(100vw - 32px))!important;
+ max-height:90vh!important;overflow:auto!important;padding:clamp(18px,2vw,26px)!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:0 0 0 100vmax #030817b8,var(--cadastro-modal-shadow)!important
+}
+.view-section[data-section="profile"]:not([hidden]) > .panel:has(#profileForm)::before{content:"";position:fixed;inset:0;z-index:-1;background:#030817b8;pointer-events:none}
+.view-section[data-section="users"]:not([hidden]) > .panel:has(#systemUserForm){
+ position:fixed!important;z-index:1200!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:min(900px,calc(100vw - 32px))!important;
+ max-height:90vh!important;overflow:auto!important;padding:clamp(18px,2vw,26px)!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:0 0 0 100vmax #030817b8,var(--cadastro-modal-shadow)!important
+}
+.view-section[data-section="users"]:not([hidden]) > .panel:has(#systemUserForm)::before{content:"";position:fixed;inset:0;z-index:-1;background:#030817b8;pointer-events:none}
+#customerFormPanel > h3{font-size:22px;margin:0 0 18px!important}
+#customerFormPanel .formgrid,
+.view-section[data-section="profile"] #profileForm .formgrid,
+.view-section[data-section="users"] #systemUserForm .formgrid{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important;gap:12px 16px!important
+}
+#customerFormPanel .actions,
+#profileForm .actions,#systemUserForm .actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+#customerFormPanel .actions button,
+#profileForm .actions button,#systemUserForm .actions button{min-width:140px;min-height:42px}
+@media(max-width:700px){
+ #modal:not([hidden]){padding:8px!important;align-items:center!important}
+ #modal .purchase-form-card{max-height:96vh!important;padding:16px!important}
+ #customerFormPanel:not([hidden]),
+ .view-section[data-section="profile"]:not([hidden]) > .panel:has(#profileForm),
+ .view-section[data-section="users"]:not([hidden]) > .panel:has(#systemUserForm){
+  width:calc(100vw - 16px)!important;max-height:94vh!important;padding:16px!important
+ }
+ #customerFormPanel .actions,#profileForm .actions,#systemUserForm .actions{justify-content:stretch}
+ #customerFormPanel .actions button,#profileForm .actions button,#systemUserForm .actions button{flex:1 1 130px}
+}
+</style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
