@@ -24,3 +24,13 @@ A estrutura de eventos de assinatura está criada, mas cobrança, renovação, c
 2. Habilitar/confirmar pg_cron e pg_net e criar o job que chama a Edge Function autenticada para as contas com Radar ativo.
 3. Receber credenciais oficiais e homologar Serasa e SPC Brasil separadamente.
 4. Escolher o gateway de pagamento e configurar credenciais de sandbox/produção e webhooks.
+
+
+## Radar em segundo plano — ativado em 17/12/2026
+
+- Edge Function `radar-scheduler` ativa, com validação de token interno armazenado no Supabase Vault.
+- Supabase Cron ativo: `radar-scheduler-every-15-minutes` (`*/15 * * * *`).
+- pg_cron e pg_net habilitados; URL do projeto e token ficam no Vault. A chave publishable usada no cabeçalho é pública e não é segredo.
+- Teste manual do agendador respondeu HTTP 200 e processou duas contas, com duas palavras/termos verificados por conta e sem falhas. Não foram encontrados alertas novos nesse teste.
+- O worker verifica até 40 contas por execução; cada conta respeita o intervalo configurado (6/12/24h conforme preferências gravadas). Contas sem preferências usam padrão de 12h.
+- Fonte: Google News RSS filtrado para termos de risco e domínios públicos; cada alerta é preliminar e deve ser confirmado na fonte original.
