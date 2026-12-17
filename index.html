@@ -589,6 +589,21 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
     </aside>
   </section>
 
+<section class="view-section purchase-form-area" data-section="purchases" id="modal" hidden><div class="panel purchase-form-card"><div class="dialog-head"><div><h3 id="modalTitle">Registrar compra</h3><p class="mini">Preencha os dados abaixo para manter sua compra organizada e protegida.</p></div><button class="close" id="closeBtn" type="button">✕ Fechar</button></div>
+<form id="purchaseForm"><input type="hidden" id="editId"><div id="xmlImportArea" class="notice" style="margin:0 0 14px">A compra pode ser preenchida manualmente ou por arquivo XML de NF-e. <button type="button" class="secondary" id="xmlReadButton">Leitura de XML</button><input type="file" id="xmlFile" accept=".xml,text/xml,application/xml" hidden><div id="xmlReadMessage" class="mini"></div></div><div class="formgrid">
+<div class="group"><label for="product">Produto / serviço *</label><input class="field" id="product" required maxlength="90" placeholder="Ex.: Celular Samsung"></div>
+<div class="group"><label for="store">Loja / fornecedor *</label><input class="field" id="store" required maxlength="90" placeholder="Ex.: Loja Central"></div>
+<div class="group"><label for="price">Valor (R$) *</label><input class="field" id="price" required type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="group"><label for="purchaseDate">Data da compra *</label><input class="field" id="purchaseDate" required type="date"></div>
+<div class="group"><label for="returnDate">Prazo de devolução (se informado)</label><input class="field" id="returnDate" type="date"></div>
+<div class="group"><label for="warrantyDate">Fim da garantia (conforme documento)</label><input class="field" id="warrantyDate" type="date"></div>
+<div class="group"><label for="receipt">Comprovante (descrição ou nome)</label><input class="field" id="receipt" maxlength="150" placeholder="Ex.: Nota fiscal da compra"></div><div class="group"><label for="receiptFile">Anexar nota fiscal ou comprovante (PDF/JPG/PNG até 10 MB)</label><input class="field" id="receiptFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
+<div class="group"><label for="issue">Situação</label><select class="field" id="issue"><option value="ok">Sem problema</option><option value="issue">Com problema / reclamação</option><option value="resolved">Problema resolvido</option></select></div>
+<div class="group"><label for="refundStatus">Reembolso / benefício</label><select class="field" id="refundStatus"><option value="none">Não se aplica</option><option value="requested">Solicitado / pendente</option><option value="received">Recebido</option><option value="discount">Desconto concedido</option><option value="repair">Reparo coberto</option><option value="replacement">Produto substituído</option></select></div>
+<div class="group"><label for="refundAmount">Valor recuperado / solicitado (R$)</label><input class="field" id="refundAmount" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="group full"><label for="notes">Observações / protocolo / providências</label><textarea class="field" id="notes" rows="3" maxlength="1200" placeholder="Descreva defeitos, contatos realizados ou números de protocolo..."></textarea></div>
+</div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></section>
+
   <div class="view-heading view-section" data-section="occurrences" hidden><div><h2>Registro de ocorrências</h2><p>Registre problemas conhecidos ou qualquer situação inesperada relacionada às suas compras.</p></div></div>
   <section class="panel view-section" id="occurrenceFormPanel" data-section="occurrences" hidden>
     <div class="report-head"><div><h3>Nova ocorrência</h3><div class="p-meta">Use o formulário guiado ou descreva livremente uma situação não prevista.</div></div><span class="status warn">Registro local</span></div>
@@ -647,20 +662,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 
   <div class="footer">COMPRA PROTEGIDA 14bis · Sistema em evolução · Conta individual com sincronização em nuvem.</div>
 </main>
-<section class="view-section purchase-form-area" data-section="purchases" id="modal" hidden><div class="panel purchase-form-card"><div class="dialog-head"><div><h3 id="modalTitle">Registrar compra</h3><p class="mini">Preencha os dados abaixo para manter sua compra organizada e protegida.</p></div><button class="close" id="closeBtn" type="button">✕ Fechar</button></div>
-<form id="purchaseForm"><input type="hidden" id="editId"><div id="xmlImportArea" class="notice" style="margin:0 0 14px">A compra pode ser preenchida manualmente ou por arquivo XML de NF-e. <button type="button" class="secondary" id="xmlReadButton">Leitura de XML</button><input type="file" id="xmlFile" accept=".xml,text/xml,application/xml" hidden><div id="xmlReadMessage" class="mini"></div></div><div class="formgrid">
-<div class="group"><label for="product">Produto / serviço *</label><input class="field" id="product" required maxlength="90" placeholder="Ex.: Celular Samsung"></div>
-<div class="group"><label for="store">Loja / fornecedor *</label><input class="field" id="store" required maxlength="90" placeholder="Ex.: Loja Central"></div>
-<div class="group"><label for="price">Valor (R$) *</label><input class="field" id="price" required type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="group"><label for="purchaseDate">Data da compra *</label><input class="field" id="purchaseDate" required type="date"></div>
-<div class="group"><label for="returnDate">Prazo de devolução (se informado)</label><input class="field" id="returnDate" type="date"></div>
-<div class="group"><label for="warrantyDate">Fim da garantia (conforme documento)</label><input class="field" id="warrantyDate" type="date"></div>
-<div class="group"><label for="receipt">Comprovante (descrição ou nome)</label><input class="field" id="receipt" maxlength="150" placeholder="Ex.: Nota fiscal da compra"></div><div class="group"><label for="receiptFile">Anexar nota fiscal ou comprovante (PDF/JPG/PNG até 10 MB)</label><input class="field" id="receiptFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
-<div class="group"><label for="issue">Situação</label><select class="field" id="issue"><option value="ok">Sem problema</option><option value="issue">Com problema / reclamação</option><option value="resolved">Problema resolvido</option></select></div>
-<div class="group"><label for="refundStatus">Reembolso / benefício</label><select class="field" id="refundStatus"><option value="none">Não se aplica</option><option value="requested">Solicitado / pendente</option><option value="received">Recebido</option><option value="discount">Desconto concedido</option><option value="repair">Reparo coberto</option><option value="replacement">Produto substituído</option></select></div>
-<div class="group"><label for="refundAmount">Valor recuperado / solicitado (R$)</label><input class="field" id="refundAmount" type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="group full"><label for="notes">Observações / protocolo / providências</label><textarea class="field" id="notes" rows="3" maxlength="1200" placeholder="Descreva defeitos, contatos realizados ou números de protocolo..."></textarea></div>
-</div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></section>
+
 <div class="modal" id="viewModal"><div class="dialog"><div class="dialog-head"><h3>Detalhes da compra</h3><button class="close" id="viewClose">✕</button></div><div id="details"></div></div></div>
 <div id="customerSwitchConfirm" role="dialog" aria-modal="true" aria-labelledby="customerSwitchConfirmTitle"><div class="confirm-card"><h3 id="customerSwitchConfirmTitle">Deseja concluir o cadastro?</h3><p>Há informações preenchidas neste cadastro. Se escolher Não, os dados não salvos serão descartados para mudar o tipo de pessoa.</p><div class="confirm-actions"><button type="button" id="customerSwitchYes">Sim</button><button type="button" id="customerSwitchNo">Não</button></div></div>
 <script>
