@@ -167,7 +167,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   <button class="nav-btn" data-view="customers"><span class="nav-icon">👥</span> Cadastro de Clientes</button>
   <button class="nav-btn" data-view="purchases"><span class="nav-icon">🛍️</span> Minhas compras</button>
   <button class="nav-btn" data-view="radar"><span class="nav-icon">🛡️</span> Radar de proteção</button>
-  <button class="nav-btn" data-view="occurrences"><span class="nav-icon">📝</span> Ocorrências</button>
+  <button class="nav-btn" data-view="occurrences" type="button" aria-label="Abrir registro de ocorrências"><span class="nav-icon">📝</span> Registro de ocorrências</button>
   <button class="nav-btn" data-view="reports"><span class="nav-icon">▤</span> Relatórios</button>
   <div class="nav-group" id="settingsNavGroup">
     <button class="nav-group-toggle" id="settingsNavToggle" type="button" aria-expanded="false" aria-controls="settingsSubmenu"><span class="nav-icon">⚙️</span><span class="nav-group-label">Configuração</span><span class="nav-chevron" aria-hidden="true">▾</span></button>
@@ -410,7 +410,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   </section>
 
   <div class="view-heading view-section" data-section="occurrences" hidden><div><h2>Registro de ocorrências</h2><p>Registre problemas conhecidos ou qualquer situação inesperada relacionada às suas compras.</p></div></div>
-  <section class="panel view-section" data-section="occurrences" hidden>
+  <section class="panel view-section" id="occurrenceFormPanel" data-section="occurrences" hidden>
     <div class="report-head"><div><h3>Nova ocorrência</h3><div class="p-meta">Use o formulário guiado ou descreva livremente uma situação não prevista.</div></div><span class="status warn">Registro local</span></div>
     <div class="report-controls"><button class="primary" type="button" onclick="setOccurrenceMode('guided')">＋ Formulário por tipo de problema</button><button class="secondary" type="button" onclick="setOccurrenceMode('free')">✎ Registro livre</button></div>
     <form id="occurrenceForm" class="radar-form">
@@ -497,8 +497,9 @@ function showView(view){
  const settingsMenu=document.getElementById('settingsSubmenu');
  const settingsToggle=document.getElementById('settingsNavToggle');
  if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
- const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',backup:'Backup e restauração'};
+ const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',occurrences:'Registro de ocorrências',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',backup:'Backup e restauração'};
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
+ if(view==='occurrences'){if(typeof renderOccurrences==='function')renderOccurrences();setTimeout(()=>{const panel=document.getElementById('occurrenceFormPanel');if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});const first=document.getElementById('occurrenceType');if(first)first.focus({preventScroll:true});}},80);}
  if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}
  if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
  if(view==='customers'&&typeof window.loadClientCompanies==='function'){window.loadClientCompanies()}
