@@ -1246,6 +1246,24 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
  document.getElementById('cloudRestore').onclick=async()=>{try{await restoreCloudBackup()}catch(e){document.getElementById('cloudStatus').textContent='Falha na restauração: '+e.message}};
  document.getElementById('openDrive').onclick=()=>window.open('https://drive.google.com/drive/my-drive','_blank','noopener');document.getElementById('openOneDrive').onclick=()=>window.open('https://onedrive.live.com/','_blank','noopener');
  const originalSet=localStorage.setItem.bind(localStorage);localStorage.setItem=function(k,v){originalSet(k,v);if(ready&&appStorageKeys.has(String(k))){clearTimeout(timer);timer=setTimeout(()=>syncUp().catch(()=>{}),1300)}};
+ // Retoma a sincronização quando a conexão volta ou o usuário retorna à aplicação.
+ let cloudRefreshRunning=false;
+ async function refreshCloudOnReturn(){
+  if(!currentUser||!navigator.onLine||cloudRefreshRunning||syncing)return;
+  cloudRefreshRunning=true;
+  status.textContent='Atualizando dados da nuvem...';
+  try{
+   await syncDown();
+   await syncUp();
+   status.textContent='Nuvem conectada · dados atualizados';
+  }catch(err){
+   status.textContent='Não foi possível atualizar a nuvem: '+(err.message||'verifique sua conexão');
+   console.warn('Atualização ao retornar:',err);
+  }finally{cloudRefreshRunning=false}
+ }
+ window.addEventListener('online',refreshCloudOnReturn);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshCloudOnReturn()});
+ window.addEventListener('focus',refreshCloudOnReturn);
  // Login removido: abre diretamente em modo local, preservando a estrutura de dados e os recursos do sistema.
  showGate(false);
  client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){showGate(true);form.style.display='none';recoveryForm.style.display='block';msg.textContent='Defina uma nova senha para sua conta.';return}if(event==='SIGNED_OUT'){startSession(null);return}if(session&&['SIGNED_IN','INITIAL_SESSION','TOKEN_REFRESHED','USER_UPDATED'].includes(event)){setTimeout(()=>startSession(session),0)}});
