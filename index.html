@@ -401,7 +401,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 <div class="view-heading"><div><h2>Consultas de Crédito</h2><p>Central de consultas Serasa e SPC Brasil do Compra Protegida 14bis.</p></div></div>
 <div class="stats" style="margin-bottom:18px"><div class="stat stat-blue"><small>Minha carteira</small><strong id="creditBalance">--</strong><span>Créditos disponíveis</span><i>💳</i></div><div class="stat stat-purple"><small>Consultas realizadas</small><strong id="creditUsed">0</strong><span>Histórico desta conta</span><i>🔎</i></div><div class="stat stat-green"><small>Provedores</small><strong>2</strong><span>Serasa e SPC Brasil</span><i>🏦</i></div></div>
 <div class="panel" style="margin-bottom:18px"><h3>Nova consulta</h3><div style="padding:14px;border-radius:10px;background:#eff6ff;color:#1e40af;margin:10px 0 16px">A integração está em preparação. As consultas reais serão liberadas após contratação, recebimento das credenciais e homologação com Serasa e SPC Brasil. Nenhuma consulta ou cobrança será simulada nesta etapa.</div>
-<div class="formgrid"><div class="group"><label for="creditProvider">Órgão de proteção ao crédito</label><select class="field" id="creditProvider"><option value="serasa">Serasa Experian</option><option value="spc">SPC Brasil</option></select></div><div class="group"><label for="creditPersonType">Tipo de documento</label><select class="field" id="creditPersonType"><option value="cpf">CPF — Pessoa Física</option><option value="cnpj">CNPJ — Pessoa Jurídica</option></select></div><div class="group"><label for="creditDocument">CPF ou CNPJ</label><input class="field" id="creditDocument" inputmode="numeric" autocomplete="off" placeholder="Digite o documento" disabled></div></div>
+<div class="formgrid"><div class="group"><label for="creditProvider">Órgão de proteção ao crédito</label><select class="field" id="creditProvider"><option value="serasa">Serasa Experian</option><option value="spc">SPC Brasil</option></select></div><div class="group"><label for="creditPersonType">Tipo de documento</label><select class="field" id="creditPersonType"><option value="cpf">CPF — Pessoa Física</option><option value="cnpj">CNPJ — Pessoa Jurídica</option></select></div><div class="group"><label for="creditDocument">CPF ou CNPJ</label><input class="field" id="creditDocument" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Digite o CPF" aria-describedby="creditTestHelp"><small id="creditTestHelp" class="muted">Modo de teste: digite apenas números; a máscara será aplicada automaticamente. Nenhuma consulta será enviada.</small></div></div>
 <button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed;margin-top:14px">Consultas serão liberadas após homologação</button></div>
 <div class="panel"><h3>Histórico de consultas</h3><p class="muted">As consultas realizadas, protocolos, créditos utilizados e respectivos resultados aparecerão aqui, separados por conta.</p><div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Órgão</th><th>Documento</th><th>Solicitante</th><th>Protocolo</th><th>Status</th><th>Créditos</th></tr></thead><tbody><tr><td colspan="7" class="muted">Nenhuma consulta registrada.</td></tr></tbody></table></div></div></section>
 <section class="layout view-section" data-section="purchases" hidden>
@@ -1031,5 +1031,36 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
 
 
 </div>
+<script>
+(function(){
+  const type = document.getElementById('creditPersonType');
+  const doc = document.getElementById('creditDocument');
+  if (!type || !doc) return;
+  function formatDocument(value) {
+    const digits = value.replace(/\\D/g, '').slice(0, type.value === 'cpf' ? 11 : 14);
+    if (type.value === 'cpf') {
+      return digits.replace(/^(\\d{3})(\\d)/, '$1.$2')
+        .replace(/^(\\d{3})\\.(\\d{3})(\\d)/, '$1.$2.$3')
+        .replace(/(\\d{3})(\\d{1,2})$/, '$1-$2');
+    }
+    return digits.replace(/^(\\d{2})(\\d)/, '$1.$2')
+      .replace(/^(\\d{2})\\.(\\d{3})(\\d)/, '$1.$2.$3')
+      .replace(/\\.(\\d{3})(\\d)/, '.$1/$2')
+      .replace(/(\\d{4})(\\d{1,2})$/, '$1-$2');
+  }
+  function refresh() {
+    doc.value = '';
+    doc.maxLength = type.value === 'cpf' ? 14 : 18;
+    doc.placeholder = type.value === 'cpf' ? '000.000.000-00' : '00.000.000/0000-00';
+    doc.setAttribute('aria-label', type.value === 'cpf' ? 'CPF para teste' : 'CNPJ para teste');
+  }
+  type.addEventListener('change', refresh);
+  doc.addEventListener('input', function() {
+    const formatted = formatDocument(doc.value);
+    doc.value = formatted;
+  });
+  refresh();
+})();
+</script>
 </body>
 </html>
