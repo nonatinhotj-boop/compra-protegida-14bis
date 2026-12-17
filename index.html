@@ -176,6 +176,12 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
  body.nav-collapsed .nav-collapse-toggle{justify-content:center;padding:5px 2px;font-size:10px}
 }
 .nav-collapse-toggle span{font-size:11px;font-weight:750;margin:0;line-height:1}.nav-collapse-toggle{align-items:center}@media(max-width:800px){.nav-collapse-toggle{width:76px;min-width:76px;min-height:46px;justify-content:center;align-self:center;padding:4px}}
+
+/* Ajuste compacto do controle do menu no padrão visual do sistema */
+.nav-collapse-toggle{min-height:36px;padding:4px 6px;border-radius:8px;font-size:10px}
+.nav-collapse-toggle span{font-size:9px;font-weight:700;letter-spacing:0}
+@media(min-width:801px){body.nav-collapsed .nav-collapse-toggle{min-height:32px;padding:3px 2px}}
+@media(max-width:800px){.nav-collapse-toggle{width:68px;min-width:68px;min-height:36px;padding:3px}}
 </style>
 </head>
 <body>
