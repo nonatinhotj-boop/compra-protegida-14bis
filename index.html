@@ -54,6 +54,17 @@ header{background:linear-gradient(110deg,#080d1d,#101b39 58%,#21164b);border-bot
 .brand h1{letter-spacing:.7px}.brand p{color:#a9bbdf}.tag{background:#18284a;border-color:#405987;color:#b9d4ff}
 .app-nav{background:linear-gradient(180deg,#0d162b,#0a1122);border-right:1px solid #273451;box-shadow:12px 0 32px #0002}
 .app-nav:before{color:#7487b0}.nav-btn{color:#aebbd7}.nav-btn:hover{background:#15284a;color:#dceaff}.nav-btn.active{background:linear-gradient(100deg,#164b91,#37308b);border-color:#4a8cff;color:#fff;box-shadow:0 0 22px #347cff35}
+.nav-group{display:flex;flex-direction:column;gap:6px}
+.nav-group-toggle{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#aebbd7;border:1px solid transparent;padding:13px 14px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}
+.nav-group-toggle:hover{background:#15284a;color:#dceaff}
+.nav-group-toggle.active{background:#14284a;border-color:#36588c;color:#fff}
+.nav-group-label{flex:1}
+.nav-chevron{font-size:12px;transition:transform .18s ease}
+.nav-group-toggle[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
+.nav-submenu{display:flex;flex-direction:column;gap:5px;padding-left:14px}
+.nav-submenu[hidden]{display:none!important}
+.nav-sub-btn{font-size:13px;padding:10px 12px}
+.nav-sub-btn .nav-icon{font-size:15px;width:20px}
 main{color:var(--ink)}.welcome h2,.view-heading h2{color:#f3f6ff}.welcome p,.view-heading p{color:#9aa8c7}
 .stat,.panel,.report-card,.backup-card{background:linear-gradient(145deg,#121d35,#0f192e);border:1px solid #293958;color:#e8edff;box-shadow:0 10px 28px #0002}
 .stat{position:relative;overflow:hidden}.stat:after{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(#36d7ff,#8265ff)}
@@ -67,7 +78,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 .dash-track{background:#1c2a45}.dash-fill{background:linear-gradient(90deg,#22c7f2,#7865ff)}.report-table th{background:#182641!important;color:#b9c8e6!important}.report-table td{border-color:#293958;color:#dce6fb}.report-table th,.report-table td{border-bottom-color:#293958!important}
 .backup-status{background:#101d34;border-color:#2b405f;color:#b6c8e8}.dialog{background:#101a30;color:#e8edff;border:1px solid #34496c}.dialog-head h3{color:#f3f6ff}.close{background:#20304d;color:#d8e5ff}.footer{color:#7182a6}
 .pill-link{color:#76baff}.radar-item{border-color:#293958}.radar-item strong{color:#edf3ff}.radar-item small{color:#9aa8c7}
-@media(max-width:800px){.app-nav{background:#0d162b;border-color:#293958;box-shadow:0 8px 22px #0003}.nav-btn{background:#111f38}.nav-btn.active{background:linear-gradient(100deg,#164b91,#37308b)}}
+@media(max-width:800px){.app-nav{background:#0d162b;border-color:#293958;box-shadow:0 8px 22px #0003}.nav-btn{background:#111f38}.nav-btn.active{background:linear-gradient(100deg,#164b91,#37308b)}.nav-group{flex:0 0 auto}.nav-group-toggle{white-space:nowrap;background:#111f38;padding:10px 12px;font-size:12px}.nav-submenu{position:absolute;top:calc(100% + 6px);left:0;z-index:10;min-width:230px;padding:8px;background:#0d162b;border:1px solid #293958;border-radius:12px;box-shadow:0 12px 28px #0005}.app-nav{position:relative;flex-wrap:nowrap;overflow:visible}.app-nav>.nav-btn{flex:0 0 auto}.nav-submenu .nav-btn{width:100%}}
 
 
 /* Dashboard futurista aprovado pelo usuário — 14bis */
@@ -124,12 +135,17 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
 <nav class="app-nav" aria-label="Menu principal">
   <button class="nav-btn active" data-view="home"><span class="nav-icon">▦</span> Dashboard</button>
-  <button class="nav-btn" data-view="users"><span class="nav-icon">👥</span> Usuários do sistema</button>
   <button class="nav-btn" data-view="purchases"><span class="nav-icon">🛍️</span> Minhas compras</button>
   <button class="nav-btn" data-view="radar"><span class="nav-icon">🛡️</span> Radar de proteção</button>
   <button class="nav-btn" data-view="occurrences"><span class="nav-icon">📝</span> Ocorrências</button>
   <button class="nav-btn" data-view="profile"><span class="nav-icon">👤</span> Meu cadastro</button>
-  <button class="nav-btn" data-view="plans"><span class="nav-icon">💎</span> Planos do sistema</button>
+  <div class="nav-group" id="settingsNavGroup">
+    <button class="nav-group-toggle" id="settingsNavToggle" type="button" aria-expanded="false" aria-controls="settingsSubmenu"><span class="nav-icon">⚙️</span><span class="nav-group-label">Configuração</span><span class="nav-chevron" aria-hidden="true">▾</span></button>
+    <div class="nav-submenu" id="settingsSubmenu" hidden>
+      <button class="nav-btn nav-sub-btn" data-view="plans"><span class="nav-icon">💎</span> Planos e assinaturas</button>
+      <button class="nav-btn nav-sub-btn" data-view="users"><span class="nav-icon">👥</span> Usuários do sistema</button>
+    </div>
+  </div>
   <button class="nav-btn" data-view="reports"><span class="nav-icon">▤</span> Relatórios</button>
   <button class="nav-btn" data-view="backup"><span class="nav-icon">☁️</span> Backup e restauração</button>
 </nav>
@@ -407,12 +423,20 @@ function showView(view){
    el.hidden=!views.includes(view);
  });
  document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.view===view));
- const titles={home:'Dashboard',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',profile:'Meu cadastro',plans:'Planos do sistema',reports:'Central de relatórios',backup:'Backup e restauração'};
+ const settingsOpen=view==='plans'||view==='users';
+ const settingsMenu=document.getElementById('settingsSubmenu');
+ const settingsToggle=document.getElementById('settingsNavToggle');
+ if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
+ const titles={home:'Dashboard',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',backup:'Backup e restauração'};
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
  if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
+document.getElementById('settingsNavToggle').addEventListener('click',()=>{
+ const menu=document.getElementById('settingsSubmenu'),toggle=document.getElementById('settingsNavToggle');
+ const willOpen=menu.hidden;menu.hidden=!willOpen;toggle.setAttribute('aria-expanded',String(willOpen));
+});
 
 const RADAR_KEY='compraProtegida_radar_v1', CASE_KEY='compraProtegida_cases_v1';
 let watches=JSON.parse(localStorage.getItem(RADAR_KEY)||'[]'), cases=JSON.parse(localStorage.getItem(CASE_KEY)||'[]');
