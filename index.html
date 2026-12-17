@@ -160,8 +160,11 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 #customerSwitchConfirm{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.62);display:none;align-items:center;justify-content:center;padding:18px}#customerSwitchConfirm.show{display:flex}#customerSwitchConfirm .confirm-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center}#customerSwitchConfirm h3{margin:0 0 12px;color:#172033}#customerSwitchConfirm p{margin:0 0 22px;color:#475569}#customerSwitchConfirm .confirm-actions{display:flex;justify-content:center;gap:12px}#customerSwitchConfirm button{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:11px 25px;font-weight:800;font-size:15px;cursor:pointer}#customerSwitchConfirm button:hover{background:#b91c1c}
 
 /* Controle para recolher e expandir o menu lateral */
-.nav-collapse-toggle{width:100%;min-height:48px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:2px;padding:5px 8px;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:10px;font-size:23px;line-height:1}
-.nav-collapse-toggle:hover{background:#dbeafe}
+@keyframes navAttention{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,.48);transform:translateY(0)}50%{box-shadow:0 0 0 5px rgba(167,139,250,.12),0 0 16px rgba(139,92,246,.38);transform:translateY(-1px)}}
+.nav-collapse-toggle{width:100%;min-height:48px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:3px;padding:5px 8px;background:linear-gradient(135deg,#ede9fe,#c4b5fd);color:#5b21b6;border:1px solid #a78bfa;border-radius:10px;font-size:23px;line-height:1;font-weight:800;animation:navAttention 2s ease-in-out infinite}
+.nav-collapse-toggle:hover{background:linear-gradient(135deg,#ddd6fe,#a78bfa);color:#4c1d95;animation-duration:1s}
+.nav-collapse-toggle span{color:#5b21b6;text-transform:uppercase;letter-spacing:.35px;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+@media(prefers-reduced-motion:reduce){.nav-collapse-toggle{animation:none}}
 @media(min-width:801px){
  body.nav-collapsed .app-nav{width:76px;padding:18px 9px}
  body.nav-collapsed main{margin-left:76px}
