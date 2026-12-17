@@ -169,6 +169,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   <button class="nav-btn" data-view="radar"><span class="nav-icon">🛡️</span> Radar de proteção</button>
   <button class="nav-btn" data-view="occurrences" type="button" aria-label="Abrir registro de ocorrências"><span class="nav-icon">📝</span> Registro de ocorrências</button>
   <button class="nav-btn" data-view="reports"><span class="nav-icon">▤</span> Relatórios</button>
+  <button class="nav-btn" data-view="creditQueries"><span class="nav-icon">🏦</span> Consultas de Crédito</button>
   <div class="nav-group" id="settingsNavGroup">
     <button class="nav-group-toggle" id="settingsNavToggle" type="button" aria-expanded="false" aria-controls="settingsSubmenu"><span class="nav-icon">⚙️</span><span class="nav-group-label">Configuração</span><span class="nav-chevron" aria-hidden="true">▾</span></button>
     <div class="nav-submenu" id="settingsSubmenu" hidden>
@@ -396,7 +397,14 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   </section>
 
   <div class="view-heading view-section" data-section="purchases" hidden><div><h2>Minhas compras</h2><p>Consulte, organize e acompanhe seus produtos e garantias.</p></div><button class="primary" onclick="document.getElementById('addBtn').click()">＋ Nova compra</button></div>
-  <section class="layout view-section" data-section="purchases" hidden>
+  <section class="view-section" data-section="creditQueries" hidden>
+<div class="view-heading"><div><h2>Consultas de Crédito</h2><p>Central de consultas Serasa e SPC Brasil do Compra Protegida 14bis.</p></div></div>
+<div class="stats" style="margin-bottom:18px"><div class="stat stat-blue"><small>Minha carteira</small><strong id="creditBalance">--</strong><span>Créditos disponíveis</span><i>💳</i></div><div class="stat stat-purple"><small>Consultas realizadas</small><strong id="creditUsed">0</strong><span>Histórico desta conta</span><i>🔎</i></div><div class="stat stat-green"><small>Provedores</small><strong>2</strong><span>Serasa e SPC Brasil</span><i>🏦</i></div></div>
+<div class="panel" style="margin-bottom:18px"><h3>Nova consulta</h3><div style="padding:14px;border-radius:10px;background:#eff6ff;color:#1e40af;margin:10px 0 16px">A integração está em preparação. As consultas reais serão liberadas após contratação, recebimento das credenciais e homologação com Serasa e SPC Brasil. Nenhuma consulta ou cobrança será simulada nesta etapa.</div>
+<div class="formgrid"><div class="group"><label for="creditProvider">Órgão de proteção ao crédito</label><select class="field" id="creditProvider"><option value="serasa">Serasa Experian</option><option value="spc">SPC Brasil</option></select></div><div class="group"><label for="creditPersonType">Tipo de documento</label><select class="field" id="creditPersonType"><option value="cpf">CPF — Pessoa Física</option><option value="cnpj">CNPJ — Pessoa Jurídica</option></select></div><div class="group"><label for="creditDocument">CPF ou CNPJ</label><input class="field" id="creditDocument" inputmode="numeric" autocomplete="off" placeholder="Digite o documento" disabled></div></div>
+<button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed;margin-top:14px">Consultas serão liberadas após homologação</button></div>
+<div class="panel"><h3>Histórico de consultas</h3><p class="muted">As consultas realizadas, protocolos, créditos utilizados e respectivos resultados aparecerão aqui, separados por conta.</p><div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Órgão</th><th>Documento</th><th>Solicitante</th><th>Protocolo</th><th>Status</th><th>Créditos</th></tr></thead><tbody><tr><td colspan="7" class="muted">Nenhuma consulta registrada.</td></tr></tbody></table></div></div></section>
+<section class="layout view-section" data-section="purchases" hidden>
     <div class="panel">
       <h3>Minhas compras</h3>
       <div class="toolbar"><input class="field" id="search" placeholder="Buscar produto ou loja..."><select class="field" id="filter"><option value="all">Todas as compras</option><option value="active">Garantia ativa</option><option value="soon">Vencendo em 30 dias</option><option value="issue">Com problema</option></select></div>
@@ -497,7 +505,7 @@ function showView(view){
  const settingsMenu=document.getElementById('settingsSubmenu');
  const settingsToggle=document.getElementById('settingsNavToggle');
  if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
- const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',occurrences:'Registro de ocorrências',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',backup:'Backup e restauração'};
+ const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',occurrences:'Registro de ocorrências',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',creditQueries:'Consultas de Crédito',backup:'Backup e restauração'};
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
  if(view==='occurrences'){if(typeof renderOccurrences==='function')renderOccurrences();setTimeout(()=>{const panel=document.getElementById('occurrenceFormPanel');if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});const first=document.getElementById('occurrenceType');if(first)first.focus({preventScroll:true});}},80);}
  if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}
