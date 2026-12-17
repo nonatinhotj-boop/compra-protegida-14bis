@@ -448,7 +448,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
         <option value="intelligence">Inteligência de risco registrada pelo usuário</option>
         <option value="market_br">8. Panorama Brasil — comércio eletrônico 2025</option>
         <option value="global_sources">9. Mapa internacional — segurança e recalls</option>
-        <option value="occurrences">Ocorrências — relatório detalhado</option>
+        <option value="occurrences">10. Ocorrências — relatório detalhado</option>
         <option value="returns">11. Devoluções e prazos</option>
         <option value="alerts">12. Alertas e itens que exigem atenção</option>
         <option value="consolidated">13. Relatório consolidado</option>
@@ -655,7 +655,7 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
   cards=[['Sinais registrados',d.length],['Prioridade alta',high],['Países / regiões',countries],['Produtos distintos',products]];
   if(d.length){const groups={};d.forEach(x=>{const k=(x.brand+' '+x.product).trim().toLowerCase();groups[k]=(groups[k]||0)+1});const repeated=Object.entries(groups).filter(([,n])=>n>1).length;cards.push(['Produtos com sinais repetidos',repeated]);}
  }else if(type==='occurrences'){
-  title='Relatório de ocorrências e situações registradas';
+  title='10. Relatório de ocorrências e situações registradas';
   const d=occurrences.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
   headers=['Data','Tipo de ocorrência','Produto','Loja / vendedor','Prioridade','Situação','Protocolo','Valor','Prazo','Evidência','Descrição'];
   const labels={open:'Em aberto',progress:'Em andamento',resolved:'Resolvida',closed:'Encerrada sem solução'};
