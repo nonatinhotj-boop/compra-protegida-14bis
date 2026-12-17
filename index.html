@@ -600,19 +600,7 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
   if(fields.companyPhone||fields.profilePhone)details.push('Telefone: '+(fields.companyPhone||fields.profilePhone));
   if(fields.profileEmail)details.push('E-mail: '+fields.profileEmail);
   let logo=document.querySelector('#brandLogo img')?.src||'';
-  if(currentUser){
-   const [{data:p,error:pe},{data:companies,error:ce}]=await Promise.all([
-    client.from('user_profiles').select('full_name,cpf,phone,whatsapp').eq('user_id',currentUser.id).maybeSingle(),
-    client.from('companies').select('cnpj,legal_name,trade_name,phone,postal_code,street,number,complement,neighborhood,city,state').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1)
-   ]);
-   if(pe)throw pe;if(ce)throw ce;
-   const c=companies?.[0];
-   if(c){name=c.trade_name||c.legal_name||name;details=[];if(c.cnpj)details.push('CNPJ: '+c.cnpj);const a=[c.street,c.number,c.complement,c.neighborhood,c.city,c.state].filter(Boolean).join(', ');if(a)details.push(a);if(c.phone)details.push('Telefone: '+c.phone);}
-   else if(p){name=p.full_name||name;details=[];if(p.cpf)details.push('CPF: '+p.cpf);if(p.phone)details.push('Telefone: '+p.phone);}
-   if(currentUser.email)details.push('E-mail: '+currentUser.email);
-   const path=currentUser.user_metadata?.profile_logo_path;
-   if(path){const {data,error}=await client.storage.from('purchase-evidence').createSignedUrl(path,3600);if(!error&&data?.signedUrl)logo=data.signedUrl;}
-  }
+  if(window.loadReportIssuerData){const remote=await window.loadReportIssuerData();if(remote){name=remote.name||name;details=remote.details||details;logo=remote.logo||logo;}}
   reportIssuer={name,details,logo};
   return reportIssuer;
  }
@@ -843,6 +831,22 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
  async function cloudBackup(manual=true){if(!currentUser)throw new Error('Entre na sua conta para fazer backup.');const payload=makeBackupCloud();const {error}=await client.from('account_backups').insert({user_id:currentUser.id,backup_json:payload,note:manual?'Backup manual':'Backup automático diário'});if(error)throw error;const {data:old,error:oe}=await client.from('account_backups').select('id').eq('user_id',currentUser.id).order('created_at',{ascending:false}).range(10,1000);if(oe)throw oe;if(old?.length){const {error:de}=await client.from('account_backups').delete().eq('user_id',currentUser.id).in('id',old.map(x=>x.id));if(de)throw de}document.getElementById('cloudStatus').textContent='Backup protegido na nuvem salvo em '+new Date().toLocaleString('pt-BR')+'.'}
  async function autoCloudBackup(){try{const {data,error}=await client.from('account_backups').select('created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;const last=data?.[0]?.created_at?new Date(data[0].created_at).getTime():0;if(Date.now()-last>24*60*60*1000)await cloudBackup(false)}catch(e){document.getElementById('cloudStatus').textContent='Backup automático não confirmado: '+e.message}}
  async function restoreCloudBackup(){const {data,error}=await client.from('account_backups').select('backup_json,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;if(!data?.length)throw new Error('Ainda não existe backup na nuvem para esta conta.');const b=data[0].backup_json;if(!Array.isArray(b.purchases))throw new Error('O backup mais recente está inválido.');if(!confirm('Restaurar o backup de '+new Date(data[0].created_at).toLocaleString('pt-BR')+'? Os dados locais desta conta serão substituídos.'))return;window.cpPrepareRestore(b);items=b.purchases;watches=b.watches||[];cases=b.cases||[];intelligence=b.intelligence||[];occurrences=b.occurrences||[];persistAllState();renderAll();await syncUp();document.getElementById('cloudStatus').textContent='Backup restaurado e sincronizado com a nuvem.'}
+ window.loadReportIssuerData=async function(){
+  if(!currentUser)return null;
+  const [{data:p,error:pe},{data:companies,error:ce}]=await Promise.all([
+   client.from('user_profiles').select('full_name,cpf,phone').eq('user_id',currentUser.id).maybeSingle(),
+   client.from('companies').select('cnpj,legal_name,trade_name,phone,street,number,complement,neighborhood,city,state').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1)
+  ]);
+  if(pe)throw pe;if(ce)throw ce;
+  const c=companies?.[0];let name=c?(c.trade_name||c.legal_name):(p?.full_name||currentUser.email||'Usuário do sistema');
+  let details=[];
+  if(c){if(c.cnpj)details.push('CNPJ: '+c.cnpj);const address=[c.street,c.number,c.complement,c.neighborhood,c.city,c.state].filter(Boolean).join(', ');if(address)details.push(address);if(c.phone)details.push('Telefone: '+c.phone);}
+  else if(p){if(p.cpf)details.push('CPF: '+p.cpf);if(p.phone)details.push('Telefone: '+p.phone);}
+  if(currentUser.email)details.push('E-mail: '+currentUser.email);
+  let logo='';const path=currentUser.user_metadata?.profile_logo_path;
+  if(path){const {data,error}=await client.storage.from('purchase-evidence').createSignedUrl(path,3600);if(!error&&data?.signedUrl)logo=data.signedUrl;}
+  return {name,details,logo};
+ };
  async function loadProfileLogo(){
   if(!currentUser)return;const path=currentUser.user_metadata?.profile_logo_path;if(!path)return;
   const {data,error}=await client.storage.from('purchase-evidence').createSignedUrl(path,3600);if(error){console.warn('Logo não carregado:',error.message);return;}
