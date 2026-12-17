@@ -1036,28 +1036,37 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
   const type = document.getElementById('creditPersonType');
   const doc = document.getElementById('creditDocument');
   if (!type || !doc) return;
+
   function formatDocument(value) {
-    const digits = value.replace(/\\D/g, '').slice(0, type.value === 'cpf' ? 11 : 14);
+    const limit = type.value === 'cpf' ? 11 : 14;
+    const digits = value.replace(/\D/g, '').slice(0, limit);
     if (type.value === 'cpf') {
-      return digits.replace(/^(\\d{3})(\\d)/, '$1.$2')
-        .replace(/^(\\d{3})\\.(\\d{3})(\\d)/, '$1.$2.$3')
-        .replace(/(\\d{3})(\\d{1,2})$/, '$1-$2');
+      return digits
+        .replace(/^(\d{3})(\d)/, '$1.$2')
+        .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
     }
-    return digits.replace(/^(\\d{2})(\\d)/, '$1.$2')
-      .replace(/^(\\d{2})\\.(\\d{3})(\\d)/, '$1.$2.$3')
-      .replace(/\\.(\\d{3})(\\d)/, '.$1/$2')
-      .replace(/(\\d{4})(\\d{1,2})$/, '$1-$2');
+    return digits
+      .replace(/^(\d{2})(\d)/, '$1.$2')
+      .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+      .replace(/\.(\d{3})(\d)/, '.$1/$2')
+      .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
   }
+
   function refresh() {
     doc.value = '';
     doc.maxLength = type.value === 'cpf' ? 14 : 18;
     doc.placeholder = type.value === 'cpf' ? '000.000.000-00' : '00.000.000/0000-00';
     doc.setAttribute('aria-label', type.value === 'cpf' ? 'CPF para teste' : 'CNPJ para teste');
   }
+
   type.addEventListener('change', refresh);
   doc.addEventListener('input', function() {
-    const formatted = formatDocument(doc.value);
-    doc.value = formatted;
+    const start = doc.selectionStart;
+    const before = doc.value;
+    doc.value = formatDocument(before);
+    const next = Math.min(doc.value.length, start + (doc.value.length > before.length ? 1 : 0));
+    try { doc.setSelectionRange(next, next); } catch (e) {}
   });
   refresh();
 })();
