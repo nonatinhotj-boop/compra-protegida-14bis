@@ -723,7 +723,7 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
   : '';
  const periodText=period==='all'?'Todo o histórico':'Últimos '+period+' dias';
  const generatedAt=new Date().toLocaleString('pt-BR');
- $('reportOutput').classList.toggle('landscape',headers.length>7);
+ $('reportOutput').classList.toggle('landscape',type==='occurrences'||headers.length>7);
  $('reportOutput').innerHTML=`<div class="report-print-heading">${reportIssuerHtml()}<h2>${escv(title)}</h2><div class="report-print-meta">Período: ${periodText} · Emitido em: ${generatedAt}${q?' · Filtro: '+escv(q):''} · Registros: ${rows.length}</div></div><div class="report-grid">${cardHtml}</div>${table}${sourceNotes}<div class="report-print-footer">Documento emitido pelo Compra Protegida 14bis · ${generatedAt} · Página <span class="page-number"></span></div>`;
  window.currentReport={title,headers,rows,cards};
 }
