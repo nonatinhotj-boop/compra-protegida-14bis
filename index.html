@@ -173,7 +173,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
  body.nav-collapsed .nav-collapse-toggle{justify-content:center;padding:7px 4px}
 }
 @media(max-width:800px){.nav-collapse-toggle{width:42px;min-width:42px;justify-content:center;align-self:center;padding:6px}}
-</style>
+.nav-collapse-toggle span{font-size:12px;font-weight:750;margin-left:7px;line-height:1}.nav-collapse-toggle{align-items:center}</style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
@@ -1094,7 +1094,7 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
   if (!button || !nav) return;
   function update(collapsed) {
     document.body.classList.toggle('nav-collapsed', collapsed);
-    button.textContent = collapsed ? '›' : '‹';
+    button.innerHTML = collapsed ? '› <span>Expandir</span>' : '‹ <span>Recolher</span>';
     button.setAttribute('aria-expanded', String(!collapsed));
     button.setAttribute('aria-label', collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral');
     button.title = collapsed ? 'Expandir menu' : 'Recolher menu';
