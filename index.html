@@ -255,6 +255,66 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   #customerForm .actions button, #modal .actions button {flex:1 1 130px}
 }
 </style>
+
+<style id="padrao-visual-cadastros">
+/* Padrao visual unico para os formularios de cadastro — alinhado ao Registrar Compra */
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .formgrid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)) !important;
+  gap:12px 16px !important;
+  align-items:start;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group{min-width:0}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group label{
+  display:block;margin:0 0 7px;font-size:12px;font-weight:700;color:#b9c6e2;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group .field{
+  width:100%;min-height:44px;border-radius:9px;padding:10px 12px;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group textarea.field{min-height:88px;resize:vertical}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions,
+#customerForm .quick{
+  display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions button,
+#customerForm .quick button{min-width:140px;min-height:42px}
+.view-section[data-section="profile"] > .view-heading,
+.view-section[data-section="customers"] > .view-heading{
+  margin:4px 0 16px;align-items:center;
+}
+.view-section[data-section="profile"] > .view-heading h2,
+.view-section[data-section="customers"] > .view-heading h2{
+  margin:0 0 5px;font-size:22px;color:#f3f6ff;
+}
+.view-section[data-section="profile"] > .view-heading p,
+.view-section[data-section="customers"] > .view-heading p{
+  margin:0;color:#9aa8c7;font-size:13px;
+}
+.view-section[data-section="profile"] > .panel,
+.view-section[data-section="customers"] #customerFormPanel{
+  padding:clamp(16px,2vw,24px);border-radius:16px;
+  background:linear-gradient(145deg,#121d35,#0f192e);
+  border:1px solid #293958;box-shadow:0 10px 28px #0002;
+}
+#profileForm .person-type-switch{gap:10px;margin:12px 0 20px}
+#profileForm .person-type-switch button{min-height:42px;min-width:150px}
+#profileForm .logo-upload-card{
+  background:#101d34 !important;border-color:#34496c !important;border-radius:14px !important;
+}
+#profileForm .logo-upload-card b{color:#edf3ff}
+#profileForm .person-fields h3,
+#customerFormPanel > h3{color:#edf3ff;margin:8px 0 14px}
+#profileForm .notice,#customerForm .notice{border-radius:10px}
+#customerForm .quick{margin-top:18px}
+@media(max-width:700px){
+  .view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .formgrid{grid-template-columns:minmax(0,1fr) !important}
+  .view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions,
+  #customerForm .quick{justify-content:stretch}
+  .view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions button,
+  #customerForm .quick button{flex:1 1 140px}
+  #profileForm .person-type-switch button{flex:1 1 140px}
+}
+</style>
+
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
