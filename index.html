@@ -452,6 +452,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 <div class="group full"><label for="notes">Observações / protocolo / providências</label><textarea class="field" id="notes" rows="3" maxlength="1200" placeholder="Descreva defeitos, contatos realizados ou números de protocolo..."></textarea></div>
 </div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></div>
 <div class="modal" id="viewModal"><div class="dialog"><div class="dialog-head"><h3>Detalhes da compra</h3><button class="close" id="viewClose">✕</button></div><div id="details"></div></div></div>
+<div id="customerSwitchConfirm" role="dialog" aria-modal="true" aria-labelledby="customerSwitchConfirmTitle"><div class="confirm-card"><h3 id="customerSwitchConfirmTitle">Deseja concluir o cadastro?</h3><p>Há informações preenchidas neste cadastro. Se escolher Não, os dados não salvos serão descartados para mudar o tipo de pessoa.</p><div class="confirm-actions"><button type="button" id="customerSwitchYes">Sim</button><button type="button" id="customerSwitchNo">Não</button></div></div>
 <script>
 const KEY='compraProtegida_v1';
 let items=JSON.parse(localStorage.getItem(KEY)||'[]');
@@ -916,6 +917,6 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
 </script>
 
 
-<div id="customerSwitchConfirm" role="dialog" aria-modal="true" aria-labelledby="customerSwitchConfirmTitle"><div class="confirm-card"><h3 id="customerSwitchConfirmTitle">Deseja concluir o cadastro?</h3><p>Há informações preenchidas neste cadastro. Se escolher Não, os dados não salvos serão descartados para mudar o tipo de pessoa.</p><div class="confirm-actions"><button type="button" id="customerSwitchYes">Sim</button><button type="button" id="customerSwitchNo">Não</button></div></div></div>
+</div>
 </body>
 </html>
