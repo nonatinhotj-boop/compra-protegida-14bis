@@ -452,6 +452,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
         <option value="returns">11. Devoluções e prazos</option>
         <option value="alerts">12. Alertas e itens que exigem atenção</option>
         <option value="consolidated">13. Relatório consolidado</option>
+        <option value="audit">14. Auditoria e conformidade — visão geral</option>
       </select>
       <select class="field" id="reportPeriod">
         <option value="all">Todo o histórico</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Últimos 12 meses</option>
@@ -682,7 +683,32 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
   const occurrenceRows=occurrences.filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff).map(x=>['Ocorrência',date(x.date),x.type+(x.product?' · '+x.product:''),x.store||'—',({open:'Em aberto',progress:'Em andamento',resolved:'Resolvida',closed:'Encerrada sem solução'})[x.status]||x.status,money(x.amount)]);
   rows=[...purchaseRows,...occurrenceRows].filter(r=>!q||r.join(' ').toLowerCase().includes(q)).sort((a,b)=>String(b[1]).localeCompare(String(a[1])));
   cards=[['Compras registradas',data.length],['Valor total das compras',money(val(data))],['Ocorrências registradas',occurrences.length],['Ocorrências em aberto / andamento',occurrences.filter(x=>['open','progress'].includes(x.status)).length],['Valor envolvido em ocorrências',money(occurrences.reduce((sum,x)=>sum+Number(x.amount||0),0))]];
- }else if(type==='market_br'){
+ }else if(type==='audit'){
+  title='Relatório Geral de Auditoria e Conformidade';
+  const occ=occurrences.filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff).filter(x=>searchable(x).includes(q));
+  const intel=intelligence.filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff).filter(x=>searchable(x).includes(q));
+  const compras=data;
+  const semComprovante=compras.filter(x=>!x.receipt);
+  const dadosIncompletos=compras.filter(x=>!x.product||!x.store||!x.purchaseDate||x.price===undefined||x.price===null||x.price==='');
+  const abertas=occ.filter(x=>['open','progress'].includes(x.status));
+  const semEvidencia=occ.filter(x=>!x.evidence);
+  const altas=occ.filter(x=>x.severity==='high');
+  const sinaisAltos=intel.filter(x=>x.severity==='high');
+  const totalCompras=compras.reduce((sum,x)=>sum+Number(x.price||0),0);
+  const valorOcorrencias=occ.reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const checks=[
+   ['Compras','Compras analisadas',compras.length,totalCompras,'Informativo','—','Conferir com notas fiscais, recibos e extratos.'],
+   ['Documentos','Compras sem comprovante informado',semComprovante.length,semComprovante.reduce((sum,x)=>sum+Number(x.price||0),0),semComprovante.length?'Pendente':'Sem pendência identificada',semComprovante.length?'Média':'Baixa','Anexar nota fiscal, recibo ou comprovante de pagamento.'],
+   ['Cadastro','Compras com dados incompletos',dadosIncompletos.length,dadosIncompletos.reduce((sum,x)=>sum+Number(x.price||0),0),dadosIncompletos.length?'Revisar':'Sem pendência identificada',dadosIncompletos.length?'Média':'Baixa','Completar produto, loja, data e valor do registro.'],
+   ['Ocorrências','Ocorrências em aberto ou andamento',abertas.length,abertas.reduce((sum,x)=>sum+Number(x.amount||0),0),abertas.length?'Em acompanhamento':'Sem pendência identificada',abertas.some(x=>x.severity==='high')?'Alta':abertas.length?'Média':'Baixa','Atualizar situação, responsável, prazo e providências.'],
+   ['Evidências','Ocorrências sem evidência informada',semEvidencia.length,semEvidencia.reduce((sum,x)=>sum+Number(x.amount||0),0),semEvidencia.length?'Pendente':'Sem pendência identificada',semEvidencia.length?'Média':'Baixa','Anexar fotos, protocolos, conversas ou documentos.'],
+   ['Risco','Ocorrências de prioridade alta',altas.length,altas.reduce((sum,x)=>sum+Number(x.amount||0),0),altas.length?'Atenção necessária':'Sem prioridade alta',altas.length?'Alta':'Baixa','Analisar cada caso e registrar a decisão tomada.'],
+   ['Radar','Sinais de risco com prioridade alta',sinaisAltos.length,0,sinaisAltos.length?'Requer verificação':'Sem prioridade alta',sinaisAltos.length?'Alta':'Baixa','Conferir fonte, modelo, lote e aplicabilidade ao produto.']
+  ].filter(r=>!q||r.join(' ').toLowerCase().includes(q));
+  headers=['Área','Verificação','Quantidade','Valor relacionado','Resultado','Prioridade','Providência recomendada'];
+  rows=checks;
+  cards=[['Compras analisadas',compras.length],['Valor total das compras',money(totalCompras)],['Pendências documentais',semComprovante.length],['Ocorrências em aberto',abertas.length],['Ocorrências prioritárias',altas.length],['Valor informado em ocorrências',money(valorOcorrencias)]];
+   }else if(type==='market_br'){
   title='Panorama Brasil — comércio eletrônico | Boletim Consumidor.gov.br 2025';
   headers=['Indicador oficial','Percentual','Leitura útil para o Compra Protegida'];
   const market=[
