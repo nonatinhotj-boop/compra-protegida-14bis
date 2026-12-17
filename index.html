@@ -95,6 +95,32 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 .person-type-switch button{min-width:190px;justify-content:center}
 .person-type-switch button[aria-pressed="true"]{outline:3px solid rgba(37,99,235,.18);box-shadow:0 0 0 1px #2563eb}
 
+/* Cabeçalho institucional e impressão profissional dos relatórios */
+.report-print-heading{display:block;margin:0 0 18px;padding:16px;border:1px solid #30466b;border-radius:12px;background:#0c1830}
+.report-issuer{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #34496c}
+.report-issuer-logo{width:74px;height:58px;object-fit:contain;background:#fff;border-radius:7px;padding:4px}
+.report-issuer-mark{width:74px;height:58px;display:grid;place-items:center;background:#18345b;border:1px solid #4775ad;border-radius:7px;color:#fff;font-weight:900;font-size:20px}
+.report-issuer-name{font-size:16px;font-weight:900;color:#f4f7ff}
+.report-issuer-details{font-size:11px;line-height:1.5;color:#b9c9e5;margin-top:4px}
+.report-issuer-system{font-size:9px;letter-spacing:1.3px;font-weight:800;color:#65c9ff;margin-top:4px}
+.report-print-heading h2{margin:13px 0 5px;font-size:20px;color:#fff}
+.report-print-meta{font-size:11px;color:#a9bad7}
+@page reportLandscape{size:A4 landscape;margin:12mm}
+#reportOutput.landscape{page:reportLandscape}
+@media print{
+ @page{size:A4 portrait;margin:15mm}
+ .report-print-heading{display:block!important;background:#fff!important;color:#111827!important;border:0;border-bottom:2px solid #1d4ed8;border-radius:0;padding:0 0 5mm;margin-bottom:6mm}
+ .report-issuer{border-color:#cbd5e1;padding-bottom:4mm}
+ .report-issuer-logo{border:1px solid #cbd5e1}
+ .report-issuer-mark{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
+ .report-issuer-name{color:#111827;font-size:13pt}
+ .report-issuer-details{color:#475569;font-size:8pt}
+ .report-issuer-system{color:#1d4ed8}
+ .report-print-heading h2{color:#111827;font-size:16pt}
+ .report-print-meta{color:#475569;font-size:8pt}
+ .report-print-footer{font-size:8pt;color:#475569;border-top:1px solid #cbd5e1;padding-top:3mm}
+ .report-print-footer .page-number:after{content:counter(page)}
+}
 /* A tela de acesso é controlada pelo botão Entrar / Criar conta. */
 #cpSignOut{display:none!important}
 
@@ -469,7 +495,7 @@ function showView(view){
  if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
  const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',backup:'Backup e restauração'};
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
- if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
+ if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}\n if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
  if(view==='customers'&&typeof window.loadClientCompanies==='function'){window.loadClientCompanies()}
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -560,7 +586,40 @@ $('restoreBackup').onclick=()=>$('backupFile').click();
 $('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),newItems=Array.isArray(data)?data:data.purchases;if(!Array.isArray(newItems))throw Error('Formato inválido');let newWatches=Array.isArray(data.watches)?data.watches:[],newCases=Array.isArray(data.cases)?data.cases:[],newIntel=Array.isArray(data.intelligence)?data.intelligence:[],newOccurrences=Array.isArray(data.occurrences)?data.occurrences:[];if(confirm('Restaurar '+newItems.length+' compras, '+newWatches.length+' monitoramentos, '+newCases.length+' reclamações, '+newIntel.length+' sinais de inteligência e '+newOccurrences.length+' ocorrências? Os dados atuais serão substituídos.')){if(window.cpPrepareRestore)window.cpPrepareRestore({purchases:newItems,watches:newWatches,cases:newCases,intelligence:newIntel,occurrences:newOccurrences});items=newItems;watches=newWatches;cases=newCases;intelligence=newIntel;occurrences=newOccurrences;save();persistRadar();persistCases();persistIntel();persistOccurrences();renderRadar();renderIntel();renderOccurrences();render();reportRows();$('physicalStatus').textContent='Backup restaurado em '+new Date().toLocaleString('pt-BR')+'.';document.getElementById('cpSyncNow').click();alert('Backup restaurado localmente. A sincronização com a nuvem foi solicitada.')}}catch(err){alert('Não foi possível restaurar. Verifique se selecionou um arquivo JSON válido do Compra Protegida.')}e.target.value=''};
 $('importFile').onclick=()=>$('backupFile').click();
 
-function reportRows(){
+let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''};
+ async function loadReportIssuer(){
+  const local=JSON.parse(localStorage.getItem('compraProtegida_user_profile_v1')||'null');
+  const fields=local?.fields||{};
+  let name=fields.companyLegal||fields.profileName||fields.companyResponsible||'Cadastro do usuário não informado';
+  let details=[];
+  if(fields.companyCnpj)details.push('CNPJ: '+fields.companyCnpj);
+  else if(fields.profileCpf)details.push('CPF: '+fields.profileCpf);
+  const address=[fields.companyStreet,fields.companyNumber,fields.companyComplement,fields.companyNeighborhood,fields.companyCity,fields.companyState].filter(Boolean).join(', ');
+  if(address)details.push(address);
+  if(fields.companyPhone||fields.profilePhone)details.push('Telefone: '+(fields.companyPhone||fields.profilePhone));
+  if(fields.profileEmail)details.push('E-mail: '+fields.profileEmail);
+  let logo=document.querySelector('#brandLogo img')?.src||'';
+  if(currentUser){
+   const [{data:p,error:pe},{data:companies,error:ce}]=await Promise.all([
+    client.from('user_profiles').select('full_name,cpf,phone,whatsapp').eq('user_id',currentUser.id).maybeSingle(),
+    client.from('companies').select('cnpj,legal_name,trade_name,phone,postal_code,street,number,complement,neighborhood,city,state').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1)
+   ]);
+   if(pe)throw pe;if(ce)throw ce;
+   const c=companies?.[0];
+   if(c){name=c.trade_name||c.legal_name||name;details=[];if(c.cnpj)details.push('CNPJ: '+c.cnpj);const a=[c.street,c.number,c.complement,c.neighborhood,c.city,c.state].filter(Boolean).join(', ');if(a)details.push(a);if(c.phone)details.push('Telefone: '+c.phone);}
+   else if(p){name=p.full_name||name;details=[];if(p.cpf)details.push('CPF: '+p.cpf);if(p.phone)details.push('Telefone: '+p.phone);}
+   if(currentUser.email)details.push('E-mail: '+currentUser.email);
+   const path=currentUser.user_metadata?.profile_logo_path;
+   if(path){const {data,error}=await client.storage.from('purchase-evidence').createSignedUrl(path,3600);if(!error&&data?.signedUrl)logo=data.signedUrl;}
+  }
+  reportIssuer={name,details,logo};
+  return reportIssuer;
+ }
+ function reportIssuerHtml(){
+  const logo=reportIssuer.logo?'<img class="report-issuer-logo" src="'+esc(reportIssuer.logo)+'" alt="Logotipo">':'<div class="report-issuer-mark">14bis</div>';
+  return '<div class="report-issuer">'+logo+'<div><div class="report-issuer-name">'+esc(reportIssuer.name)+'</div><div class="report-issuer-details">'+reportIssuer.details.map(esc).join(' · ')+'</div><div class="report-issuer-system">COMPRA PROTEGIDA 14bis</div></div></div>';
+ }
+ function reportRows(){
  const type=$('reportType').value, period=$('reportPeriod').value, q=$('reportSearch').value.toLowerCase();
  const cutoff=period==='all'?null:new Date(Date.now()-Number(period)*86400000);
  const data=items.filter(x=>(x.product+' '+x.store).toLowerCase().includes(q)).filter(x=>!cutoff||new Date(x.purchaseDate+'T23:59:59')>=cutoff);
@@ -672,11 +731,12 @@ function reportRows(){
   : '';
  const periodText=period==='all'?'Todo o histórico':'Últimos '+period+' dias';
  const generatedAt=new Date().toLocaleString('pt-BR');
- $('reportOutput').innerHTML=`<div class="report-print-heading"><div class="report-print-brand">COMPRA PROTEGIDA <span>14bis</span></div><h2>${escv(title)}</h2><div class="report-print-meta">Período: ${periodText} · Emitido em: ${generatedAt}${q?' · Filtro: '+escv(q):''}</div></div><div class="report-grid">${cardHtml}</div>${table}${sourceNotes}<div class="report-print-footer">Compra Protegida 14bis · Relatório gerado com base nos dados cadastrados pelo usuário.</div>`;
+ $('reportOutput').classList.toggle('landscape',headers.length>7);
+ $('reportOutput').innerHTML=`<div class="report-print-heading">${reportIssuerHtml()}<h2>${escv(title)}</h2><div class="report-print-meta">Período: ${periodText} · Emitido em: ${generatedAt}${q?' · Filtro: '+escv(q):''} · Registros: ${rows.length}</div></div><div class="report-grid">${cardHtml}</div>${table}${sourceNotes}<div class="report-print-footer">Documento emitido pelo Compra Protegida 14bis · ${generatedAt} · Página <span class="page-number"></span></div>`;
  window.currentReport={title,headers,rows,cards};
 }
 $('refreshReport').onclick=reportRows;$('reportType').onchange=reportRows;$('reportPeriod').onchange=reportRows;$('reportSearch').oninput=reportRows;
-$('printReport').onclick=()=>{reportRows();window.print()};
+$('printReport').onclick=async()=>{try{await loadReportIssuer();reportRows();window.print()}catch(e){alert('Não foi possível carregar os dados do cabeçalho: '+e.message)}};
 $('csvReport').onclick=()=>{reportRows();let r=window.currentReport;if(!r)return;let lines=[r.title,...r.headers,...r.rows.map(row=>row.map(v=>String(v).replace(/"/g,'""')).map(v=>'"'+v+'"').join(';'))];let blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='relatorio-compra-protegida.csv';a.click();URL.revokeObjectURL(a.href)};
 
 render();reportRows();renderRadar();renderIntel();renderOccurrences();showView('home');// Atualizações de cadastro: máscaras nacionais e dígitos verificadores.
