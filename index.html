@@ -437,16 +437,18 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
     <div class="report-head"><div><h3 style="margin-bottom:4px">Central de relatórios</h3><div class="p-meta">Relatórios gerados a partir dos registros da sua conta, sincronizados com a nuvem após o login.</div></div><div class="quick" style="margin:0"><button class="secondary" id="printReport">Imprimir / salvar PDF</button><button class="secondary" id="csvReport">Exportar Excel (CSV)</button></div></div>
     <div class="report-controls">
       <select class="field" id="reportType">
-        <option value="overview">1. Geral de compras</option>
+        <option value="purchases">1. Minhas compras — relatório detalhado</option>
+        <option value="overview">2. Geral de compras</option>
         <option value="warranties">2. Garantias e vencimentos</option>
         <option value="issues">3. Problemas e reclamações</option>
         <option value="refunds">4. Reembolsos e benefícios</option>
         <option value="documents">5. Documentos e comprovantes</option>
         <option value="monthly">6. Resumo mensal</option>
-        <option value="intelligence">7. Inteligência de risco registrada pelo usuário</option>
+        <option value="radar">Radar de proteção — relatório de sinais</option>
+        <option value="intelligence">Inteligência de risco registrada pelo usuário</option>
         <option value="market_br">8. Panorama Brasil — comércio eletrônico 2025</option>
         <option value="global_sources">9. Mapa internacional — segurança e recalls</option>
-        <option value="occurrences">10. Histórico de ocorrências</option>
+        <option value="occurrences">Ocorrências — relatório detalhado</option>
         <option value="returns">11. Devoluções e prazos</option>
         <option value="alerts">12. Alertas e itens que exigem atenção</option>
         <option value="consolidated">13. Relatório consolidado</option>
@@ -611,11 +613,12 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
  function reportRows(){
  const type=$('reportType').value, period=$('reportPeriod').value, q=$('reportSearch').value.toLowerCase();
  const cutoff=period==='all'?null:new Date(Date.now()-Number(period)*86400000);
- const data=items.filter(x=>(x.product+' '+x.store).toLowerCase().includes(q)).filter(x=>!cutoff||new Date(x.purchaseDate+'T23:59:59')>=cutoff);
+ const searchable=x=>Object.values(x||{}).map(v=>typeof v==='object'?JSON.stringify(v):String(v??'')).join(' ').toLowerCase();
+ const data=items.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date(x.purchaseDate+'T23:59:59')>=cutoff);
  const val=a=>a.reduce((s,x)=>s+Number(x.price||0),0);
  const escv=esc;
  let title='',cards=[],rows=[],headers=[];
- if(type==='overview'){
+ if(type==='purchases'||type==='overview'){
   title='Relatório geral de compras';headers=['Produto / serviço','Loja','Data','Valor','Situação','Garantia até'];
   rows=data.map(x=>[x.product,x.store,date(x.purchaseDate),money(x.price),status(x)[0],date(x.warrantyDate)]);
   cards=[['Compras',data.length],['Total registrado',money(val(data))],['Lojas / fornecedores',new Set(data.map(x=>x.store.toLowerCase())).size]];
@@ -643,9 +646,9 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
   headers=['Produto','Loja','Data da compra','Prazo de devolução','Dias restantes','Valor','Situação'];
   rows=d.map(x=>{const remaining=days(x.returnDate);return [x.product,x.store,date(x.purchaseDate),date(x.returnDate),remaining,money(x.price),remaining<0?'Prazo encerrado':remaining===0?'Último dia':remaining<=7?'Prazo próximo':'No prazo'];});
   cards=[['Itens com prazo informado',d.length],['Prazos ainda abertos',d.filter(x=>days(x.returnDate)>=0).length],['Prazos encerrados',d.filter(x=>days(x.returnDate)<0).length],['Valor dos itens',money(val(d))]];
- }else if(type==='intelligence'){
+ }else if(type==='radar'||type==='intelligence'){
   title='Relatório de inteligência de risco registrada pelo usuário';
-  const d=intelligence.filter(x=>(x.product+' '+x.brand+' '+x.source+' '+x.country+' '+x.type).toLowerCase().includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
+  const d=intelligence.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
   headers=['Produto / modelo','Marca','País','Tipo de sinal','Prioridade','Data','Fonte','Resumo'];
   rows=d.map(x=>[x.product,x.brand||'—',x.country,x.type,x.severityLabel,date(x.date),x.source,x.summary||'—']);
   const high=d.filter(x=>x.severity==='high').length, countries=new Set(d.map(x=>x.country)).size, products=new Set(d.map(x=>(x.brand+' '+x.product).toLowerCase())).size;
@@ -653,7 +656,7 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
   if(d.length){const groups={};d.forEach(x=>{const k=(x.brand+' '+x.product).trim().toLowerCase();groups[k]=(groups[k]||0)+1});const repeated=Object.entries(groups).filter(([,n])=>n>1).length;cards.push(['Produtos com sinais repetidos',repeated]);}
  }else if(type==='occurrences'){
   title='Relatório de ocorrências e situações registradas';
-  const d=occurrences.filter(x=>(x.type+' '+x.product+' '+x.store+' '+x.description+' '+x.protocol).toLowerCase().includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
+  const d=occurrences.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
   headers=['Data','Tipo de ocorrência','Produto','Loja / vendedor','Prioridade','Situação','Protocolo','Valor','Prazo','Evidência','Descrição'];
   const labels={open:'Em aberto',progress:'Em andamento',resolved:'Resolvida',closed:'Encerrada sem solução'};
   rows=d.map(x=>[date(x.date),x.type,x.product||'—',x.store||'—',x.severity==='high'?'Alta':x.severity==='medium'?'Média':'Baixa',labels[x.status]||x.status,x.protocol||'—',money(x.amount),date(x.deadline),x.evidence||'—',x.description]);
@@ -724,7 +727,8 @@ let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''}
  $('reportOutput').innerHTML=`<div class="report-print-heading">${reportIssuerHtml()}<h2>${escv(title)}</h2><div class="report-print-meta">Período: ${periodText} · Emitido em: ${generatedAt}${q?' · Filtro: '+escv(q):''} · Registros: ${rows.length}</div></div><div class="report-grid">${cardHtml}</div>${table}${sourceNotes}<div class="report-print-footer">Documento emitido pelo Compra Protegida 14bis · ${generatedAt} · Página <span class="page-number"></span></div>`;
  window.currentReport={title,headers,rows,cards};
 }
-$('refreshReport').onclick=reportRows;$('reportType').onchange=reportRows;$('reportPeriod').onchange=reportRows;$('reportSearch').oninput=reportRows;
+function updateReportSearchHint(){const hints={purchases:'Buscar produto, loja, data, valor, situação ou garantia...',overview:'Buscar produto, loja, data, valor ou situação...',occurrences:'Buscar tipo, produto, loja, prioridade, situação, protocolo ou descrição...',radar:'Buscar produto, marca, país, tipo de sinal, prioridade ou fonte...',intelligence:'Buscar produto, marca, país, tipo de sinal, prioridade ou fonte...'};$('reportSearch').placeholder=hints[$('reportType').value]||'Buscar em todos os campos do relatório...';}
+$('refreshReport').onclick=reportRows;$('reportType').onchange=()=>{updateReportSearchHint();reportRows()};$('reportPeriod').onchange=reportRows;$('reportSearch').oninput=reportRows;updateReportSearchHint();
 $('printReport').onclick=async()=>{try{await loadReportIssuer();reportRows();window.print()}catch(e){alert('Não foi possível carregar os dados do cabeçalho: '+e.message)}};
 $('csvReport').onclick=()=>{reportRows();let r=window.currentReport;if(!r)return;let lines=[r.title,...r.headers,...r.rows.map(row=>row.map(v=>String(v).replace(/"/g,'""')).map(v=>'"'+v+'"').join(';'))];let blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='relatorio-compra-protegida.csv';a.click();URL.revokeObjectURL(a.href)};
 
