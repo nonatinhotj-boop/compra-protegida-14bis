@@ -149,6 +149,38 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 </fieldset>
 <div class="form-actions"><button type="reset" class="btn alt">Limpar</button><button type="submit" class="btn">Validar cadastro de teste</button></div><p class="form-status" id="productStatus" role="status"></p>
 </form></section>
+<section class="view" id="suppliers">
+<div class="heading"><div><h1>Cadastro de fornecedores</h1><p>Identificação fiscal, contatos, condições comerciais e dados financeiros.</p></div><span class="tag">CADASTRO EM TESTE</span></div>
+<form id="supplierForm" class="panel">
+<fieldset class="form-section"><legend>1. Identificação fiscal</legend>
+<div class="field"><label>Tipo de pessoa *</label><select name="person_type"><option>Pessoa jurídica</option><option>Pessoa física</option></select></div>
+<div class="field"><label>CPF / CNPJ *</label><input name="document" required maxlength="18" placeholder="Documento fiscal"></div>
+<div class="field"><label>Razão social / Nome *</label><input name="legal_name" required maxlength="140"></div>
+<div class="field"><label>Nome fantasia</label><input name="trade_name" maxlength="120"></div>
+<div class="field"><label>Inscrição estadual</label><input name="state_registration" maxlength="30"></div>
+<div class="field"><label>Inscrição municipal</label><input name="municipal_registration" maxlength="30"></div>
+<div class="field"><label>Regime tributário</label><select name="tax_regime"><option>Não informado</option><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option><option>MEI</option></select></div>
+</fieldset>
+<fieldset class="form-section"><legend>2. Contato e endereço</legend>
+<div class="field"><label>CEP</label><input name="cep" maxlength="9" placeholder="00000-000"></div><div class="field"><label>Endereço de faturamento / coleta</label><input name="address" maxlength="180"></div>
+<div class="field"><label>Cidade</label><input name="city" maxlength="80"></div><div class="field"><label>UF</label><input name="state" maxlength="2"></div>
+<div class="field"><label>Telefone</label><input name="phone" maxlength="20"></div><div class="field"><label>E-mail</label><input name="email" type="email" maxlength="120"></div>
+<div class="field"><label>Vendedor / representante</label><input name="representative" maxlength="100"></div>
+</fieldset>
+<fieldset class="form-section"><legend>3. Condições comerciais</legend>
+<div class="field"><label>Prazo de pagamento</label><input name="payment_terms" placeholder="Ex.: 28/35 dias"></div><div class="field"><label>Forma de pagamento</label><input name="payment_method" placeholder="PIX, boleto, transferência"></div>
+<div class="field"><label>Pedido mínimo (R$)</label><input name="minimum_order" type="number" min="0" step="0.01"></div><div class="field"><label>Prazo de entrega (dias)</label><input name="delivery_days" type="number" min="0" step="1"></div>
+<div class="field"><label>Desconto acordado (%)</label><input name="discount" type="number" min="0" max="100" step="0.01"></div>
+</fieldset>
+<fieldset class="form-section"><legend>4. Financeiro e operacional</legend>
+<div class="field"><label>Dados bancários</label><input name="bank_details" maxlength="120"></div><div class="field"><label>Chave PIX</label><input name="pix_key" maxlength="120"></div>
+<div class="field"><label>Conta contábil padrão</label><input name="accounting_account" maxlength="80"></div><div class="field"><label>Centro de custo</label><input name="cost_center" maxlength="80"></div>
+<div class="field"><label>Retenções aplicáveis</label><input name="withholdings" placeholder="IR, PIS, COFINS, CSLL, INSS"></div>
+<div class="field full"><label>Produtos fornecidos e conversão de unidade</label><textarea name="supplied_products" rows="2" placeholder="Produto, unidade faturada e fator de conversão para o estoque"></textarea></div>
+<div class="field full"><label>Observações / histórico</label><textarea name="notes" rows="2"></textarea></div>
+</fieldset>
+<div class="form-actions"><button type="reset" class="btn alt">Limpar</button><button type="submit" class="btn">Validar cadastro de teste</button></div><p class="form-status" id="supplierStatus" role="status"></p>
+</form></section>
 <section class="view" id="services"><div class="heading"><div><h1>Cadastro de serviços</h1><p>Identificação, precificação, tributação municipal e faturamento.</p></div></div>
 <form id="serviceForm" class="panel">
 <fieldset class="form-section"><legend>Identificação</legend>
@@ -180,6 +212,7 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 <section class="view" id="settings"><div class="heading"><div><h1>Configurações</h1><p>Empresas, filiais, usuários, perfis, permissões e integrações.</p></div></div><div class="module-grid"><div class="module"><strong>Empresas e filiais</strong><p>Organização multiempresa e unidades.</p></div><div class="module"><strong>Usuários e permissões</strong><p>Perfis com autorização aplicada no banco.</p></div><div class="module"><strong>Auditoria</strong><p>Registro de alterações e ações críticas.</p></div></div></section>
 </main></div>
 
+<script>
 const nav=document.getElementById('nav');
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));nav.querySelectorAll('button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));}
 nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)});
@@ -211,5 +244,20 @@ customerType.addEventListener('change',updateDocumentField);
 customerDocument.addEventListener('input',()=>{const d=digits(customerDocument.value);if(customerType.value==='PF'){customerDocument.value=d.slice(0,11).replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d{1,2})$/,'$1-$2');}else{customerDocument.value=d.slice(0,14).replace(/(\\d{2})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1/$2').replace(/(\\d{4})(\\d{1,2})$/,'$1-$2');}});
 customerForm.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customerName').value.trim();const type=customerType.value;const doc=customerDocument.value.trim();const email=document.getElementById('customerEmail').value.trim();const phone=document.getElementById('customerPhone').value.trim();const city=document.getElementById('customerCity').value.trim();const state=document.getElementById('customerState').value.trim().toUpperCase();if(!name||!doc){setCustomerMessage('Preencha nome/razão social e CPF/CNPJ.','error');return;}if(!validDocument(doc,type)){setCustomerMessage(type==='PJ'?'Informe um CNPJ com 14 números.':'Informe um CPF com 11 números.','error');return;}if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setCustomerMessage('Confira o formato do e-mail.','error');return;}if(state&&!/^[A-Z]{2}$/.test(state)){setCustomerMessage('Informe uma UF com duas letras.','error');return;}if(sessionCustomers.some(c=>digits(c.document)===digits(doc))){setCustomerMessage('Este CPF/CNPJ já foi informado nesta sessão.','error');return;}sessionCustomers.push({name,type,document:doc,email,phone,city,state,status:document.getElementById('customerStatus').value});renderCustomers();customerForm.reset();updateDocumentField();setCustomerMessage('Cadastro de teste incluído nesta sessão. Não foi gravado no banco.','success');});
 customerSearch.addEventListener('input',renderCustomers);
+
+// Formulários de produtos, fornecedores e serviços: validação visual apenas.
+// Nenhum dado é persistido, transmitido ou enviado ao Supabase.
+function bindTestForm(formId,statusId,label){
+ const form=document.getElementById(formId),status=document.getElementById(statusId);
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();status.textContent='Revise os campos obrigatórios.';status.style.color='#ffaaa5';return;}
+  status.textContent=label+' validado nesta sessão de homologação. Não foi gravado no banco.';
+  status.style.color='#9be7b0';
+ });
+}
+bindTestForm('productForm','productStatus','Produto');
+bindTestForm('supplierForm','supplierStatus','Fornecedor');
+bindTestForm('serviceForm','serviceStatus','Serviço');
 </script>
 </body></html>
