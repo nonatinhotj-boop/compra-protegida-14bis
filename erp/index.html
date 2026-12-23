@@ -103,6 +103,7 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 <div class="field"><label>SKU</label><input name="sku" maxlength="60" placeholder="Código do produto"></div>
 <div class="field"><label>Código de barras (GTIN/EAN)</label><input name="gtin" maxlength="14" inputmode="numeric" placeholder="EAN-13 / GTIN"></div>
 <div class="field"><label>Descrição do produto *</label><input name="description" required maxlength="160" placeholder="Nome para vendas e relatórios"></div>
+<div class="field"><label for="productNcm">NCM — pesquisa automática</label><div class="ncm-field"><input id="productNcm" name="ncm" maxlength="8" inputmode="numeric" placeholder="Digite o código ou pesquise pela descrição"><button type="button" class="ncm-search-btn" id="openNcmSearch" aria-label="Pesquisar NCM">⌕ NCM</button></div><small class="muted">Digite o nome do produto para buscar sugestões ou clique na lupa para pesquisar.</small></div>
 <div class="field"><label>Descrição para nota fiscal</label><input name="invoice_description" maxlength="120"></div>
 <div class="field"><label>Marca</label><input name="brand" maxlength="80"></div>
 <div class="field"><label>Categoria / Família</label><input name="category" maxlength="100" placeholder="Categoria ou família"></div>
@@ -135,7 +136,7 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 <div class="field"><label>Tabela de preço</label><input name="price_table" placeholder="Ex.: Varejo / Atacado"></div>
 </fieldset>
 <fieldset class="form-section"><legend>5. Fiscal — configuração sujeita à validação contábil</legend>
-<div class="field"><label for="productNcm">NCM</label><div class="ncm-field"><input id="productNcm" name="ncm" maxlength="8" inputmode="numeric" placeholder="Digite o código ou pesquise pela descrição"><button type="button" class="ncm-search-btn" id="openNcmSearch" aria-label="Pesquisar NCM">⌕ NCM</button></div><small class="muted">Pesquisa na tabela oficial vigente da Receita Federal / Siscomex.</small></div>
+
 <div class="field"><label>CEST</label><input name="cest" maxlength="7" inputmode="numeric"></div>
 <div class="field"><label>Origem da mercadoria</label><select name="origin"><option value="">Selecione</option><option value="0">0 — Nacional</option><option value="1">1 — Estrangeira, importação direta</option><option value="2">2 — Estrangeira, adquirida no mercado interno</option><option value="3">3 — Nacional com conteúdo de importação superior a 40%</option><option value="4">4 — Nacional produzida conforme PPB</option><option value="5">5 — Nacional com conteúdo de importação até 40%</option><option value="6">6 — Estrangeira, importação direta, sem similar nacional</option><option value="7">7 — Estrangeira, adquirida no mercado interno, sem similar nacional</option><option value="8">8 — Nacional com conteúdo de importação superior a 70%</option></select></div>
 <div class="field"><label>Regime tributário da operação</label><select name="tax_regime"><option value="">Definir conforme empresa</option><option>Simples Nacional</option><option>Regime normal</option></select></div>
