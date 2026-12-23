@@ -27,6 +27,13 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field 
 #customerMessage{margin:0}
 #customerMessage.error{color:#ffaaa5}
 #customerMessage.success{color:#9be7b0}
+
+.nav-group{display:grid;gap:4px}.nav button.nav-parent{background:#122541;border-color:#2b456b;color:#e8efff;width:100%}.nav-chevron{float:right;width:auto!important}.nav-sub{display:grid;gap:4px;padding-left:13px;border-left:1px solid #35527e;margin-left:13px}.nav-sub button{font-size:12px;padding:10px}
+fieldset.form-section{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-size:12px}
+.form-hint{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}
+.form-status{grid-column:1/-1;font-size:12px;color:#9be7b0;min-height:18px}
+@media(max-width:700px){.nav-group{display:flex;align-items:center}.nav-sub{display:flex;padding:0;border:0;margin:0}.nav-sub button{font-size:11px}.nav button.nav-parent{white-space:nowrap}.nav-chevron{display:none}fieldset.form-section{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -34,9 +41,13 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field 
 <div class="shell">
 <aside><div class="nav-label">MENU PRINCIPAL</div><nav class="nav" id="nav">
 <button class="active" data-view="dashboard"><span>▦</span>Dashboard</button>
+<div class="nav-group"><button type="button" class="nav-parent" id="cadastrosToggle" aria-expanded="true"><span>▦</span>Cadastros <span class="nav-chevron">⌄</span></button>
+<div class="nav-sub" id="cadastrosSub">
 <button data-view="customers"><span>♙</span>Clientes</button>
 <button data-view="products"><span>▣</span>Produtos</button>
+<button data-view="suppliers"><span>▤</span>Fornecedores</button>
 <button data-view="services"><span>◈</span>Serviços</button>
+</div></div>
 <button data-view="sales"><span>🛒</span>Vendas</button>
 <button data-view="pdv"><span>▤</span>PDV</button>
 <button data-view="stock"><span>▥</span>Estoque</button>
@@ -83,19 +94,87 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field 
 <div class="field" style="max-width:420px;margin-bottom:14px"><label for="customerSearch">Pesquisar cliente</label><input id="customerSearch" placeholder="Digite nome, documento ou e-mail"></div>
 <div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Documento</th><th>Contato</th><th>Cidade/UF</th><th>Situação</th></tr></thead><tbody id="customerRows"><tr><td colspan="5"><div class="empty">Nenhum cliente cadastrado nesta sessão.</div></td></tr></tbody></table></div>
 </div></section>
-<section class="view" id="products"><div class="heading"><div><h1>Cadastro de produtos</h1><p>Identificação, classificação, unidades, preços, estoque e dados fiscais.</p></div></div><div class="module-grid">
-<div class="module"><strong>Identificação</strong><p>SKU, descrição comercial, descrição completa, descrição para nota e GTIN/EAN.</p></div>
-<div class="module"><strong>Classificação</strong><p>Grupo, subgrupo, família, marca, categoria, tipo de item e situação.</p></div>
-<div class="module"><strong>Unidades e logística</strong><p>Unidade principal, conversões, peso, dimensões, lote, série e validade.</p></div>
-<div class="module"><strong>Comercial</strong><p>Custo médio, preço de venda, listas, margem e fornecedor padrão.</p></div>
-<div class="module"><strong>Estoque</strong><p>Mínimo, máximo, depósito e rastreabilidade de movimentações.</p></div>
-<div class="module"><strong>Fiscal</strong><p>NCM, CEST, origem e regras tributárias conforme operação e regime.</p></div>
-</div><p class="muted">A validação fiscal e a persistência serão implementadas após a leitura do banco e a revisão das regras tributárias.</p></section>
-<section class="view" id="services"><div class="heading"><div><h1>Cadastro de serviços</h1><p>Descrição, unidade de cobrança, preço e classificação fiscal aplicável.</p></div></div><div class="panel"><div class="empty">Estrutura do cadastro definida. A gravação será habilitada com a camada de dados segura.</div></div></section>
+<section class="view" id="products">
+<div class="heading"><div><h1>Cadastro de produtos</h1><p>Identificação, variações, logística, estoque, preços, fiscal e vínculos.</p></div><span class="tag">CADASTRO EM TESTE</span></div>
+<form id="productForm" class="panel">
+<fieldset class="form-section"><legend>1. Identificação</legend>
+<div class="field"><label>Código interno *</label><input name="internal_code" required maxlength="40" placeholder="Ex.: PRD-0001"></div>
+<div class="field"><label>SKU</label><input name="sku" maxlength="60" placeholder="Código do produto"></div>
+<div class="field"><label>Código de barras (GTIN/EAN)</label><input name="gtin" maxlength="14" inputmode="numeric" placeholder="EAN-13 / GTIN"></div>
+<div class="field"><label>Descrição do produto *</label><input name="description" required maxlength="160" placeholder="Nome para vendas e relatórios"></div>
+<div class="field"><label>Descrição para nota fiscal</label><input name="invoice_description" maxlength="120"></div>
+<div class="field"><label>Marca</label><input name="brand" maxlength="80"></div>
+<div class="field"><label>Categoria / Família</label><input name="category" maxlength="100" placeholder="Categoria ou família"></div>
+<div class="field"><label>Fotos do produto</label><input name="photos" type="file" accept="image/*" multiple></div>
+</fieldset>
+<fieldset class="form-section"><legend>2. Tipo e estrutura</legend>
+<div class="field"><label>Tipo de produto</label><select name="product_type"><option>Simples</option><option>Com grade / variações</option><option>Kit</option><option>Fabricado</option></select></div>
+<div class="field"><label>Variação (cor / tamanho)</label><input name="variants" placeholder="Ex.: Azul; P, M, G"></div>
+<div class="field"><label>Unidade de medida comercial *</label><select name="unit" required><option value="">Selecione</option><option>UN</option><option>KG</option><option>G</option><option>L</option><option>ML</option><option>M</option><option>M2</option><option>CX</option><option>PCT</option><option>H</option></select></div>
+<div class="field"><label>Fator de conversão</label><input name="conversion_factor" type="number" min="0" step="0.0001" placeholder="Ex.: 12 unidades por caixa"></div>
+<div class="field"><label>Unidade de conversão</label><input name="conversion_unit" placeholder="Ex.: CX para UN"></div>
+<div class="field"><label>Peso (kg)</label><input name="weight" type="number" min="0" step="0.001"></div>
+<div class="field"><label>Dimensões (cm) — A × L × C</label><input name="dimensions" placeholder="Ex.: 10 × 20 × 30"></div>
+<div class="field full"><label>Ficha técnica / matérias-primas (produto fabricado ou kit)</label><textarea name="bill_of_materials" rows="2" placeholder="Informe componentes e quantidades; estrutura detalhada será habilitada no módulo de produção."></textarea></div>
+</fieldset>
+<fieldset class="form-section"><legend>3. Estoque e rastreabilidade</legend>
+<div class="field"><label>Saldo inicial</label><input name="opening_stock" type="number" step="0.001" min="0" value="0"></div>
+<div class="field"><label>Estoque mínimo</label><input name="min_stock" type="number" step="0.001" min="0"></div>
+<div class="field"><label>Estoque máximo</label><input name="max_stock" type="number" step="0.001" min="0"></div>
+<div class="field"><label>Depósito / endereço</label><input name="warehouse" maxlength="100" placeholder="Ex.: Loja principal / Rua A - Prateleira 2"></div>
+<div class="field"><label>Controle de lote</label><select name="lot_control"><option>Não</option><option>Sim</option></select></div>
+<div class="field"><label>Controle de validade</label><select name="expiry_control"><option>Não</option><option>Sim</option></select></div>
+</fieldset>
+<fieldset class="form-section"><legend>4. Preços e custos</legend>
+<div class="field"><label>Custo de compra (R$)</label><input name="purchase_cost" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Custo médio (R$)</label><input name="average_cost" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Margem (%)</label><input name="margin" type="number" step="0.01"></div>
+<div class="field"><label>Markup (%)</label><input name="markup" type="number" step="0.01"></div>
+<div class="field"><label>Preço de venda (R$)</label><input name="sale_price" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Tabela de preço</label><input name="price_table" placeholder="Ex.: Varejo / Atacado"></div>
+</fieldset>
+<fieldset class="form-section"><legend>5. Fiscal — configuração sujeita à validação contábil</legend>
+<div class="field"><label>NCM</label><input name="ncm" maxlength="8" inputmode="numeric" placeholder="8 dígitos"></div>
+<div class="field"><label>CEST</label><input name="cest" maxlength="7" inputmode="numeric"></div>
+<div class="field"><label>Origem da mercadoria</label><select name="origin"><option value="">Selecione</option><option value="0">0 — Nacional</option><option value="1">1 — Estrangeira, importação direta</option><option value="2">2 — Estrangeira, adquirida no mercado interno</option><option value="3">3 — Nacional com conteúdo de importação superior a 40%</option><option value="4">4 — Nacional produzida conforme PPB</option><option value="5">5 — Nacional com conteúdo de importação até 40%</option><option value="6">6 — Estrangeira, importação direta, sem similar nacional</option><option value="7">7 — Estrangeira, adquirida no mercado interno, sem similar nacional</option><option value="8">8 — Nacional com conteúdo de importação superior a 70%</option></select></div>
+<div class="field"><label>Regime tributário da operação</label><select name="tax_regime"><option value="">Definir conforme empresa</option><option>Simples Nacional</option><option>Regime normal</option></select></div>
+<div class="field"><label>CST</label><input name="cst" maxlength="3" placeholder="Conforme enquadramento"></div>
+<div class="field"><label>CSOSN</label><input name="csosn" maxlength="3" placeholder="Quando aplicável"></div>
+<p class="form-hint">NCM, CEST, CST/CSOSN e regras fiscais não serão calculados automaticamente nesta fase. A parametrização depende da operação, UF, regime tributário e validação do contador.</p>
+</fieldset>
+<fieldset class="form-section"><legend>6. Vínculos e disponibilidade</legend>
+<div class="field"><label>Fornecedor habitual</label><input name="preferred_supplier" placeholder="Fornecedor principal"></div>
+<div class="field"><label>Filiais / lojas habilitadas</label><input name="branches" placeholder="Todas ou informe as filiais"></div>
+<div class="field"><label>Situação</label><select name="status"><option>Ativo</option><option>Inativo</option></select></div>
+</fieldset>
+<div class="form-actions"><button type="reset" class="btn alt">Limpar</button><button type="submit" class="btn">Validar cadastro de teste</button></div><p class="form-status" id="productStatus" role="status"></p>
+</form></section>
+<section class="view" id="services"><div class="heading"><div><h1>Cadastro de serviços</h1><p>Identificação, precificação, tributação municipal e faturamento.</p></div></div>
+<form id="serviceForm" class="panel">
+<fieldset class="form-section"><legend>Identificação</legend>
+<div class="field"><label>Código interno *</label><input name="code" required maxlength="40"></div><div class="field"><label>Descrição do serviço *</label><input name="description" required maxlength="160"></div>
+<div class="field"><label>Categoria</label><input name="category" maxlength="80"></div><div class="field"><label>Tipo</label><select name="type"><option>Execução própria</option><option>Terceirizado</option><option>Recorrente / contrato</option></select></div>
+<div class="field"><label>Unidade de cobrança</label><select name="billing_unit"><option>Serviço</option><option>Hora técnica</option><option>Dia</option><option>Mês</option><option>Unidade</option></select></div>
+</fieldset>
+<fieldset class="form-section"><legend>Precificação e custos</legend>
+<div class="field"><label>Valor unitário / hora (R$)</label><input name="unit_price" type="number" min="0" step="0.01"></div><div class="field"><label>Custo de mão de obra (R$)</label><input name="labor_cost" type="number" min="0" step="0.01"></div>
+<div class="field"><label>Custo de insumos (R$)</label><input name="input_cost" type="number" min="0" step="0.01"></div><div class="field"><label>Margem prevista (%)</label><input name="margin" type="number" step="0.01"></div>
+</fieldset>
+<fieldset class="form-section"><legend>Fiscal — NFS-e</legend>
+<div class="field"><label>Código municipal / LC 116</label><input name="municipal_service_code" maxlength="30"></div><div class="field"><label>NBS (quando exigida)</label><input name="nbs" maxlength="20"></div>
+<div class="field"><label>Alíquota de ISS (%)</label><input name="iss_rate" type="number" min="0" max="100" step="0.01"></div><div class="field"><label>Local de incidência</label><input name="tax_location" placeholder="Município/UF"></div>
+<div class="field"><label>Retenções</label><input name="retentions" placeholder="IR, PIS, COFINS, CSLL, INSS"></div>
+<p class="form-hint">Código municipal, NBS, ISS e retenções devem ser conferidos conforme município, natureza do serviço e legislação vigente.</p>
+</fieldset>
+<fieldset class="form-section"><legend>Financeiro e faturamento</legend>
+<div class="field"><label>Conta contábil</label><input name="accounting_account"></div><div class="field"><label>Centro de custo</label><input name="cost_center"></div>
+<div class="field"><label>Natureza da receita</label><input name="revenue_nature"></div><div class="field"><label>Regra de cobrança</label><select name="billing_rule"><option>Avulsa</option><option>Mensalidade</option><option>Por contrato</option><option>Por medição</option></select></div>
+</fieldset>
+<div class="form-actions"><button type="reset" class="btn alt">Limpar</button><button type="submit" class="btn">Validar cadastro de teste</button></div><p class="form-status" id="serviceStatus" role="status"></p></form></section>
 <section class="view" id="sales"><div class="heading"><div><h1>Vendas</h1><p>Orçamentos, pedidos, vendas, pagamentos e devoluções.</p></div></div><div class="module-grid"><div class="module"><strong>Orçamentos</strong><p>Preparação e envio de propostas.</p></div><div class="module"><strong>Pedidos</strong><p>Conversão de orçamento e acompanhamento.</p></div><div class="module"><strong>Vendas</strong><p>Itens, descontos autorizados e pagamentos.</p></div></div></section>
 <section class="view" id="pdv"><div class="heading"><div><h1>PDV · Ponto de venda</h1><p>Venda rápida integrada ao caixa, estoque e financeiro.</p></div></div><div class="panel"><h2>Frente de caixa</h2><div class="empty">A operação de caixa será ativada depois da implementação transacional no banco: abertura, venda, pagamentos, sangria, suprimento e fechamento. Nenhuma venda fictícia será registrada.</div></div></section>
 <section class="view" id="stock"><div class="heading"><div><h1>Estoque</h1><p>Saldo, depósitos, entradas, saídas, transferências e inventário.</p></div></div><div class="module-grid"><div class="module"><strong>Posição de estoque</strong><p>Saldo por produto e local.</p></div><div class="module"><strong>Movimentações</strong><p>Entradas, saídas e ajustes auditados.</p></div><div class="module"><strong>Inventário</strong><p>Contagem e acerto com justificativa.</p></div></div></section>
-<section class="view" id="purchases"><div class="heading"><div><h1>Compras</h1><p>Fornecedores, pedidos e recebimento de mercadorias.</p></div></div><div class="module-grid"><div class="module"><strong>Fornecedores</strong><p>Cadastro e condições comerciais.</p></div><div class="module"><strong>Pedidos de compra</strong><p>Itens, aprovação e acompanhamento.</p></div><div class="module"><strong>Recebimento</strong><p>Entrada total ou parcial e geração de títulos.</p></div></div></section>
+<section class="view" id="purchases"><div class="heading"><div><h1>Compras</h1><p>Pedidos, recebimento e histórico com fornecedores.</p></div><button class="btn alt" data-go="suppliers">Abrir fornecedores</button></div><div class="module-grid"><div class="module"><strong>Fornecedores</strong><p>Cadastro completo disponível em Cadastros → Fornecedores.</p></div><div class="module"><strong>Pedidos de compra</strong><p>Itens, aprovação e acompanhamento.</p></div><div class="module"><strong>Recebimento</strong><p>Entrada total ou parcial e geração de títulos.</p></div></div></section>
 <section class="view" id="finance"><div class="heading"><div><h1>Financeiro</h1><p>Contas a pagar, receber, caixa, bancos e conciliação.</p></div></div><div class="module-grid"><div class="module"><strong>Contas a pagar</strong><p>Vencimentos, baixas parciais e histórico.</p></div><div class="module"><strong>Contas a receber</strong><p>Carteira, recebimentos e inadimplência.</p></div><div class="module"><strong>Caixa e bancos</strong><p>Movimentações e conciliação.</p></div></div></section>
 <section class="view" id="reports"><div class="heading"><div><h1>Relatórios</h1><p>Indicadores por período, empresa e filial.</p></div></div><div class="empty">Os relatórios serão conectados aos dados reais depois da implementação dos módulos.</div></section>
 <section class="view" id="settings"><div class="heading"><div><h1>Configurações</h1><p>Empresas, filiais, usuários, perfis, permissões e integrações.</p></div></div><div class="module-grid"><div class="module"><strong>Empresas e filiais</strong><p>Organização multiempresa e unidades.</p></div><div class="module"><strong>Usuários e permissões</strong><p>Perfis com autorização aplicada no banco.</p></div><div class="module"><strong>Auditoria</strong><p>Registro de alterações e ações críticas.</p></div></div></section>
