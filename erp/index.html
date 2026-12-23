@@ -135,14 +135,25 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 <div class="field"><label>Preço de venda (R$)</label><input name="sale_price" type="number" min="0" step="0.01"></div>
 <div class="field"><label>Tabela de preço</label><input name="price_table" placeholder="Ex.: Varejo / Atacado"></div>
 </fieldset>
-<fieldset class="form-section"><legend>5. Fiscal — configuração sujeita à validação contábil</legend>
-
-<div class="field"><label>CEST</label><input name="cest" maxlength="7" inputmode="numeric"></div>
+<fieldset class="form-section"><legend>5. Fiscal — classificação e reforma tributária</legend>
+<div class="field"><label>Descrição oficial da NCM</label><input name="ncm_description" id="productNcmDescription" readonly placeholder="Será preenchida ao localizar o NCM"></div>
+<div class="field"><label>CEST</label><input name="cest" maxlength="7" inputmode="numeric" placeholder="Quando aplicável"></div>
 <div class="field"><label>Origem da mercadoria</label><select name="origin"><option value="">Selecione</option><option value="0">0 — Nacional</option><option value="1">1 — Estrangeira, importação direta</option><option value="2">2 — Estrangeira, adquirida no mercado interno</option><option value="3">3 — Nacional com conteúdo de importação superior a 40%</option><option value="4">4 — Nacional produzida conforme PPB</option><option value="5">5 — Nacional com conteúdo de importação até 40%</option><option value="6">6 — Estrangeira, importação direta, sem similar nacional</option><option value="7">7 — Estrangeira, adquirida no mercado interno, sem similar nacional</option><option value="8">8 — Nacional com conteúdo de importação superior a 70%</option></select></div>
-<div class="field"><label>Regime tributário da operação</label><select name="tax_regime"><option value="">Definir conforme empresa</option><option>Simples Nacional</option><option>Regime normal</option></select></div>
-<div class="field"><label>CST</label><input name="cst" maxlength="3" placeholder="Conforme enquadramento"></div>
-<div class="field"><label>CSOSN</label><input name="csosn" maxlength="3" placeholder="Quando aplicável"></div>
-<p class="form-hint">NCM, CEST, CST/CSOSN e regras fiscais não serão calculados automaticamente nesta fase. A parametrização depende da operação, UF, regime tributário e validação do contador.</p>
+<div class="field"><label>Regime tributário da empresa</label><select name="tax_regime"><option value="">Definir nas configurações da empresa</option><option>Simples Nacional</option><option>Regime normal</option></select></div>
+<div class="field"><label>CST ICMS</label><input name="cst" maxlength="3" placeholder="Conforme operação"></div>
+<div class="field"><label>CSOSN</label><input name="csosn" maxlength="3" placeholder="Quando aplicável ao Simples"></div>
+<div class="field"><label>CST IBS/CBS</label><input name="cst_ibs_cbs" maxlength="3" inputmode="numeric" placeholder="Tabela oficial vigente"></div>
+<div class="field"><label>cClassTrib IBS/CBS</label><input name="cclasstrib" maxlength="6" inputmode="numeric" placeholder="Código de 6 dígitos"></div>
+<div class="field"><label>cCredPres — crédito presumido</label><input name="ccredpres" maxlength="10" placeholder="Quando aplicável"></div>
+<div class="field"><label>Alíquota IBS estadual (%)</label><input name="ibs_uf" type="number" min="0" step="0.0001" placeholder="Conforme vigência/operação"></div>
+<div class="field"><label>Alíquota IBS municipal (%)</label><input name="ibs_mun" type="number" min="0" step="0.0001"></div>
+<div class="field"><label>Alíquota CBS (%)</label><input name="cbs" type="number" min="0" step="0.0001"></div>
+<div class="field"><label>Imposto Seletivo — CST / classificação</label><input name="is_classification" maxlength="20" placeholder="Somente quando aplicável"></div>
+<div class="field"><label>Alíquota IS (%)</label><input name="is_rate" type="number" min="0" step="0.0001"></div>
+<div class="field"><label>Vigência / versão da tabela consultada</label><input name="fiscal_table_version" id="fiscalTableVersion" readonly value="Referência: NF-e IT 2025.002 v1.71 (30/10/2026) e IT 2026.004 v1.00 (18/12/2026)"></div>
+<p class="form-hint">As tabelas oficiais de CST/cClassTrib não estabelecem uma correspondência universal de um único código para cada NCM. A classificação depende do enquadramento legal do produto e da operação. As alíquotas dependem da legislação vigente, destino, regime e operação. Os campos são sugestões/parametrização e exigem validação fiscal antes da emissão.</p>
+<div class="field full"><div class="actions"><a class="btn alt" href="https://dfe-portal.svrs.rs.gov.br/DFE/TabelaClassificacaoTributaria" target="_blank" rel="noopener">Consultar CST / cClassTrib oficial</a><a class="btn alt" href="https://portalunico.siscomex.gov.br/classif/#/nomenclatura/avancada?perfil=publico" target="_blank" rel="noopener">Consultar NCM oficial</a><a class="btn alt" href="https://dfe-portal.svrs.rs.gov.br/DFE/TabelaCreditoPresumido" target="_blank" rel="noopener">Consultar crédito presumido</a></div></div>
+<p class="form-hint" id="fiscalLookupStatus" role="status">Ao informar GTIN, o sistema tentará identificar o produto. Ao informar NCM, buscará a descrição oficial. A pesquisa da classificação tributária oficial fica disponível nos links acima.</p>
 </fieldset>
 <fieldset class="form-section"><legend>6. Vínculos e disponibilidade</legend>
 <div class="field"><label>Fornecedor habitual</label><input name="preferred_supplier" placeholder="Fornecedor principal"></div>
@@ -298,7 +309,7 @@ customerSearch.addEventListener('input',renderCustomers);
    const left=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small');
    strong.textContent=item.description;small.textContent='Vigência: '+(item.start||'não informada')+' até '+(item.end||'vigente/sem data final');
    left.append(strong,small);const right=document.createElement('b');right.textContent=item.code;
-   button.append(left,right);button.addEventListener('click',()=>{productNcm.value=item.code;productNcm.dispatchEvent(new Event('change',{bubbles:true}));ncmDialog.close();});
+   button.append(left,right);button.addEventListener('click',()=>{productNcm.value=item.code;productNcm.dispatchEvent(new Event('change',{bubbles:true}));const ncmDesc=document.getElementById('productNcmDescription');if(ncmDesc)ncmDesc.value=item.description;const fiscalStatus=document.getElementById('fiscalLookupStatus');if(fiscalStatus)fiscalStatus.textContent='NCM localizado na tabela oficial: '+item.code+' — '+item.description+'. A classificação IBS/CBS deve ser conferida conforme a operação.';ncmDialog.close();});
    ncmResults.append(button);
   });
  }
@@ -333,8 +344,25 @@ customerSearch.addEventListener('input',renderCustomers);
  productDescription.addEventListener('input',()=>{
   // A pesquisa NCM por descrição é aberta pela lupa ou após uma consulta GTIN.
  });
+ productNcm.addEventListener('change',async()=>{
+  const code=productNcm.value.replace(/\\D/g,'');
+  if(code.length!==8)return;
+  productNcm.value=code;
+  const status=document.getElementById('fiscalLookupStatus');
+  if(status)status.textContent='Consultando a descrição oficial do NCM '+code+'…';
+  try{
+   const catalog=await loadNcm();
+   const found=catalog.find(item=>item.code===code);
+   const desc=document.getElementById('productNcmDescription');
+   if(found){
+    if(desc)desc.value=found.description;
+    if(status)status.textContent='NCM localizado: '+found.code+' — '+found.description+'. Confira a classificação tributária aplicável à operação.';
+   }else if(status)status.textContent='O código não foi encontrado na tabela NCM vigente. Confira a vigência no Classif.';
+  }catch(error){if(status)status.textContent='Não foi possível consultar a descrição NCM agora. Use o Classif oficial para confirmar o código.';}
+ });
  productNcm.addEventListener('input',()=>{
-  const q=productNcm.value.trim();if(q.length>=3){clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>openNcm(q),700);}
+  const q=productNcm.value.trim();
+  if(q.length>=3&&!/^\\d{8}$/.test(q)){clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>openNcm(q),700);}
  });
  ncmDialog.addEventListener('click',event=>{if(event.target===ncmDialog)ncmDialog.close();});
 
@@ -375,9 +403,11 @@ customerSearch.addEventListener('input',renderCustomers);
    const brand=String(product.brands||'').split(',')[0].trim();
    const categories=String(product.categories||'').split(',').slice(0,3).join(' ').trim();
    if(name&&!productDescription.value.trim())productDescription.value=name;
+   const invoiceDescription=document.querySelector('#productForm [name="invoice_description"]');
+   if(name&&invoiceDescription&&!invoiceDescription.value.trim())invoiceDescription.value=name;
    const brandInput=document.querySelector('#productForm [name="brand"]');
    if(brand&&brandInput&&!brandInput.value.trim())brandInput.value=brand;
-   if(name){gtinStatus.textContent='Produto localizado: '+name+'. '+(brand?'Marca: '+brand+'. ':'')+'Confira e selecione uma sugestão de NCM.';openNcm([name,categories].filter(Boolean).join(' '));}
+   if(name){gtinStatus.textContent='Produto localizado: '+name+'. '+(brand?'Marca: '+brand+'. ':'')+'Confira a sugestão de NCM.';const fiscalStatus=document.getElementById('fiscalLookupStatus');if(fiscalStatus)fiscalStatus.textContent='GTIN identificado na base pública. Nome e marca foram sugeridos; NCM e tributos precisam de confirmação fiscal.';openNcm([name,categories].filter(Boolean).join(' '));}
    else gtinStatus.textContent='Código localizado, mas sem descrição. Preencha a descrição e pesquise o NCM pela lupa.';
   }catch(error){
    lastGtinLookup='';
