@@ -322,7 +322,7 @@ customerSearch.addEventListener('input',renderCustomers);
    const digitsQuery=query.replace(/\D/g,'');
    const words=query.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/).filter(w=>w.length>1);
    let rows;
-   if(digitsQuery.length>=2&&/^\\d[\\d.\\-\\s]*$/.test(query)){
+   if(digitsQuery.length>=2&&/^\d[\d.\-\s]*$/.test(query)){
     rows=catalog.filter(item=>item.code.includes(digitsQuery)).sort((a,b)=>a.code.localeCompare(b.code));
    }else{
     const ranked=catalog.map(item=>{
@@ -345,7 +345,7 @@ customerSearch.addEventListener('input',renderCustomers);
   // A pesquisa NCM por descrição é aberta pela lupa ou após uma consulta GTIN.
  });
  productNcm.addEventListener('change',async()=>{
-  const code=productNcm.value.replace(/\\D/g,'');
+  const code=productNcm.value.replace(/\D/g,'');
   if(code.length!==8)return;
   productNcm.value=code;
   const status=document.getElementById('fiscalLookupStatus');
@@ -362,7 +362,7 @@ customerSearch.addEventListener('input',renderCustomers);
  });
  productNcm.addEventListener('input',()=>{
   const q=productNcm.value.trim();
-  if(q.length>=3&&!/^\\d{8}$/.test(q)){clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>openNcm(q),700);}
+  if(q.length>=3&&!/^\d{8}$/.test(q)){clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>openNcm(q),700);}
  });
  ncmDialog.addEventListener('click',event=>{if(event.target===ncmDialog)ncmDialog.close();});
 
