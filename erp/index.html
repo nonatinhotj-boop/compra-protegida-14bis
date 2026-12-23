@@ -99,7 +99,7 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 <div class="heading"><div><h1>Cadastro de produtos</h1><p>Identificação, variações, logística, estoque, preços, fiscal e vínculos.</p></div><span class="tag">CADASTRO EM TESTE</span></div>
 <form id="productForm" class="panel">
 <fieldset class="form-section"><legend>1. Identificação</legend>
-<div class="field"><label>Código interno *</label><input name="internal_code" required maxlength="40" placeholder="Ex.: PRD-0001"></div>
+<div class="field"><label>Código de cadastro *</label><input name="internal_code" id="productInternalCode" required readonly inputmode="numeric" placeholder="Gerado automaticamente: 1, 2, 3..."><small class="muted">Número sequencial automático, sem prefixo.</small></div>
 <div class="field"><label>SKU</label><input name="sku" maxlength="60" placeholder="Código do produto"></div>
 <div class="field"><label for="productGtin">Código de barras (GTIN/EAN)</label><div class="gtin-field"><input id="productGtin" name="gtin" maxlength="14" inputmode="numeric" autocomplete="off" placeholder="Bipe ou digite o código de barras"><button type="button" class="ncm-search-btn" id="lookupGtin">Buscar produto</button></div><small class="muted" id="gtinStatus" role="status">Ao informar um GTIN válido, o sistema consulta a base de produtos disponível e sugere a pesquisa de NCM.</small></div>
 <div class="field"><label>Descrição do produto *</label><input name="description" required maxlength="160" placeholder="Nome para vendas e relatórios"></div>
@@ -425,6 +425,35 @@ customerSearch.addEventListener('input',renderCustomers);
   if([8,12,13,14].includes(code.length)){clearTimeout(gtinTimer);gtinTimer=setTimeout(lookupProductByGtin,900);}
  });
  
+// Código numérico sequencial do cadastro de produtos (homologação local).
+const productInternalCode=document.getElementById('productInternalCode');
+const PRODUCT_SEQUENCE_KEY='14bis_erp_product_sequence_v1';
+function ensureProductInternalCode(){
+ if(!productInternalCode||productInternalCode.value)return productInternalCode?.value||'';
+ let next='1';
+ try{
+  const current=localStorage.getItem(PRODUCT_SEQUENCE_KEY);
+  if(current&&/^\\d+$/.test(current))next=(BigInt(current)+1n).toString();
+  localStorage.setItem(PRODUCT_SEQUENCE_KEY,next);
+ }catch(error){
+  next=String(window.__14bisProductSequence=(window.__14bisProductSequence||0)+1);
+ }
+ productInternalCode.value=next;
+ return next;
+}
+const productGtinForCode=document.getElementById('productGtin');
+if(productGtinForCode)productGtinForCode.addEventListener('input',()=>{
+ const code=String(productGtinForCode.value||'').replace(/\\D/g,'');
+ if([8,12,13,14].includes(code.length))ensureProductInternalCode();
+});
+const productNcmForCode=document.getElementById('productNcm');
+if(productNcmForCode)productNcmForCode.addEventListener('input',()=>{
+ const code=String(productNcmForCode.value||'').replace(/\\D/g,'');
+ if(code.length===8)ensureProductInternalCode();
+});
+const productFormForCode=document.getElementById('productForm');
+if(productFormForCode)productFormForCode.addEventListener('submit',()=>ensureProductInternalCode(),true);
+
 // Formulários de produtos, fornecedores e serviços: validação visual apenas.
 // Nenhum dado é persistido, transmitido ou enviado ao Supabase.
 function bindTestForm(formId,statusId,label){
