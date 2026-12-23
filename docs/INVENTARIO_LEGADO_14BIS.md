@@ -126,3 +126,11 @@ A refatoração do `index.html` só deve começar depois de:
 - [ ] Estado real do banco Supabase confirmado em modo somente leitura.
 - [ ] Backup e estratégia de reversão confirmados.
 - [ ] Plano detalhado de migração de dados aprovado.
+
+
+
+## 10. Resultado da verificação de acesso Supabase (23/12/2026)
+
+A conexão Supabase disponível nesta sessão retornou apenas o projeto `natus-erp-oficial` (ref `zrrwhebgcctpvyfjbgfy`). Esse é o projeto do NATUS ERP e foi deliberadamente **não utilizado** nesta migração.
+
+O projeto legado documentado como `ttbequbnixfcfrbofxmy` não apareceu na lista de projetos acessíveis. Portanto, não foi executada nenhuma consulta ao banco legado e seu estado real continua pendente de confirmação. Para prosseguir com o inventário somente leitura, será necessário disponibilizar acesso autorizado ao projeto correto na integração Supabase. Não compartilhar chaves ou senhas no chat.
