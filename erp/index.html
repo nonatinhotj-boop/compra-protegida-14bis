@@ -315,7 +315,7 @@ customerSearch.addEventListener('input',renderCustomers);
     rows=catalog.filter(item=>item.code.includes(digitsQuery)).sort((a,b)=>a.code.localeCompare(b.code));
    }else{
     const ranked=catalog.map(item=>{
-     const desc=item.description.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');
+     const desc=item.description.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
      const matches=words.filter(word=>desc.includes(word)).length;
      return {item,matches,score:matches/Math.max(words.length,1)};
     }).filter(x=>x.matches>0).sort((a,b)=>b.score-a.score||b.matches-a.matches||a.item.code.localeCompare(b.item.code));
@@ -345,7 +345,7 @@ customerSearch.addEventListener('input',renderCustomers);
  const lookupGtinButton=document.getElementById('lookupGtin');
  let gtinTimer=null,lastGtinLookup='';
  function validGtin(value){
-  const code=String(value||'').replace(/\\D/g,'');
+  const code=String(value||'').replace(/\D/g,'');
   if(![8,12,13,14].includes(code.length))return false;
   const body=code.slice(0,-1),check=Number(code.slice(-1));
   let sum=0,weight=3;
@@ -353,7 +353,7 @@ customerSearch.addEventListener('input',renderCustomers);
   return (10-(sum%10))%10===check;
  }
  async function lookupProductByGtin(){
-  const code=String(productGtin.value||'').replace(/\\D/g,'');
+  const code=String(productGtin.value||'').replace(/\D/g,'');
   productGtin.value=code;
   if(![8,12,13,14].includes(code.length)){gtinStatus.textContent='Informe um GTIN/EAN com 8, 12, 13 ou 14 dígitos.';return;}
   if(!validGtin(code)){gtinStatus.textContent='O dígito verificador do GTIN não confere. Confira o código de barras.';return;}
@@ -386,11 +386,11 @@ customerSearch.addEventListener('input',renderCustomers);
  lookupGtinButton.addEventListener('click',lookupProductByGtin);
  productGtin.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();lookupProductByGtin();}});
  productGtin.addEventListener('blur',()=>{
-  const code=String(productGtin.value||'').replace(/\\D/g,'');
+  const code=String(productGtin.value||'').replace(/\D/g,'');
   if([8,12,13,14].includes(code.length)&&code!==lastGtinLookup){clearTimeout(gtinTimer);gtinTimer=setTimeout(lookupProductByGtin,250);}
  });
  productGtin.addEventListener('input',()=>{
-  const code=String(productGtin.value||'').replace(/\\D/g,'');
+  const code=String(productGtin.value||'').replace(/\D/g,'');
   if([8,12,13,14].includes(code.length)){clearTimeout(gtinTimer);gtinTimer=setTimeout(lookupProductByGtin,900);}
  });
  
