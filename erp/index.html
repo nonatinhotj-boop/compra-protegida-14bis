@@ -270,7 +270,7 @@ customerSearch.addEventListener('input',renderCustomers);
     const digitsCode=String(code).replace(/\D/g,'');
     const desc=String(description).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
     const key=digitsCode+'|'+desc;
-    if(digitsCode&&desc&&!seen.has(key)){seen.add(key);found.push({code:digitsCode,description:desc,start:value.dataInicio??value.Data_Inicio??value.data_inicio??'',end:value.dataFim??value.Data_Fim??value.data_fim??''});}
+    if(digitsCode.length===8&&desc&&!seen.has(key)){seen.add(key);found.push({code:digitsCode,description:desc,start:value.dataInicio??value.Data_Inicio??value.data_inicio??'',end:value.dataFim??value.Data_Fim??value.data_fim??''});}
    }
    Object.values(value).forEach(walk);
   }
@@ -373,10 +373,11 @@ customerSearch.addEventListener('input',renderCustomers);
    const product=payload.product;
    const name=String(product.product_name_pt||product.product_name||product.product_name_en||'').trim();
    const brand=String(product.brands||'').split(',')[0].trim();
+   const categories=String(product.categories||'').split(',').slice(0,3).join(' ').trim();
    if(name&&!productDescription.value.trim())productDescription.value=name;
    const brandInput=document.querySelector('#productForm [name="brand"]');
    if(brand&&brandInput&&!brandInput.value.trim())brandInput.value=brand;
-   if(name){gtinStatus.textContent='Produto localizado: '+name+'. '+(brand?'Marca: '+brand+'. ':'')+'Confira e selecione uma sugestão de NCM.';openNcm(name);}
+   if(name){gtinStatus.textContent='Produto localizado: '+name+'. '+(brand?'Marca: '+brand+'. ':'')+'Confira e selecione uma sugestão de NCM.';openNcm([name,categories].filter(Boolean).join(' '));}
    else gtinStatus.textContent='Código localizado, mas sem descrição. Preencha a descrição e pesquise o NCM pela lupa.';
   }catch(error){
    lastGtinLookup='';
