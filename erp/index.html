@@ -247,6 +247,90 @@ customerDocument.addEventListener('input',()=>{const d=digits(customerDocument.v
 customerForm.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customerName').value.trim();const type=customerType.value;const doc=customerDocument.value.trim();const email=document.getElementById('customerEmail').value.trim();const phone=document.getElementById('customerPhone').value.trim();const city=document.getElementById('customerCity').value.trim();const state=document.getElementById('customerState').value.trim().toUpperCase();if(!name||!doc){setCustomerMessage('Preencha nome/razão social e CPF/CNPJ.','error');return;}if(!validDocument(doc,type)){setCustomerMessage(type==='PJ'?'Informe um CNPJ com 14 números.':'Informe um CPF com 11 números.','error');return;}if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){setCustomerMessage('Confira o formato do e-mail.','error');return;}if(state&&!/^[A-Z]{2}$/.test(state)){setCustomerMessage('Informe uma UF com duas letras.','error');return;}if(sessionCustomers.some(c=>digits(c.document)===digits(doc))){setCustomerMessage('Este CPF/CNPJ já foi informado nesta sessão.','error');return;}sessionCustomers.push({name,type,document:doc,email,phone,city,state,status:document.getElementById('customerStatus').value});renderCustomers();customerForm.reset();updateDocumentField();setCustomerMessage('Cadastro de teste incluído nesta sessão. Não foi gravado no banco.','success');});
 customerSearch.addEventListener('input',renderCustomers);
 
+// Pesquisa NCM pela tabela oficial pública do Classif/Siscomex.
+ // Consulta em memória nesta homologação; ainda não grava no banco.
+ const NCM_SOURCE='https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO';
+ const ncmDialog=document.getElementById('ncmDialog');
+ const ncmQuery=document.getElementById('ncmQuery');
+ const ncmStatus=document.getElementById('ncmStatus');
+ const ncmResults=document.getElementById('ncmResults');
+ const productNcm=document.getElementById('productNcm');
+ const productDescription=document.querySelector('#productForm [name="description"]');
+ let ncmCatalog=null,ncmLoadPromise=null,ncmTimer=null,lastNcmQuery='';
+ function flattenNcm(data){
+  const found=[],seen=new Set();
+  function walk(value){
+   if(!value)return;
+   if(Array.isArray(value)){value.forEach(walk);return;}
+   if(typeof value!=='object')return;
+   const code=value.codigo??value.codigoNcm??value.ncm??value.code;
+   const description=value.descricao??value.descricaoNcm??value.description;
+   if(code!=null&&description!=null){
+    const digitsCode=String(code).replace(/\D/g,'');
+    const desc=String(description).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+    const key=digitsCode+'|'+desc;
+    if(digitsCode&&desc&&!seen.has(key)){seen.add(key);found.push({code:digitsCode,description:desc,start:value.dataInicio??'',end:value.dataFim??''});}
+   }
+   Object.values(value).forEach(walk);
+  }
+  walk(data);return found;
+ }
+ async function loadNcm(){
+  if(ncmCatalog)return ncmCatalog;
+  if(ncmLoadPromise)return ncmLoadPromise;
+  ncmLoadPromise=fetch(NCM_SOURCE,{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw new Error('A fonte oficial respondeu HTTP '+r.status);return r.json();}).then(data=>{
+   ncmCatalog=flattenNcm(data);
+   if(!ncmCatalog.length)throw new Error('A tabela foi recebida, mas o formato não foi reconhecido.');
+   return ncmCatalog;
+  }).catch(error=>{ncmLoadPromise=null;throw error;});
+  return ncmLoadPromise;
+ }
+ function openNcm(query=''){
+  ncmDialog.showModal();ncmQuery.value=query;ncmResults.replaceChildren();searchNcm(query);
+ }
+ function renderNcmResults(rows){
+  ncmResults.replaceChildren();
+  if(!rows.length){ncmStatus.textContent='Nenhum NCM encontrado. Tente outra palavra ou código.';return;}
+  ncmStatus.textContent=rows.length+' resultado(s) exibidos. Confira descrição e vigência antes de selecionar.';
+  rows.slice(0,30).forEach(item=>{
+   const button=document.createElement('button');button.type='button';button.className='ncm-result';
+   const left=document.createElement('span'),strong=document.createElement('strong'),small=document.createElement('small');
+   strong.textContent=item.description;small.textContent='Vigência: '+(item.start||'não informada')+' até '+(item.end||'vigente/sem data final');
+   left.append(strong,small);const right=document.createElement('b');right.textContent=item.code;
+   button.append(left,right);button.addEventListener('click',()=>{productNcm.value=item.code;productNcm.dispatchEvent(new Event('change',{bubbles:true}));ncmDialog.close();});
+   ncmResults.append(button);
+  });
+ }
+ async function searchNcm(raw){
+  const query=String(raw||'').trim();lastNcmQuery=query;
+  if(query.length<2){ncmStatus.textContent='Digite pelo menos 2 caracteres para pesquisar.';ncmResults.replaceChildren();return;}
+  ncmStatus.textContent='Carregando/consultando tabela oficial do Siscomex…';ncmResults.replaceChildren();
+  try{
+   const catalog=await loadNcm();if(query!==lastNcmQuery)return;
+   const digitsQuery=query.replace(/\D/g,'');
+   const words=query.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/\s+/).filter(w=>w.length>1);
+   const rows=catalog.filter(item=>{
+    if(digitsQuery.length>=2&&/^\d[\d.\-\s]*$/.test(query))return item.code.includes(digitsQuery);
+    const desc=item.description.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    return words.length&&words.every(word=>desc.includes(word));
+   }).sort((a,b)=>a.code.localeCompare(b.code));
+   renderNcmResults(rows);
+  }catch(error){
+   ncmStatus.textContent='Não foi possível carregar a tabela oficial nesta conexão ('+error.message+'). Tente novamente ou abra o Classif.';
+   const link=document.createElement('a');link.href='https://portalunico.siscomex.gov.br/classif/#/nomenclatura/avancada?perfil=publico';link.target='_blank';link.rel='noopener';link.textContent='Abrir consulta oficial Classif';link.style.color='#8fc2ff';ncmResults.append(link);
+  }
+ }
+ document.getElementById('openNcmSearch').addEventListener('click',()=>openNcm(productDescription.value.trim()||productNcm.value.trim()));
+ document.getElementById('closeNcmSearch').addEventListener('click',()=>ncmDialog.close());
+ ncmQuery.addEventListener('input',()=>{clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>searchNcm(ncmQuery.value),350);});
+ productDescription.addEventListener('input',()=>{
+  const q=productDescription.value.trim();if(q.length>=4){clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>openNcm(q),900);}
+ });
+ productNcm.addEventListener('input',()=>{
+  const q=productNcm.value.trim();if(q.length>=3){clearTimeout(ncmTimer);ncmTimer=setTimeout(()=>openNcm(q),700);}
+ });
+ ncmDialog.addEventListener('click',event=>{if(event.target===ncmDialog)ncmDialog.close();});
+ 
 // Formulários de produtos, fornecedores e serviços: validação visual apenas.
 // Nenhum dado é persistido, transmitido ou enviado ao Supabase.
 function bindTestForm(formId,statusId,label){
