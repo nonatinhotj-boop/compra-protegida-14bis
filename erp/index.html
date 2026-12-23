@@ -433,7 +433,7 @@ function ensureProductInternalCode(){
  let next='1';
  try{
   const current=localStorage.getItem(PRODUCT_SEQUENCE_KEY);
-  if(current&&/^\\d+$/.test(current))next=(BigInt(current)+1n).toString();
+  if(current&&/^\d+$/.test(current))next=(BigInt(current)+1n).toString();
   localStorage.setItem(PRODUCT_SEQUENCE_KEY,next);
  }catch(error){
   next=String(window.__14bisProductSequence=(window.__14bisProductSequence||0)+1);
@@ -443,12 +443,12 @@ function ensureProductInternalCode(){
 }
 const productGtinForCode=document.getElementById('productGtin');
 if(productGtinForCode)productGtinForCode.addEventListener('input',()=>{
- const code=String(productGtinForCode.value||'').replace(/\\D/g,'');
+ const code=String(productGtinForCode.value||'').replace(/\D/g,'');
  if([8,12,13,14].includes(code.length))ensureProductInternalCode();
 });
 const productNcmForCode=document.getElementById('productNcm');
 if(productNcmForCode)productNcmForCode.addEventListener('input',()=>{
- const code=String(productNcmForCode.value||'').replace(/\\D/g,'');
+ const code=String(productNcmForCode.value||'').replace(/\D/g,'');
  if(code.length===8)ensureProductInternalCode();
 });
 const productFormForCode=document.getElementById('productForm');
