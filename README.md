@@ -71,3 +71,15 @@ Não é necessário executar `npm install` para a versão atual.
 ## Próximo trabalho recomendado
 
 Consultar `PLANO_DE_DESENVOLVIMENTO.md` para a ordem de execução e os pontos que ainda precisam ser validados.
+
+## 14BIS ERP — ambiente inicial de homologação
+
+A primeira interface separada do ERP foi adicionada em `erp/index.html` na branch `migration/14bis-erp`.
+
+- Acesso no preview da branch: `/erp/` (após a Vercel gerar o deployment de Preview).
+- Módulos visuais: Dashboard, Clientes, Produtos, Serviços, Vendas, PDV, Estoque, Compras, Financeiro, Relatórios e Configurações.
+- Este ambiente é somente uma estrutura de homologação. Não grava dados, não está conectado ao Supabase e não deve receber dados reais.
+- A aplicação legada permanece em `index.html`, sem substituição nesta fase.
+- A próxima etapa técnica é auditar o projeto Supabase correto e implementar autenticação/isolamento multiempresa e persistência segura antes de habilitar operações.
+
+Não promover esta branch para produção antes da auditoria do banco, testes e aprovação explícita.
