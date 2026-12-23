@@ -250,7 +250,7 @@ customerSearch.addEventListener('input',renderCustomers);
 
 // Pesquisa NCM pela tabela oficial pública do Classif/Siscomex.
  // Consulta em memória nesta homologação; ainda não grava no banco.
- const NCM_SOURCE='https://portalunico.siscomex.gov.br/classif/api/publico/nomenclatura/download/json?perfil=PUBLICO';
+ const NCM_SOURCE='/api/ncm';
  const ncmDialog=document.getElementById('ncmDialog');
  const ncmQuery=document.getElementById('ncmQuery');
  const ncmStatus=document.getElementById('ncmStatus');
@@ -264,13 +264,13 @@ customerSearch.addEventListener('input',renderCustomers);
    if(!value)return;
    if(Array.isArray(value)){value.forEach(walk);return;}
    if(typeof value!=='object')return;
-   const code=value.codigo??value.codigoNcm??value.ncm??value.code;
-   const description=value.descricao??value.descricaoNcm??value.description;
+   const code=value.codigo??value.Codigo??value.codigoNcm??value.ncm??value.code;
+   const description=value.descricao??value.Descricao??value.descricaoNcm??value.description;
    if(code!=null&&description!=null){
     const digitsCode=String(code).replace(/\D/g,'');
     const desc=String(description).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
     const key=digitsCode+'|'+desc;
-    if(digitsCode&&desc&&!seen.has(key)){seen.add(key);found.push({code:digitsCode,description:desc,start:value.dataInicio??'',end:value.dataFim??''});}
+    if(digitsCode&&desc&&!seen.has(key)){seen.add(key);found.push({code:digitsCode,description:desc,start:value.dataInicio??value.Data_Inicio??value.data_inicio??'',end:value.dataFim??value.Data_Fim??value.data_fim??''});}
    }
    Object.values(value).forEach(walk);
   }
@@ -279,7 +279,7 @@ customerSearch.addEventListener('input',renderCustomers);
  async function loadNcm(){
   if(ncmCatalog)return ncmCatalog;
   if(ncmLoadPromise)return ncmLoadPromise;
-  ncmLoadPromise=fetch(NCM_SOURCE,{headers:{Accept:'application/json'}}).then(r=>{if(!r.ok)throw new Error('A fonte oficial respondeu HTTP '+r.status);return r.json();}).then(data=>{
+  ncmLoadPromise=fetch(NCM_SOURCE,{headers:{Accept:'application/json'}}).then(async r=>{if(!r.ok){let detail='HTTP '+r.status;try{const body=await r.json();if(body.error)detail=body.error;}catch{}throw new Error(detail);}return r.json();}).then(data=>{
    ncmCatalog=flattenNcm(data);
    if(!ncmCatalog.length)throw new Error('A tabela foi recebida, mas o formato não foi reconhecido.');
    return ncmCatalog;
