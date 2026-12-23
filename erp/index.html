@@ -381,7 +381,7 @@ customerSearch.addEventListener('input',renderCustomers);
    else gtinStatus.textContent='Código localizado, mas sem descrição. Preencha a descrição e pesquise o NCM pela lupa.';
   }catch(error){
    lastGtinLookup='';
-   gtinStatus.textContent='Não foi possível consultar a base de códigos de barras agora. Preencha a descrição e pesquise o NCM manualmente.';
+   gtinStatus.textContent='A consulta automática de código de barras está temporariamente indisponível. Preencha a descrição e use a lupa NCM para continuar.';
   }finally{lookupGtinButton.disabled=false;}
  }
  lookupGtinButton.addEventListener('click',lookupProductByGtin);
