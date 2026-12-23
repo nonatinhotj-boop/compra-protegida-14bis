@@ -21,6 +21,12 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field 
 .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.module{padding:17px;border:1px solid var(--line);border-radius:13px;background:#12213b}.module strong{display:block;margin-bottom:6px}.module p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
 @media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){header{padding:0 14px}.shell{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:8px}.nav{display:flex;overflow:auto}.nav-label{display:none}.nav button{white-space:nowrap;flex:0 0 auto;padding:10px;font-size:12px}main{padding:18px 13px}.heading{align-items:start;flex-direction:column}.cards,.grid,.module-grid{grid-template-columns:1fr}.field.full{grid-column:auto}form{grid-template-columns:1fr}}
+
+.field input:focus,.field select:focus{outline:2px solid #438cff;outline-offset:1px}
+[hidden]{display:none!important}
+#customerMessage{margin:0}
+#customerMessage.error{color:#ffaaa5}
+#customerMessage.success{color:#9be7b0}
 </style>
 </head>
 <body>
@@ -56,7 +62,27 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field 
 <div class="item"><div><b>Operação comercial e financeira</b><small>Vendas, PDV, estoque, compras e contas.</small></div><strong>04</strong></div>
 </div></div><div class="panel"><h2>Módulos do 14BIS ERP</h2><p class="muted">A estrutura funcional foi organizada para evoluir por módulos, preservando a autenticação e os dados do sistema original até a migração validada.</p><div class="actions"><button class="btn alt" data-go="customers">Abrir cadastros</button><button class="btn alt" data-go="pdv">Ver PDV</button></div></div></div>
 </section>
-<section class="view" id="customers"><div class="heading"><div><h1>Cadastro de clientes</h1><p>Identificação, documentos, contatos e endereço.</p></div></div><div class="panel"><div class="empty">A tela de cadastro será ligada à tabela definitiva depois da auditoria do banco e da definição das políticas de acesso. Nenhum dado está sendo salvo neste protótipo.</div></div></section>
+<section class="view" id="customers">
+<div class="heading"><div><h1>Cadastro de clientes</h1><p>Cadastre e consulte clientes pessoa física e jurídica.</p></div><button class="btn" id="newCustomer">＋ Novo cliente</button></div>
+<div class="panel" id="customerFormPanel" hidden>
+<h2 id="customerFormTitle">Novo cliente</h2>
+<form id="customerForm" novalidate>
+<div class="field"><label for="customerType">Tipo de pessoa *</label><select id="customerType" required><option value="PF">Pessoa física</option><option value="PJ">Pessoa jurídica</option></select></div>
+<div class="field"><label for="customerName">Nome / Razão social *</label><input id="customerName" maxlength="120" required placeholder="Nome completo ou razão social"></div>
+<div class="field"><label for="customerDocument" id="documentLabel">CPF *</label><input id="customerDocument" required inputmode="numeric" maxlength="18" placeholder="000.000.000-00"></div>
+<div class="field"><label for="customerEmail">E-mail</label><input id="customerEmail" type="email" maxlength="120" placeholder="cliente@exemplo.com"></div>
+<div class="field"><label for="customerPhone">Telefone</label><input id="customerPhone" inputmode="tel" maxlength="20" placeholder="(99) 99999-9999"></div>
+<div class="field"><label for="customerCep">CEP</label><input id="customerCep" inputmode="numeric" maxlength="9" placeholder="00000-000"></div>
+<div class="field"><label for="customerCity">Cidade</label><input id="customerCity" maxlength="80" placeholder="Cidade"></div>
+<div class="field"><label for="customerState">UF</label><input id="customerState" maxlength="2" placeholder="MA"></div>
+<div class="field"><label for="customerStatus">Situação</label><select id="customerStatus"><option value="Ativo">Ativo</option><option value="Inativo">Inativo</option></select></div>
+<div class="form-actions"><button type="button" class="btn alt" id="cancelCustomer">Cancelar</button><button type="submit" class="btn">Salvar cadastro de teste</button></div>
+<p class="muted field full" id="customerMessage" role="status"></p>
+</form></div>
+<div class="panel"><div class="heading"><div><h2>Clientes cadastrados nesta sessão</h2><p>Os registros são temporários e desaparecem ao atualizar ou fechar a página.</p></div></div>
+<div class="field" style="max-width:420px;margin-bottom:14px"><label for="customerSearch">Pesquisar cliente</label><input id="customerSearch" placeholder="Digite nome, documento ou e-mail"></div>
+<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Documento</th><th>Contato</th><th>Cidade/UF</th><th>Situação</th></tr></thead><tbody id="customerRows"><tr><td colspan="5"><div class="empty">Nenhum cliente cadastrado nesta sessão.</div></td></tr></tbody></table></div>
+</div></section>
 <section class="view" id="products"><div class="heading"><div><h1>Cadastro de produtos</h1><p>Identificação, classificação, unidades, preços, estoque e dados fiscais.</p></div></div><div class="module-grid">
 <div class="module"><strong>Identificação</strong><p>SKU, descrição comercial, descrição completa, descrição para nota e GTIN/EAN.</p></div>
 <div class="module"><strong>Classificação</strong><p>Grupo, subgrupo, família, marca, categoria, tipo de item e situação.</p></div>
@@ -74,10 +100,37 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field 
 <section class="view" id="reports"><div class="heading"><div><h1>Relatórios</h1><p>Indicadores por período, empresa e filial.</p></div></div><div class="empty">Os relatórios serão conectados aos dados reais depois da implementação dos módulos.</div></section>
 <section class="view" id="settings"><div class="heading"><div><h1>Configurações</h1><p>Empresas, filiais, usuários, perfis, permissões e integrações.</p></div></div><div class="module-grid"><div class="module"><strong>Empresas e filiais</strong><p>Organização multiempresa e unidades.</p></div><div class="module"><strong>Usuários e permissões</strong><p>Perfis com autorização aplicada no banco.</p></div><div class="module"><strong>Auditoria</strong><p>Registro de alterações e ações críticas.</p></div></div></section>
 </main></div>
-<script>
+
 const nav=document.getElementById('nav');
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));nav.querySelectorAll('button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));}
 nav.addEventListener('click',e=>{const b=e.target.closest('button[data-view]');if(b)show(b.dataset.view)});
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+
+// Cadastro de clientes: dados temporários, sem conexão ou gravação no banco.
+const sessionCustomers=[];
+const customerForm=document.getElementById('customerForm');
+const customerPanel=document.getElementById('customerFormPanel');
+const customerType=document.getElementById('customerType');
+const customerDocument=document.getElementById('customerDocument');
+const customerMessage=document.getElementById('customerMessage');
+const customerRows=document.getElementById('customerRows');
+const customerSearch=document.getElementById('customerSearch');
+function digits(value){return value.replace(/\\D/g,'');}
+function setCustomerMessage(message,kind){customerMessage.textContent=message;customerMessage.className='muted field full '+(kind||'');}
+function updateDocumentField(){const pj=customerType.value==='PJ';document.getElementById('documentLabel').textContent=pj?'CNPJ *':'CPF *';customerDocument.placeholder=pj?'00.000.000/0000-00':'000.000.000-00';customerDocument.maxLength=pj?18:14;customerDocument.value='';}
+function validDocument(value,type){const d=digits(value);return type==='PJ'?d.length===14:d.length===11;}
+function renderCustomers(){
+ const q=customerSearch.value.trim().toLocaleLowerCase('pt-BR');
+ const rows=sessionCustomers.filter(c=>(c.name+' '+c.document+' '+c.email).toLocaleLowerCase('pt-BR').includes(q));
+ customerRows.replaceChildren();
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td'),empty=document.createElement('div');td.colSpan=5;empty.className='empty';empty.textContent=sessionCustomers.length?'Nenhum resultado para esta pesquisa.':'Nenhum cliente cadastrado nesta sessão.';td.append(empty);tr.append(td);customerRows.append(tr);return;}
+ rows.forEach(c=>{const tr=document.createElement('tr');[c.name,c.document,c.email||c.phone||'—',(c.city||'—')+(c.state?'/'+c.state:''),c.status].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td)});customerRows.append(tr);});
+}
+document.getElementById('newCustomer').addEventListener('click',()=>{customerForm.reset();updateDocumentField();setCustomerMessage('Preencha os campos obrigatórios.','');customerPanel.hidden=false;document.getElementById('customerName').focus();});
+document.getElementById('cancelCustomer').addEventListener('click',()=>{customerPanel.hidden=true;customerForm.reset();});
+customerType.addEventListener('change',updateDocumentField);
+customerDocument.addEventListener('input',()=>{const d=digits(customerDocument.value);if(customerType.value==='PF'){customerDocument.value=d.slice(0,11).replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d{1,2})$/,'$1-$2');}else{customerDocument.value=d.slice(0,14).replace(/(\\d{2})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1/$2').replace(/(\\d{4})(\\d{1,2})$/,'$1-$2');}});
+customerForm.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customerName').value.trim();const type=customerType.value;const doc=customerDocument.value.trim();const email=document.getElementById('customerEmail').value.trim();const phone=document.getElementById('customerPhone').value.trim();const city=document.getElementById('customerCity').value.trim();const state=document.getElementById('customerState').value.trim().toUpperCase();if(!name||!doc){setCustomerMessage('Preencha nome/razão social e CPF/CNPJ.','error');return;}if(!validDocument(doc,type)){setCustomerMessage(type==='PJ'?'Informe um CNPJ com 14 números.':'Informe um CPF com 11 números.','error');return;}if(email&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){setCustomerMessage('Confira o formato do e-mail.','error');return;}if(state&&!/^[A-Z]{2}$/.test(state)){setCustomerMessage('Informe uma UF com duas letras.','error');return;}if(sessionCustomers.some(c=>digits(c.document)===digits(doc))){setCustomerMessage('Este CPF/CNPJ já foi informado nesta sessão.','error');return;}sessionCustomers.push({name,type,document:doc,email,phone,city,state,status:document.getElementById('customerStatus').value});renderCustomers();customerForm.reset();updateDocumentField();setCustomerMessage('Cadastro de teste incluído nesta sessão. Não foi gravado no banco.','success');});
+customerSearch.addEventListener('input',renderCustomers);
 </script>
 </body></html>
