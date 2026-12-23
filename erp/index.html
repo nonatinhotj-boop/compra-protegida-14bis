@@ -33,6 +33,7 @@ fieldset.form-section{grid-column:1/-1;border:1px solid var(--line);border-radiu
 fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-size:12px}
 .form-hint{grid-column:1/-1;color:var(--muted);font-size:11px;margin:0}
 .form-status{grid-column:1/-1;font-size:12px;color:#9be7b0;min-height:18px}
+.ncm-field{display:flex;gap:7px;align-items:center}.ncm-field input{min-width:0;flex:1}.ncm-search-btn{flex:0 0 auto;padding:10px 12px;border:1px solid #456b9f;border-radius:9px;background:#19365d;color:#fff;cursor:pointer;font-weight:800}.ncm-dialog{width:min(760px,calc(100% - 24px));max-height:82vh;overflow:auto;border:1px solid #45618a;border-radius:16px;background:#101e36;color:#e8efff;padding:20px;box-shadow:0 24px 80px #0009}.ncm-dialog::backdrop{background:#020817bb}.ncm-dialog input{width:100%;padding:12px;border:1px solid #45618a;border-radius:9px;background:#09162b;color:white;font:inherit}.ncm-results{display:grid;gap:8px;margin-top:12px}.ncm-result{display:flex;justify-content:space-between;gap:14px;text-align:left;padding:12px;border:1px solid #344967;border-radius:10px;background:#142744;color:#e8efff;cursor:pointer}.ncm-result:hover{border-color:#438cff;background:#1a365c}.ncm-result small{display:block;color:#a9bbd8;margin-top:4px}.ncm-status{font-size:12px;color:#b9c9e4;margin-top:10px}.ncm-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @media(max-width:700px){.nav-group{display:flex;align-items:center}.nav-sub{display:flex;padding:0;border:0;margin:0}.nav-sub button{font-size:11px}.nav button.nav-parent{white-space:nowrap}.nav-chevron{display:none}fieldset.form-section{grid-template-columns:1fr}}
 </style>
 </head>
@@ -134,7 +135,7 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 <div class="field"><label>Tabela de preço</label><input name="price_table" placeholder="Ex.: Varejo / Atacado"></div>
 </fieldset>
 <fieldset class="form-section"><legend>5. Fiscal — configuração sujeita à validação contábil</legend>
-<div class="field"><label>NCM</label><input name="ncm" maxlength="8" inputmode="numeric" placeholder="8 dígitos"></div>
+<div class="field"><label for="productNcm">NCM</label><div class="ncm-field"><input id="productNcm" name="ncm" maxlength="8" inputmode="numeric" placeholder="Digite o código ou pesquise pela descrição"><button type="button" class="ncm-search-btn" id="openNcmSearch" aria-label="Pesquisar NCM">⌕ NCM</button></div><small class="muted">Pesquisa na tabela oficial vigente da Receita Federal / Siscomex.</small></div>
 <div class="field"><label>CEST</label><input name="cest" maxlength="7" inputmode="numeric"></div>
 <div class="field"><label>Origem da mercadoria</label><select name="origin"><option value="">Selecione</option><option value="0">0 — Nacional</option><option value="1">1 — Estrangeira, importação direta</option><option value="2">2 — Estrangeira, adquirida no mercado interno</option><option value="3">3 — Nacional com conteúdo de importação superior a 40%</option><option value="4">4 — Nacional produzida conforme PPB</option><option value="5">5 — Nacional com conteúdo de importação até 40%</option><option value="6">6 — Estrangeira, importação direta, sem similar nacional</option><option value="7">7 — Estrangeira, adquirida no mercado interno, sem similar nacional</option><option value="8">8 — Nacional com conteúdo de importação superior a 70%</option></select></div>
 <div class="field"><label>Regime tributário da operação</label><select name="tax_regime"><option value="">Definir conforme empresa</option><option>Simples Nacional</option><option>Regime normal</option></select></div>
@@ -149,6 +150,7 @@ fieldset.form-section legend{padding:0 8px;color:#9fc4ff;font-weight:800;font-si
 </fieldset>
 <div class="form-actions"><button type="reset" class="btn alt">Limpar</button><button type="submit" class="btn">Validar cadastro de teste</button></div><p class="form-status" id="productStatus" role="status"></p>
 </form></section>
+<dialog class="ncm-dialog" id="ncmDialog" aria-labelledby="ncmDialogTitle"><h2 id="ncmDialogTitle">Pesquisar NCM</h2><p class="muted">Pesquise por código NCM ou por palavras da descrição. Selecione o item para preencher o cadastro.</p><input id="ncmQuery" type="search" placeholder="Ex.: 84713012 ou computador portátil" autocomplete="off"><div class="ncm-status" id="ncmStatus" role="status">A tabela oficial será carregada quando iniciar a pesquisa.</div><div class="ncm-results" id="ncmResults"></div><div class="ncm-dialog-actions"><button type="button" class="btn alt" id="closeNcmSearch">Fechar</button></div></dialog>
 <section class="view" id="suppliers">
 <div class="heading"><div><h1>Cadastro de fornecedores</h1><p>Identificação fiscal, contatos, condições comerciais e dados financeiros.</p></div><span class="tag">CADASTRO EM TESTE</span></div>
 <form id="supplierForm" class="panel">
