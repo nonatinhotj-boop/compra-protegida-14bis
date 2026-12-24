@@ -114,7 +114,7 @@ function sendJson(res, status, body) {
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let raw = "";
-    req.on("data", chunk => { raw += chunk; if (raw.length > 2_000_000) reject(new Error("Requisição muito grande.")); });
+    req.on("data", chunk => { raw += chunk; if (raw.length > 8_000_000) reject(new Error("Requisição muito grande.")); });
     req.on("end", () => { try { resolve(raw ? JSON.parse(raw) : {}); } catch { reject(new Error("JSON inválido.")); } });
     req.on("error", reject);
   });
