@@ -45,6 +45,9 @@
         async updateUser(fields={}){try{const r=await request("/api/auth?action=update",{fields});notify("USER_UPDATED",r.user);return {data:{user:r.user},error:null}}catch(error){return {data:{user:null},error}}},
         async resetPasswordForEmail(email){try{await request("/api/auth?action=recover",{email});return {error:null}}catch(error){return {error}}}
       },
+      functions:{
+        async invoke(name,options={}){if(name!=="radar-monitor")return {data:null,error:new Error("Integração não reconhecida.")};try{return {data:await request("/api/radar-monitor",options.body||{}),error:null}}catch(error){return {data:null,error}}}
+      },
       storage:{
         from(bucket){return {
           async upload(path,file,options={}){try{const bytes=new Uint8Array(await file.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);const r=await request("/api/storage?action=upload",{bucket,path,contentType:options.contentType||file.type||"application/octet-stream",base64:btoa(binary)});return {data:{path:r.path},error:null}}catch(error){return {data:null,error}}},
