@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, hash, passwordHash, verifyPassword, setSessionCookie, clearSessionCookie, getUser, sendJson, readBody, cleanUser } = require("./_lib");
+const { db, ensureSchema, hash, passwordHash, verifyPassword, setSessionCookie, clearSessionCookie, getUser, sendJson, readBody, cleanUser } = require("../lib/server");
 
 module.exports = async function handler(req, res) {
   try {
