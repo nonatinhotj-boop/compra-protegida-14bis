@@ -1,40 +1,39 @@
-# Plano de desenvolvimento — Compra Protegida 14bis
+# Plano de desenvolvimento — 14BIS (arquitetura Neon)
 
-## Prioridade 1 — estabilização e segurança
-
-- [ ] Revisar o fluxo de login, cadastro, sessão anônima e recuperação de senha.
-- [ ] Revisar políticas RLS e alertas de acesso anônimo no Supabase.
-- [ ] Habilitar proteção contra senhas vazadas no Supabase Auth.
-- [ ] Validar recuperação de senha no domínio oficial de produção, não apenas em localhost.
-- [ ] Testar isolamento, sincronização e exclusão de dados com duas contas distintas.
-- [ ] Validar upload e abertura de comprovantes por conta.
+## Prioridade 1 — validar a migração Neon
+- [ ] Testar cadastro, login, encerramento de sessão e persistência do cookie HttpOnly.
+- [ ] Configurar e testar recuperação de senha por e-mail com um provedor transacional.
+- [ ] Testar isolamento de dados com duas contas independentes.
+- [ ] Validar cadastros de perfil, empresa e clientes PF/PJ.
+- [ ] Validar sincronização de compras, ocorrências, radar e tombstones.
+- [ ] Validar anexos privados e backups/ restauração.
+- [ ] Executar testes de segurança, validação de entrada, rate limit e proteção CSRF.
 
 ## Prioridade 2 — concluir funcionalidades do produto
-
-- [ ] Concluir cadastro de pessoa física/jurídica e perfil da conta.
-- [ ] Validar consulta de CNPJ com fonte oficial/confiável e tratar indisponibilidade.
+- [ ] Revisar consulta de CNPJ com fonte confiável e tratar indisponibilidade.
 - [ ] Concluir gestão de usuários e permissões por conta.
 - [ ] Conferir planos e assinaturas sem habilitar cobrança antes de definir o provedor.
+- [ ] Implementar operações transacionais para créditos e extrato no Neon.
+- [ ] Homologar Serasa e SPC Brasil separadamente, com contratos e credenciais oficiais.
 - [ ] Validar relatórios com dados reais, filtros, totais, impressão e exportação.
-- [ ] Ajustar impressão para A4 retrato, margens de 1,5 cm, Arial e rodapé; tabelas largas em paisagem.
 - [ ] Testar backup, restauração e sincronização entre dispositivos.
 
-## Prioridade 3 — preparar uma base de código sustentável
-
-A aplicação atual está concentrada em `index.html`. A migração para arquivos separados deve ser gradual, preservando o comportamento e mantendo a publicação funcional:
-
-1. Criar cópia de segurança e testes de referência.
-2. Separar CSS em `assets/css/app.css`.
-3. Separar JavaScript em módulos: `assets/js/supabase.js`, `auth.js`, `sync.js`, `purchases.js`, `reports.js`, `profile.js` e `app.js`.
-4. Manter `index.html` como ponto de entrada.
-5. Validar cada etapa localmente e na Vercel antes de continuar.
+## Prioridade 3 — arquitetura e operação
+- [x] Criar backend serverless da Vercel conectado ao Neon.
+- [x] Criar autenticação própria com hash de senha e cookie HttpOnly.
+- [x] Criar persistência multiusuário com isolamento no servidor.
+- [x] Migrar a interface para consumir a API Neon, sem cliente Supabase.
+- [x] Migrar verificação manual do Radar para a API Neon.
+- [x] Criar agendamento diário do Radar na Vercel.
+- [ ] Separar gradualmente o JavaScript/CSS do HTML principal.
+- [ ] Criar rotina de monitoramento, retenção e restauração de backups.
+- [ ] Planejar migração dos dados antigos que ainda estejam em serviços anteriores, se forem necessários.
 
 ## Critérios de conclusão
-
-- Login, cadastro e recuperação de senha funcionam em produção.
+- Login, cadastro e sessão funcionam em produção.
 - Dados de uma conta nunca aparecem em outra.
 - Alterações sincronizam entre dispositivos.
 - Comprovantes e backups podem ser recuperados pela conta proprietária.
 - Relatórios apresentam dados reais e impressão A4 correta.
-- Alertas críticos de segurança foram resolvidos ou documentados com justificativa.
-- A implantação de produção está READY após cada entrega.
+- Integrações externas e cobrança só são ativadas após homologação.
+- Implantação de produção validada após os testes funcionais e de segurança.
