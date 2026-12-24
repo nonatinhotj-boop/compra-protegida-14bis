@@ -1074,7 +1074,7 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
 <script src="/neon-client.js"></script>
 <script>
 (()=>{
- const client=window.supabase.createClient();
+ const client=window.neon14bis.createClient();
  const gate=document.getElementById('cpAuthGate'), form=document.getElementById('cpAuthForm'), recoveryForm=document.getElementById('cpRecoveryForm'), msg=document.getElementById('cpAuthMsg');
  const status=document.getElementById('cpCloudStatus');
  document.getElementById('cpOpenAuth').addEventListener('click',()=>{mode='login';form.style.display='block';recoveryForm.style.display='none';document.getElementById('cpFullName').style.display='none';document.getElementById('cpFullNameLabel').style.display='none';document.getElementById('cpFullName').required=false;document.getElementById('cpAuthSubmit').textContent='Entrar';document.getElementById('cpToggleAuth').textContent='Ainda não tenho conta · Criar cadastro';msg.textContent='Informe seu e-mail e senha ou escolha Esqueci minha senha.';showGate(true)});
@@ -1368,24 +1368,19 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
  window.addEventListener('online',refreshCloudOnReturn);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshCloudOnReturn()});
  window.addEventListener('focus',refreshCloudOnReturn);
- // Login removido: abre diretamente em modo local, preservando a estrutura de dados e os recursos do sistema.
- showGate(false);
- client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){showGate(true);form.style.display='none';recoveryForm.style.display='block';msg.textContent='Defina uma nova senha para sua conta.';return}if(event==='SIGNED_OUT'){startSession(null);return}if(session&&['SIGNED_IN','INITIAL_SESSION','TOKEN_REFRESHED','USER_UPDATED'].includes(event)){setTimeout(()=>startSession(session),0)}});
+ // Acesso autenticado obrigatório; nenhuma sessão anônima ou modo local substitui o banco.
+ showGate(true);
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){startSession(null);return}
+  if(session&&['SIGNED_IN','INITIAL_SESSION','USER_UPDATED'].includes(event)){setTimeout(()=>startSession(session),0)}
+ });
  client.auth.getSession().then(async({data,error})=>{
   if(error){status.textContent='Não foi possível verificar a sessão: '+error.message;startSession(null);return}
   if(data.session){await startSession(data.session);return}
-  status.textContent='Preparando acesso automático seguro...';
-  try{
-   const result=await client.auth.signInAnonymously();
-   if(result.error)throw result.error;
-   if(result.data.session){await startSession(result.data.session);return}
-   throw new Error('O Neon não retornou uma sessão anônima.');
-  }catch(err){
-   startSession(null);
-   status.textContent='Acesso local ativo. Para sincronizar com a nuvem, habilite logins anônimos no Neon. '+(err.message||'');
-   console.warn('Acesso anônimo indisponível:',err);
-  }
+  status.textContent='Entre ou crie sua conta para acessar os dados do 14BIS.';
+  startSession(null);
  });
+
 })();
 </script>
 
