@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
       for (const item of input) {
         const data = { ...item, [ownerColumn]: user.id };
         delete data.id;
-        let recordKey = String(data.client_id ?? data.term ?? data.record_key ?? (table === "user_profiles" || table === "radar_preferences" ? user.id : ""));
+        let recordKey = String(data.client_id ?? (table === "sync_tombstones" ? (String(data.table_name || "") + "|" + String(data.client_id || "")) : data.term) ?? data.record_key ?? (table === "user_profiles" || table === "radar_preferences" ? user.id : ""));
         if (!recordKey) recordKey = crypto.randomUUID();
         const existing = (await db().query("SELECT id,data,created_at,updated_at FROM app_records WHERE owner_id=$1 AND table_name=$2 AND record_key=$3",[user.id,table,recordKey])).rows[0];
         if (existing) {
