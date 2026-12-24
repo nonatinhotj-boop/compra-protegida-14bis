@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, getUser, sendJson, readBody } = require("./_lib");
+const { db, ensureSchema, getUser, sendJson, readBody } = require("../lib/server");
 module.exports = async function handler(req,res){
  try{
   await ensureSchema();
