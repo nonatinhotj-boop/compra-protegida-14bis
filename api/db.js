@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, getUser, sendJson, readBody, TABLES, GLOBAL_READ_ONLY } = require("./_lib");
+const { db, ensureSchema, getUser, sendJson, readBody, TABLES, GLOBAL_READ_ONLY } = require("../lib/server");
 function matches(row, filters) {
   return (filters || []).every(f => {
     const value = row[f.column];
