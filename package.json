@@ -1,0 +1,12 @@
+{
+  "name": "14bis-neon-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "14BIS application with Neon PostgreSQL backend",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.16.3"
+  }
+}
