@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, getUser, sendJson, readBody } = require("../lib/server");
+const { db, ensureSchema, getUser, sendJson, readBody, assertSameOrigin } = require("../lib/server");
 
 function xmlText(value) {
   return String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -30,6 +30,9 @@ module.exports = async function handler(req, res) {
   try {
     await ensureSchema();
     if (req.method !== "POST") return sendJson(res, 405, { error: "Método não permitido." });
+    const internalToken = req.headers.authorization || "";
+    const isCronRequest = Boolean(process.env.CRON_SECRET && internalToken === "Bearer " + process.env.CRON_SECRET);
+    if (!isCronRequest && !assertSameOrigin(req)) return sendJson(res, 403, { error: "Origem da solicitação não autorizada." });
     const body = await readBody(req);
     let user = await getUser(req);
     const internalToken = req.headers.authorization || "";
