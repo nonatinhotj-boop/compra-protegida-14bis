@@ -53,5 +53,5 @@
       }
     };
   }
-  window.supabase={createClient};
+  window.neon14bis={createClient};
 })();
