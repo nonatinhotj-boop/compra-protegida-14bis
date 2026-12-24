@@ -35,8 +35,7 @@ module.exports = async function handler(req, res) {
     if (!isCronRequest && !assertSameOrigin(req)) return sendJson(res, 403, { error: "Origem da solicitação não autorizada." });
     const body = await readBody(req);
     let user = await getUser(req);
-    const internalToken = req.headers.authorization || "";
-    if (!user && process.env.CRON_SECRET && internalToken === "Bearer " + process.env.CRON_SECRET && body.userId) {
+    if (!user && isCronRequest && body.userId) {
       const account = await db().query("SELECT id,email,full_name,user_metadata FROM app_users WHERE id=$1", [body.userId]);
       if (account.rows[0]) user = { id: account.rows[0].id, email: account.rows[0].email, user_metadata: account.rows[0].user_metadata || {} };
     }
