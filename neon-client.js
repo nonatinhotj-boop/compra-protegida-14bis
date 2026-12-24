@@ -50,7 +50,7 @@
       },
       storage:{
         from(bucket){return {
-          async upload(path,file,options={}){try{const bytes=new Uint8Array(await file.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);const r=await request("/api/storage?action=upload",{bucket,path,contentType:options.contentType||file.type||"application/octet-stream",base64:btoa(binary)});return {data:{path:r.path},error:null}}catch(error){return {data:null,error}}},
+          async upload(path,file,options={}){try{if(file.size>3*1024*1024)throw new Error("O arquivo deve ter no máximo 3 MB.");const bytes=new Uint8Array(await file.arrayBuffer());let binary="";for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);const r=await request("/api/storage?action=upload",{bucket,path,contentType:options.contentType||file.type||"application/octet-stream",base64:btoa(binary)});return {data:{path:r.path},error:null}}catch(error){return {data:null,error}}},
           async createSignedUrl(path){const url="/api/storage?action=download&bucket="+encodeURIComponent(bucket)+"&path="+encodeURIComponent(path);return {data:{signedUrl:url},error:null}}
         }}
       }
