@@ -9,7 +9,9 @@ module.exports = async function handler(req,res){
   const action=String(req.query.action||"");
   if(req.method==="POST"&&action==="upload"){
    const body=await readBody(req);
-   const bucket=String(body.bucket||"").slice(0,80),path=String(body.path||"").slice(0,500),type=String(body.contentType||"application/octet-stream").slice(0,120);
+   const bucket=String(body.bucket||"").slice(0,80),path=String(body.path||"").slice(0,500),type=String(body.contentType||"").toLowerCase().split(";")[0].trim();
+   const allowedTypes=new Set(["application/pdf","image/jpeg","image/png","image/webp"]);
+   if(!allowedTypes.has(type))return sendJson(res,415,{error:"Tipo de arquivo não permitido. Envie PDF, JPG, PNG ou WEBP."});
    if(!bucket||!path||!path.startsWith(user.id+"/"))return sendJson(res,400,{error:"Caminho de arquivo inválido."});
    const data=Buffer.from(String(body.base64||""),"base64");
    if(!data.length||data.length>3*1024*1024)return sendJson(res,400,{error:"Arquivo vazio ou maior que 3 MB."});
@@ -21,7 +23,7 @@ module.exports = async function handler(req,res){
    if(!path.startsWith(user.id+"/"))return sendJson(res,403,{error:"Acesso negado."});
    const result=await db().query("SELECT content_type,file_data FROM app_files WHERE owner_id=$1 AND bucket=$2 AND path=$3",[user.id,bucket,path]);
    if(!result.rows[0])return sendJson(res,404,{error:"Arquivo não encontrado."});
-   res.statusCode=200;res.setHeader("Content-Type",result.rows[0].content_type);res.setHeader("Cache-Control","private, no-store");res.end(result.rows[0].file_data);return;
+   res.statusCode=200;res.setHeader("Content-Type",result.rows[0].content_type);res.setHeader("Content-Disposition","inline; filename=\"comprovante\"");res.setHeader("X-Content-Type-Options","nosniff");res.setHeader("Cache-Control","private, no-store");res.end(result.rows[0].file_data);return;
   }
   return sendJson(res,400,{error:"Ação de arquivo desconhecida."});
  }catch(err){console.error("14BIS storage:",err);return sendJson(res,500,{error:err.message||"Falha ao acessar arquivo."});}
