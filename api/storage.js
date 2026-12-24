@@ -1,8 +1,9 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, getUser, sendJson, readBody } = require("../lib/server");
+const { db, ensureSchema, getUser, sendJson, readBody, assertSameOrigin } = require("../lib/server");
 module.exports = async function handler(req,res){
  try{
   await ensureSchema();
+  if(req.method==="POST"&&!assertSameOrigin(req))return sendJson(res,403,{error:"Origem da solicitação não autorizada."});
   const user=await getUser(req);
   if(!user)return sendJson(res,401,{error:"Sua sessão expirou. Entre novamente."});
   const action=String(req.query.action||"");
