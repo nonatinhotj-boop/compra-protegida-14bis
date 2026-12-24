@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, getUser, sendJson } = require("../lib/server");
+const { db, ensureSchema, getUser, sendJson, readBody } = require("../lib/server");
 
 function xmlText(value) {
   return String(value || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -30,7 +30,13 @@ module.exports = async function handler(req, res) {
   try {
     await ensureSchema();
     if (req.method !== "POST") return sendJson(res, 405, { error: "Método não permitido." });
-    const user = await getUser(req);
+    const body = await readBody(req);
+    let user = await getUser(req);
+    const internalToken = req.headers.authorization || "";
+    if (!user && process.env.CRON_SECRET && internalToken === "Bearer " + process.env.CRON_SECRET && body.userId) {
+      const account = await db().query("SELECT id,email,full_name,user_metadata FROM app_users WHERE id=$1", [body.userId]);
+      if (account.rows[0]) user = { id: account.rows[0].id, email: account.rows[0].email, user_metadata: account.rows[0].user_metadata || {} };
+    }
     if (!user) return sendJson(res, 401, { error: "Entre na sua conta para executar o Radar." });
     const started = new Date().toISOString();
     const runId = await save(user.id, "radar_scan_runs", { started_at: started, status: "running", terms_checked: 0, alerts_found: 0 }, crypto.randomUUID());
