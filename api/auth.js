@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, hash, passwordHash, verifyPassword, setSessionCookie, clearSessionCookie, getUser, sendJson, readBody, cleanUser } = require("../lib/server");
+const { db, ensureSchema, hash, passwordHash, verifyPassword, setSessionCookie, clearSessionCookie, getUser, sendJson, readBody, cleanUser, assertSameOrigin } = require("../lib/server");
 
 module.exports = async function handler(req, res) {
   try {
@@ -10,6 +10,7 @@ module.exports = async function handler(req, res) {
       return sendJson(res, 200, { user });
     }
     if (req.method !== "POST") return sendJson(res, 405, { error: "Método não permitido." });
+    if (!assertSameOrigin(req)) return sendJson(res, 403, { error: "Origem da solicitação não autorizada." });
     const body = await readBody(req);
     if (action === "signup") {
       const email = String(body.email || "").trim().toLowerCase();
