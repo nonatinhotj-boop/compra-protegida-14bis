@@ -12,7 +12,7 @@ module.exports = async function handler(req,res){
    const bucket=String(body.bucket||"").slice(0,80),path=String(body.path||"").slice(0,500),type=String(body.contentType||"application/octet-stream").slice(0,120);
    if(!bucket||!path||!path.startsWith(user.id+"/"))return sendJson(res,400,{error:"Caminho de arquivo inválido."});
    const data=Buffer.from(String(body.base64||""),"base64");
-   if(!data.length||data.length>5*1024*1024)return sendJson(res,400,{error:"Arquivo vazio ou maior que 5 MB."});
+   if(!data.length||data.length>3*1024*1024)return sendJson(res,400,{error:"Arquivo vazio ou maior que 3 MB."});
    await db().query("INSERT INTO app_files(owner_id,bucket,path,content_type,file_data) VALUES($1,$2,$3,$4,$5) ON CONFLICT(owner_id,bucket,path) DO UPDATE SET content_type=EXCLUDED.content_type,file_data=EXCLUDED.file_data",[user.id,bucket,path,type,data]);
    return sendJson(res,200,{path});
   }
