@@ -10,13 +10,14 @@
 <style>
 :root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f5f7fb;--green:#15803d;--amber:#b45309;--red:#b91c1c}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(120deg,#172554,#1d4ed8);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(120deg,#172554,#1d4ed8);color:#fff;padding:22px max(20px,calc((100% - 1180px)/2));box-shadow:0 4px 14px #0f172a20;}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#fff;color:#1d4ed8;display:grid;place-items:center;font-size:23px;font-weight:900}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#dbeafe;font-size:12px}.tag{font-size:12px;background:#ffffff20;border:1px solid #ffffff40;padding:7px 10px;border-radius:20px}
 main{max-width:1180px;margin:24px auto;padding:0 18px 50px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:20px}.welcome h2{margin:0 0 5px;font-size:25px}.welcome p{margin:0;color:var(--muted)}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;cursor:pointer;font-size:14px}.primary{background:var(--blue);color:#fff}.primary:hover{background:#1d4ed8}.secondary{background:#eaf1ff;color:#1d4ed8}.danger{background:#fee2e2;color:#991b1b}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 12px #0f172a08}.stat small{color:var(--muted);font-weight:600}.stat strong{display:block;font-size:27px;margin-top:7px}.stat span{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}.panel h3{margin:0 0 14px;font-size:17px}.toolbar{display:flex;gap:9px;margin-bottom:14px}.toolbar input,.toolbar select{min-width:0}.field{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:11px 12px;background:#fff;font:inherit;color:var(--ink)}.field:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}.toolbar .field{padding:9px 10px}.purchase{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.purchase:first-child{border-top:0}.p-left{display:flex;gap:11px;align-items:center;min-width:0}.p-icon{width:42px;height:42px;border-radius:12px;background:var(--sky);display:grid;place-items:center;font-size:20px;flex-shrink:0}.p-name{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p-meta{font-size:12px;color:var(--muted);margin-top:4px}.p-right{text-align:right;flex-shrink:0}.price{font-weight:800}.status{display:inline-block;margin-top:5px;font-size:11px;padding:4px 8px;border-radius:20px;background:#dcfce7;color:#166534}.status.warn{background:#fef3c7;color:#92400e}.status.bad{background:#fee2e2;color:#991b1b}.empty{text-align:center;padding:28px 12px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.alert{padding:12px;border-radius:12px;background:#fff7ed;border:1px solid #fed7aa;margin-bottom:10px}.alert strong{display:block;font-size:13px}.alert p{margin:4px 0 0;font-size:12px;color:#7c2d12}.tip{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.modal{position:fixed;inset:0;background:#0f172a99;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.dialog{width:min(620px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialog-head h3{margin:0}.close{background:#f1f5f9;color:#334155;padding:8px 11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.group label{display:block;font-size:12px;font-weight:700;color:#475569;margin-bottom:6px}.group.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.detail-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.footer{color:var(--muted);font-size:11px;text-align:center;margin-top:20px}.notice{font-size:12px;background:#eff6ff;border:1px solid #bfdbfe;padding:11px;border-radius:10px;color:#1e40af;margin-top:12px}
 
 .report-section{margin-top:16px}
 .radar-section{margin:0 0 18px;scroll-margin-top:18px}.radar-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.radar-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.radar-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.radar-item{padding:12px 0;border-top:1px solid var(--line)}.radar-item:first-child{border-top:0}.radar-item strong{display:block}.radar-item small{color:var(--muted)}.pill-link{display:inline-block;color:#1d4ed8;text-decoration:none;font-size:12px;font-weight:700;margin:7px 10px 0 0}.radar-form{display:grid;grid-template-columns:1fr 1fr;gap:9px}.radar-form .full{grid-column:1/-1}.mini{font-size:12px;color:var(--muted);line-height:1.5}.case-status{font-size:11px;border-radius:20px;padding:4px 8px;background:#fef3c7;color:#92400e;display:inline-block}.case-status.done{background:#dcfce7;color:#166534}
 @media(max-width:700px){.radar-grid{grid-template-columns:1fr}.radar-form{grid-template-columns:1fr}.radar-form .full{grid-column:auto}}.report-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.report-card{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}.report-card b{display:block;font-size:13px}.report-card small{color:var(--muted)}.report-value{font-size:21px;font-weight:850;margin-top:7px}.report-controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.report-controls .field{max-width:210px}.report-table-wrap{overflow:auto}table.report-table{width:100%;border-collapse:collapse;font-size:13px}table.report-table th,table.report-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}table.report-table th{background:#f8fafc;color:#475569} .report-note{font-size:12px;color:var(--muted);margin-top:10px}
+@media print{#reportOutput.audit-report table.report-table{table-layout:fixed;width:100%;font-size:8pt}#reportOutput.audit-report table.report-table th,#reportOutput.audit-report table.report-table td{white-space:normal!important;overflow-wrap:anywhere;vertical-align:top;padding:5px 4px}#reportOutput.audit-report table.report-table th:nth-child(1){width:12%}#reportOutput.audit-report table.report-table th:nth-child(2){width:22%}#reportOutput.audit-report table.report-table th:nth-child(3){width:9%}#reportOutput.audit-report table.report-table th:nth-child(4){width:13%}#reportOutput.audit-report table.report-table th:nth-child(5){width:17%}#reportOutput.audit-report table.report-table th:nth-child(6){width:27%}}
 .intel-sources{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.source-chip{border:1px solid var(--line);border-radius:10px;padding:11px;background:#f8fafc}.source-chip b{display:block;font-size:12px;margin-bottom:4px}.source-chip a{font-size:11px;color:#1d4ed8;font-weight:700;text-decoration:none}.intel-form{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.intel-form .full{grid-column:1/-1}.intel-list{margin-top:10px}.intel-list .radar-item{padding:11px 0}
 @media(max-width:700px){.intel-sources{grid-template-columns:1fr 1fr}.intel-form{grid-template-columns:1fr}.intel-form .full{grid-column:auto}}
 @media(max-width:700px){.report-grid{grid-template-columns:repeat(2,1fr)}.report-controls{flex-direction:column}.report-controls .field{max-width:none}}
@@ -54,6 +55,17 @@ header{background:linear-gradient(110deg,#080d1d,#101b39 58%,#21164b);border-bot
 .brand h1{letter-spacing:.7px}.brand p{color:#a9bbdf}.tag{background:#18284a;border-color:#405987;color:#b9d4ff}
 .app-nav{background:linear-gradient(180deg,#0d162b,#0a1122);border-right:1px solid #273451;box-shadow:12px 0 32px #0002}
 .app-nav:before{color:#7487b0}.nav-btn{color:#aebbd7}.nav-btn:hover{background:#15284a;color:#dceaff}.nav-btn.active{background:linear-gradient(100deg,#164b91,#37308b);border-color:#4a8cff;color:#fff;box-shadow:0 0 22px #347cff35}
+.nav-group{display:flex;flex-direction:column;gap:6px}
+.nav-group-toggle{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#aebbd7;border:1px solid transparent;padding:13px 14px;border-radius:11px;font:inherit;font-weight:700;cursor:pointer}
+.nav-group-toggle:hover{background:#15284a;color:#dceaff}
+.nav-group-toggle.active{background:#14284a;border-color:#36588c;color:#fff}
+.nav-group-label{flex:1}
+.nav-chevron{font-size:12px;transition:transform .18s ease}
+.nav-group-toggle[aria-expanded="true"] .nav-chevron{transform:rotate(180deg)}
+.nav-submenu{display:flex;flex-direction:column;gap:5px;padding-left:14px}
+.nav-submenu[hidden]{display:none!important}
+.nav-sub-btn{font-size:13px;padding:10px 12px}
+.nav-sub-btn .nav-icon{font-size:15px;width:20px}
 main{color:var(--ink)}.welcome h2,.view-heading h2{color:#f3f6ff}.welcome p,.view-heading p{color:#9aa8c7}
 .stat,.panel,.report-card,.backup-card{background:linear-gradient(145deg,#121d35,#0f192e);border:1px solid #293958;color:#e8edff;box-shadow:0 10px 28px #0002}
 .stat{position:relative;overflow:hidden}.stat:after{content:'';position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(#36d7ff,#8265ff)}
@@ -67,7 +79,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 .dash-track{background:#1c2a45}.dash-fill{background:linear-gradient(90deg,#22c7f2,#7865ff)}.report-table th{background:#182641!important;color:#b9c8e6!important}.report-table td{border-color:#293958;color:#dce6fb}.report-table th,.report-table td{border-bottom-color:#293958!important}
 .backup-status{background:#101d34;border-color:#2b405f;color:#b6c8e8}.dialog{background:#101a30;color:#e8edff;border:1px solid #34496c}.dialog-head h3{color:#f3f6ff}.close{background:#20304d;color:#d8e5ff}.footer{color:#7182a6}
 .pill-link{color:#76baff}.radar-item{border-color:#293958}.radar-item strong{color:#edf3ff}.radar-item small{color:#9aa8c7}
-@media(max-width:800px){.app-nav{background:#0d162b;border-color:#293958;box-shadow:0 8px 22px #0003}.nav-btn{background:#111f38}.nav-btn.active{background:linear-gradient(100deg,#164b91,#37308b)}}
+@media(max-width:800px){.app-nav{background:#0d162b;border-color:#293958;box-shadow:0 8px 22px #0003}.nav-btn{background:#111f38}.nav-btn.active{background:linear-gradient(100deg,#164b91,#37308b)}.nav-group{flex:0 0 auto}.nav-group-toggle{white-space:nowrap;background:#111f38;padding:10px 12px;font-size:12px}.nav-submenu{position:absolute;top:calc(100% + 6px);left:0;z-index:10;min-width:230px;padding:8px;background:#0d162b;border:1px solid #293958;border-radius:12px;box-shadow:0 12px 28px #0005}.app-nav{position:relative;flex-wrap:nowrap;overflow:visible}.app-nav>.nav-btn{flex:0 0 auto}.nav-submenu .nav-btn{width:100%}}
 
 
 /* Dashboard futurista aprovado pelo usuário — 14bis */
@@ -84,8 +96,33 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 .person-type-switch button{min-width:190px;justify-content:center}
 .person-type-switch button[aria-pressed="true"]{outline:3px solid rgba(37,99,235,.18);box-shadow:0 0 0 1px #2563eb}
 
-/* Acesso direto: a tela de login não é exibida. */
-#cpAuthGate{display:none!important}
+/* Cabeçalho institucional e impressão profissional dos relatórios */
+.report-print-heading{display:block;margin:0 0 18px;padding:16px;border:1px solid #30466b;border-radius:12px;background:#0c1830}
+.report-issuer{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #34496c}
+.report-issuer-logo{width:74px;height:58px;object-fit:contain;background:#fff;border-radius:7px;padding:4px}
+.report-issuer-mark{width:74px;height:58px;display:grid;place-items:center;background:#18345b;border:1px solid #4775ad;border-radius:7px;color:#fff;font-weight:900;font-size:20px}
+.report-issuer-name{font-size:16px;font-weight:900;color:#f4f7ff}
+.report-issuer-details{font-size:11px;line-height:1.5;color:#b9c9e5;margin-top:4px}
+.report-issuer-system{font-size:9px;letter-spacing:1.3px;font-weight:800;color:#65c9ff;margin-top:4px}
+.report-print-heading h2{margin:13px 0 5px;font-size:20px;color:#fff}
+.report-print-meta{font-size:11px;color:#a9bad7}
+@page reportLandscape{size:A4 landscape;margin:12mm}
+#reportOutput.landscape{page:reportLandscape}
+@media print{
+ @page{size:A4 portrait;margin:15mm}
+ .report-print-heading{display:block!important;background:#fff!important;color:#111827!important;border:0;border-bottom:2px solid #1d4ed8;border-radius:0;padding:0 0 5mm;margin-bottom:6mm}
+ .report-issuer{border-color:#cbd5e1;padding-bottom:4mm}
+ .report-issuer-logo{border:1px solid #cbd5e1}
+ .report-issuer-mark{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
+ .report-issuer-name{color:#111827;font-size:13pt}
+ .report-issuer-details{color:#475569;font-size:8pt}
+ .report-issuer-system{color:#1d4ed8}
+ .report-print-heading h2{color:#111827;font-size:16pt}
+ .report-print-meta{color:#475569;font-size:8pt}
+ .report-print-footer{font-size:8pt;color:#475569;border-top:1px solid #cbd5e1;padding-top:3mm}
+ .report-print-footer .page-number:after{content:counter(page)}
+}
+/* A tela de acesso é controlada pelo botão Entrar / Criar conta. */
 #cpSignOut{display:none!important}
 
 
@@ -119,19 +156,264 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
  .notice a{color:#1d4ed8!important}
  .report-print-footer{display:block!important;margin-top:7mm;padding-top:3mm;border-top:1px solid #cbd5e1;font-size:7.5pt;color:#64748b;text-align:center}
 }
+
+#customerSwitchConfirm{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.62);display:none;align-items:center;justify-content:center;padding:18px}#customerSwitchConfirm.show{display:flex}#customerSwitchConfirm .confirm-card{width:min(420px,100%);background:#fff;border-radius:14px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3);text-align:center}#customerSwitchConfirm h3{margin:0 0 12px;color:#172033}#customerSwitchConfirm p{margin:0 0 22px;color:#475569}#customerSwitchConfirm .confirm-actions{display:flex;justify-content:center;gap:12px}#customerSwitchConfirm button{background:#dc2626;color:#fff;border:0;border-radius:8px;padding:11px 25px;font-weight:800;font-size:15px;cursor:pointer}#customerSwitchConfirm button:hover{background:#b91c1c}
+
+/* Controle para recolher e expandir o menu lateral */
+@keyframes navAttention{0%,100%{box-shadow:0 0 0 0 rgba(167,139,250,.48);transform:translateY(0)}50%{box-shadow:0 0 0 5px rgba(167,139,250,.12),0 0 16px rgba(139,92,246,.38);transform:translateY(-1px)}}
+.nav-collapse-toggle{width:100%;min-height:48px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;padding:5px 6px;background:linear-gradient(135deg,#ede9fe,#c4b5fd);color:#5b21b6;border:1px solid #a78bfa;border-radius:10px;font-size:12px;line-height:1;font-weight:800;animation:navAttention 2s ease-in-out infinite}
+.nav-collapse-toggle:hover{background:linear-gradient(135deg,#ddd6fe,#a78bfa);color:#4c1d95;animation-duration:1s}
+.nav-collapse-toggle span{color:#5b21b6;text-transform:uppercase;letter-spacing:.25px;text-align:center;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.65)}
+@media(prefers-reduced-motion:reduce){.nav-collapse-toggle{animation:none}}
+@media(min-width:801px){
+ body.nav-collapsed .app-nav{width:76px;padding:18px 9px}
+ body.nav-collapsed main{margin-left:76px}
+ body.nav-collapsed .app-nav:before{content:'MENU';text-align:center;padding:5px 0 10px;font-size:9px}
+ body.nav-collapsed .app-nav .nav-btn{justify-content:center;gap:0;padding:13px 5px;font-size:0}
+ body.nav-collapsed .app-nav .nav-icon{font-size:20px;width:auto}
+ body.nav-collapsed .app-nav .nav-group-toggle{justify-content:center;padding:13px 5px;font-size:0}
+ body.nav-collapsed .app-nav .nav-group-label,body.nav-collapsed .app-nav .nav-chevron,body.nav-collapsed .app-nav .nav-submenu{display:none!important}
+ body.nav-collapsed .nav-collapse-toggle{justify-content:center;padding:5px 2px;font-size:10px}
+}
+.nav-collapse-toggle span{font-size:11px;font-weight:750;margin:0;line-height:1}.nav-collapse-toggle{align-items:center}@media(max-width:800px){.nav-collapse-toggle{width:76px;min-width:76px;min-height:46px;justify-content:center;align-self:center;padding:4px}}
+
+/* Ajuste compacto do controle do menu no padrão visual do sistema */
+.nav-collapse-toggle{min-height:36px;padding:4px 6px;border-radius:8px;font-size:10px}
+.nav-collapse-toggle span{font-size:9px;font-weight:700;letter-spacing:0}
+@media(min-width:801px){body.nav-collapsed .nav-collapse-toggle{min-height:32px;padding:3px 2px}}
+@media(max-width:800px){.nav-collapse-toggle{width:68px;min-width:68px;min-height:36px;padding:3px}}
+
+/* Registro de Compra responsivo: acompanha a área útil e o zoom do navegador */
+#modal{padding:clamp(8px,2vw,22px);align-items:center}
+#modal .dialog{width:min(1120px,calc(100vw - 2 * clamp(8px,2vw,22px)));max-width:1120px;max-height:92vh;max-height:92dvh;padding:clamp(14px,2vw,26px);overflow:auto}
+#modal .formgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(9px,1.2vw,16px)}
+#modal .group{min-width:0}
+#modal .group.full{grid-column:1/-1}
+#modal #xmlImportArea{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#modal #xmlReadMessage{flex-basis:100%}
+@media(max-width:700px){#modal{padding:8px}#modal .dialog{width:100%;max-height:94vh;max-height:94dvh;padding:14px}#modal .formgrid{grid-template-columns:minmax(0,1fr)}#modal .group.full{grid-column:auto}}
+@media(min-width:701px) and (max-height:650px){#modal{align-items:flex-start}#modal .dialog{max-height:96vh;max-height:96dvh;padding:14px 20px}#modal .dialog-head{margin-bottom:10px}#modal .formgrid{gap:8px 12px}}
+
+/* Padronização horizontal das demais telas de cadastro */
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm){width:100%}
+.view-section form .formgrid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:clamp(10px,1.2vw,16px);
+  align-items:start;
+}
+.view-section form .group{min-width:0}
+.view-section form .group .field{min-width:0}
+.view-section form .group.full,
+.view-section form .full{grid-column:1/-1}
+.view-section form .actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}
+.view-section form .actions button{min-width:140px}
+.view-section form .notice{margin:10px 0 14px}
+.view-section form .person-fields h3{margin:10px 0 14px}
+.view-section form .person-type-switch{align-items:center}
+.radar-form,.intel-form{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap:clamp(10px,1.2vw,16px);
+  align-items:start;
+}
+.radar-form .full,.intel-form .full{grid-column:1/-1}
+.radar-form .field,.intel-form .field{min-width:0}
+@media(max-width:700px){
+  .view-section form .formgrid,
+  .radar-form,.intel-form{grid-template-columns:minmax(0,1fr)}
+  .view-section form .group.full,
+  .view-section form .full,
+  .radar-form .full,.intel-form .full{grid-column:auto}
+  .view-section form .actions{justify-content:stretch}
+  .view-section form .actions button{flex:1 1 140px}
+}
+
+</style>
+<style id="cadastros-responsivos">
+/* Layout dos cadastros: largura disponível, sem alterar o zoom do navegador. */
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm),
+#modal .dialog {container-type:inline-size}
+.view-section form .formgrid, #modal .formgrid {
+  grid-template-columns: minmax(0,1fr);
+  gap:12px 16px;
+  align-items:start;
+}
+.view-section form .group, #modal .group {min-width:0}
+.view-section form .field, #modal .field {min-width:0;max-width:100%}
+.view-section form .group.full, #modal .group.full {grid-column:1/-1}
+@container (min-width:520px) {
+  .view-section form .formgrid, #modal .formgrid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@container (min-width:850px) {
+  .view-section form .formgrid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+#customerForm .actions, #modal .actions {display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@container (max-width:519px) {
+  #customerForm .actions button, #modal .actions button {flex:1 1 130px}
+}
+</style>
+
+<style id="padrao-visual-cadastros">
+/* Padrao visual unico para os formularios de cadastro — alinhado ao Registrar Compra */
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .formgrid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)) !important;
+  gap:12px 16px !important;
+  align-items:start;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group{min-width:0}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group label{
+  display:block;margin:0 0 7px;font-size:12px;font-weight:700;color:#b9c6e2;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group .field{
+  width:100%;min-height:44px;border-radius:9px;padding:10px 12px;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .group textarea.field{min-height:88px;resize:vertical}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions,
+#customerForm .quick{
+  display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;
+}
+.view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions button,
+#customerForm .quick button{min-width:140px;min-height:42px}
+.view-section[data-section="profile"] > .view-heading,
+.view-section[data-section="customers"] > .view-heading{
+  margin:4px 0 16px;align-items:center;
+}
+.view-section[data-section="profile"] > .view-heading h2,
+.view-section[data-section="customers"] > .view-heading h2{
+  margin:0 0 5px;font-size:22px;color:#f3f6ff;
+}
+.view-section[data-section="profile"] > .view-heading p,
+.view-section[data-section="customers"] > .view-heading p{
+  margin:0;color:#9aa8c7;font-size:13px;
+}
+.view-section[data-section="profile"] > .panel,
+.view-section[data-section="customers"] #customerFormPanel{
+  padding:clamp(16px,2vw,24px);border-radius:16px;
+  background:linear-gradient(145deg,#121d35,#0f192e);
+  border:1px solid #293958;box-shadow:0 10px 28px #0002;
+}
+#profileForm .person-type-switch{gap:10px;margin:12px 0 20px}
+#profileForm .person-type-switch button{min-height:42px;min-width:150px}
+#profileForm .logo-upload-card{
+  background:#101d34 !important;border-color:#34496c !important;border-radius:14px !important;
+}
+#profileForm .logo-upload-card b{color:#edf3ff}
+#profileForm .person-fields h3,
+#customerFormPanel > h3{color:#edf3ff;margin:8px 0 14px}
+#profileForm .notice,#customerForm .notice{border-radius:10px}
+#customerForm .quick{margin-top:18px}
+@media(max-width:700px){
+  .view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .formgrid{grid-template-columns:minmax(0,1fr) !important}
+  .view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions,
+  #customerForm .quick{justify-content:stretch}
+  .view-section form:not(#cpAuthForm):not(#cpRecoveryForm) .actions button,
+  #customerForm .quick button{flex:1 1 140px}
+  #profileForm .person-type-switch button{flex:1 1 140px}
+}
+</style>
+
+<style id="cadastro-compra-integrado">
+/* Cadastro de compra integrado ao mesmo painel visual dos demais cadastros. */
+.purchase-form-area[hidden]{display:none!important}
+.purchase-form-card{width:100%;max-width:none;padding:clamp(16px,2vw,24px);margin:16px 0 0;border-radius:16px;background:linear-gradient(145deg,#121d35,#0f192e);border:1px solid #293958;box-shadow:0 10px 28px #0002;color:#e8edff}
+.purchase-form-card .dialog-head{align-items:flex-start;margin-bottom:18px}
+.purchase-form-card .dialog-head h3{margin:0 0 5px;color:#f3f6ff;font-size:22px}
+.purchase-form-card .dialog-head .mini{margin:0}
+.purchase-form-card .close{background:#20304d;color:#d8e5ff}
+.purchase-form-card .formgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 16px}
+.purchase-form-card .group label{color:#b9c6e2}
+.purchase-form-card .field{background:#0a1428;border:1px solid #30415f;color:#e8edff}
+.purchase-form-card .actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px}
+.purchase-form-card .actions button{min-width:140px;min-height:42px}
+@media(max-width:700px){.purchase-form-card .formgrid{grid-template-columns:minmax(0,1fr)}.purchase-form-card .actions{justify-content:stretch}.purchase-form-card .actions button{flex:1 1 140px}}
+</style>
+
+<style id="modelo-unico-janelas-cadastro">
+/* Modelo único de janela modal para formulários de cadastro do sistema */
+:root{--cadastro-modal-bg:#101b31;--cadastro-modal-border:#304363;--cadastro-modal-shadow:0 24px 80px #0008}
+#modal:not([hidden]){
+ position:fixed!important;inset:0!important;z-index:1200!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:clamp(10px,2.5vw,30px)!important;overflow:auto!important;
+ background:#030817b8!important;backdrop-filter:blur(3px)
+}
+#modal .purchase-form-card{
+ width:min(1120px,100%)!important;max-width:1120px!important;max-height:92vh!important;
+ overflow:auto!important;margin:auto!important;position:relative!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:var(--cadastro-modal-shadow)!important
+}
+#customerFormPanel:not([hidden]){
+ position:fixed!important;z-index:1200!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:min(1120px,calc(100vw - 32px))!important;
+ max-height:90vh!important;overflow:auto!important;padding:clamp(18px,2vw,26px)!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:0 0 0 100vmax #030817b8,var(--cadastro-modal-shadow)!important
+}
+.view-section[data-section="profile"]:not([hidden]) > .panel{
+ position:relative;z-index:1
+}
+.view-section[data-section="profile"]:not([hidden]) > .panel:has(#profileForm){
+ position:fixed!important;z-index:1200!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:min(1120px,calc(100vw - 32px))!important;
+ max-height:90vh!important;overflow:auto!important;padding:clamp(18px,2vw,26px)!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:0 0 0 100vmax #030817b8,var(--cadastro-modal-shadow)!important
+}
+.view-section[data-section="profile"]:not([hidden]) > .panel:has(#profileForm)::before{content:"";position:fixed;inset:0;z-index:-1;background:#030817b8;pointer-events:none}
+.view-section[data-section="users"]:not([hidden]) > .panel:has(#systemUserForm){
+ position:fixed!important;z-index:1200!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:min(900px,calc(100vw - 32px))!important;
+ max-height:90vh!important;overflow:auto!important;padding:clamp(18px,2vw,26px)!important;
+ background:var(--cadastro-modal-bg)!important;border:1px solid var(--cadastro-modal-border)!important;
+ border-radius:18px!important;box-shadow:0 0 0 100vmax #030817b8,var(--cadastro-modal-shadow)!important
+}
+.view-section[data-section="users"]:not([hidden]) > .panel:has(#systemUserForm)::before{content:"";position:fixed;inset:0;z-index:-1;background:#030817b8;pointer-events:none}
+#customerFormPanel > h3{font-size:22px;margin:0 0 18px!important}
+#customerFormPanel .formgrid,
+.view-section[data-section="profile"] #profileForm .formgrid,
+.view-section[data-section="users"] #systemUserForm .formgrid{
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))!important;gap:12px 16px!important
+}
+#customerFormPanel .actions,
+#profileForm .actions,#systemUserForm .actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px}
+#customerFormPanel .actions button,
+#profileForm .actions button,#systemUserForm .actions button{min-width:140px;min-height:42px}
+@media(max-width:700px){
+ #modal:not([hidden]){padding:8px!important;align-items:center!important}
+ #modal .purchase-form-card{max-height:96vh!important;padding:16px!important}
+ #customerFormPanel:not([hidden]),
+ .view-section[data-section="profile"]:not([hidden]) > .panel:has(#profileForm),
+ .view-section[data-section="users"]:not([hidden]) > .panel:has(#systemUserForm){
+  width:calc(100vw - 16px)!important;max-height:94vh!important;padding:16px!important
+ }
+ #customerFormPanel .actions,#profileForm .actions,#systemUserForm .actions{justify-content:stretch}
+ #customerFormPanel .actions button,#profileForm .actions button,#systemUserForm .actions button{flex:1 1 130px}
+}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand"><div class="logo" id="brandLogo">🛡</div><div><h1 id="brandTitle">COMPRA PROTEGIDA</h1><p>Suas compras organizadas. Seus direitos acompanhados.</p></div></div><div class="tag" id="headerUser">14BIS · PAINEL TECNOLÓGICO</div></div></header>
 <nav class="app-nav" aria-label="Menu principal">
+  <button class="nav-collapse-toggle" id="navCollapseToggle" type="button" aria-label="Recolher menu lateral" aria-expanded="true" title="Recolher menu">‹</button>
   <button class="nav-btn active" data-view="home"><span class="nav-icon">▦</span> Dashboard</button>
-  <button class="nav-btn" data-view="users"><span class="nav-icon">👥</span> Usuários do sistema</button>
+  <button class="nav-btn" data-view="customers"><span class="nav-icon">👥</span> Cadastro de Clientes</button>
   <button class="nav-btn" data-view="purchases"><span class="nav-icon">🛍️</span> Minhas compras</button>
   <button class="nav-btn" data-view="radar"><span class="nav-icon">🛡️</span> Radar de proteção</button>
-  <button class="nav-btn" data-view="occurrences"><span class="nav-icon">📝</span> Ocorrências</button>
-  <button class="nav-btn" data-view="profile"><span class="nav-icon">👤</span> Meu cadastro</button>
-  <button class="nav-btn" data-view="plans"><span class="nav-icon">💎</span> Planos do sistema</button>
+  <button class="nav-btn" data-view="occurrences" type="button" aria-label="Abrir registro de ocorrências"><span class="nav-icon">📝</span> Registro de ocorrências</button>
   <button class="nav-btn" data-view="reports"><span class="nav-icon">▤</span> Relatórios</button>
+  <button class="nav-btn" data-view="creditQueries"><span class="nav-icon">🏦</span> Consultas de Crédito</button>
+  <div class="nav-group" id="settingsNavGroup">
+    <button class="nav-group-toggle" id="settingsNavToggle" type="button" aria-expanded="false" aria-controls="settingsSubmenu"><span class="nav-icon">⚙️</span><span class="nav-group-label">Configuração</span><span class="nav-chevron" aria-hidden="true">▾</span></button>
+    <div class="nav-submenu" id="settingsSubmenu" hidden>
+      <button class="nav-btn nav-sub-btn" data-view="profile"><span class="nav-icon">👤</span> Meu cadastro</button>
+      <button class="nav-btn nav-sub-btn" data-view="plans"><span class="nav-icon">💎</span> Planos e assinaturas</button>
+      <button class="nav-btn nav-sub-btn" data-view="users"><span class="nav-icon">👥</span> Usuários do sistema</button>
+    </div>
+  </div>
   <button class="nav-btn" data-view="backup"><span class="nav-icon">☁️</span> Backup e restauração</button>
 </nav>
 <main>
@@ -142,7 +424,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
       <div class="group"><label for="systemUserEmail">E-mail *</label><input class="field" id="systemUserEmail" type="email" required maxlength="180"></div>
       <div class="group"><label for="systemUserPassword">Senha *</label><input class="field" id="systemUserPassword" type="password" required minlength="8" autocomplete="new-password"><small class="mini">Mínimo de 8 caracteres.</small></div>
       <div class="group"><label for="systemUserPassword2">Confirmar senha *</label><input class="field" id="systemUserPassword2" type="password" required minlength="8" autocomplete="new-password"></div>
-    </div><div class="actions"><button class="primary" type="submit">Cadastrar usuário</button></div><div class="backup-status" id="systemUserMessage" role="status">O cadastro será criado pelo serviço de autenticação do Supabase. Se a confirmação de e-mail estiver ativa, será necessário confirmar o endereço.</div></form></div>
+    </div><div class="actions"><button class="primary" type="submit">Cadastrar usuário</button></div><div class="backup-status" id="systemUserMessage" role="status">O cadastro será criado pela autenticação própria do 14BIS, com usuários armazenados no Neon.</div></form></div>
   </section>
   <section class="welcome view-section" data-section="home"><div><h2>Visão geral</h2><p>Acompanhe suas compras, identifique riscos e proteja seus direitos.</p></div><div class="quick" style="margin:0"><button class="secondary" id="goRadar">🌐 Radar global</button><button class="primary" id="addBtn">＋ Registrar compra</button></div></section>
   <section class="cp-hero view-section" data-section="home"><div class="hero-shield">🛡️</div><div class="hero-copy"><span>COMPRA PROTEGIDA</span><h2>Informação que protege você!</h2><p>Evite riscos. Faça compras inteligentes.</p></div><div class="hero-cart">🛒</div></section>
@@ -221,7 +503,8 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
   <section class="view-section" data-section="plans" hidden>
     <div class="view-heading"><div><h2>Planos do sistema</h2><p>Conheça as modalidades disponíveis no Compra Protegida 14bis.</p></div></div>
     <div id="plansList" class="report-grid"><div class="panel">Carregando planos...</div></div>
-    <div class="notice">Os valores e recursos exibidos serão os cadastrados pela administração do sistema. A escolha de um plano nesta tela não gera cobrança nem contratação automática.</div>
+    <div class="panel" style="margin-top:14px" id="subscriptionAccountPanel"><h3>Minha assinatura</h3><div id="subscriptionCurrent" class="mini">Carregando situação da assinatura...</div><div id="subscriptionHistory" class="mini" style="margin-top:12px"></div></div>
+    <div class="notice">Os planos já estão cadastrados. A contratação, cobrança recorrente e alteração automática do plano dependem da integração com o gateway de pagamentos, que ainda não foi conectada. Nenhuma cobrança será simulada.</div>
   </section>
   <section class="panel view-section" data-section="backup" hidden>
     <div class="view-heading" style="margin-top:0"><div><h2>Backup e restauração</h2><p>Proteja seus dados e mantenha uma cópia segura das compras e reclamações.</p></div></div>
@@ -229,11 +512,26 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
       <div class="backup-card"><div class="backup-icon">💾</div><h3>Backup físico</h3><p>Baixe um arquivo completo para guardar no computador, pendrive, HD externo ou outro dispositivo. Inclui compras, monitoramentos do radar e protocolos.</p><div class="backup-actions"><button class="primary" id="physicalBackup">⇩ Baixar backup completo</button><button class="secondary" id="restoreBackup">⇧ Restaurar backup</button></div><div class="backup-status" id="physicalStatus">Última ação: ainda não foi feito backup nesta sessão.</div></div>
       <div class="backup-card"><div class="backup-icon">☁️</div><h3>Backup em nuvem</h3><p>Crie uma cópia protegida na nuvem vinculada à sua conta. Também é possível restaurar o backup mais recente.</p><div class="backup-actions"><button class="primary" id="cloudBackup">☁️ Fazer backup agora</button><button class="secondary" id="cloudRestore">↻ Restaurar da nuvem</button><button class="secondary" id="openDrive">Abrir Google Drive</button><button class="secondary" id="openOneDrive">Abrir OneDrive</button></div><div class="backup-status" id="cloudStatus">Backup automático diário após login e sincronização.</div></div>
     </div>
-    <div class="notice"><b>Importante:</b> os registros sincronizam com o Supabase. O backup em nuvem é uma cópia adicional da conta; o backup físico continua disponível para guardar offline. Faça também uma cópia física periódica.</div>
+    <div class="notice"><b>Importante:</b> os registros sincronizam com o banco Neon. O backup em nuvem é uma cópia adicional da conta; o backup físico continua disponível para guardar offline. Faça também uma cópia física periódica.</div>
     <input type="file" id="backupFile" accept="application/json,.json" hidden>
   </section>
   <section class="panel radar-section view-section" id="radarSection" data-section="radar">
-    <div class="radar-hero"><div><h3 style="margin:0 0 4px">🛡️ Radar de Proteção</h3><div class="p-meta">Pesquise alertas públicos e acompanhe reclamações sem sair desta área.</div></div><span class="status warn">Acompanhamento manual</span></div>
+    <div class="radar-hero"><div><h3 style="margin:0 0 4px">🛡️ Radar de Proteção</h3><div class="p-meta">Monitoramento periódico de avisos públicos relacionados às suas compras e termos salvos.</div></div><span class="status" id="radarAutoStatus">Preparando monitoramento</span></div>
+    <div class="panel" style="margin-top:14px">
+      <div class="radar-hero"><div><h3>Radar automático</h3><p class="mini">O sistema pesquisa notícias indexadas com filtros para fontes públicas brasileiras, cruza os resultados com seus produtos e monitoramentos e guarda os alertas nesta conta.</p></div><button class="primary" id="radarRunNow" type="button">↻ Verificar agora</button></div>
+      <div class="formgrid" style="margin-top:12px">
+        <div class="group"><label for="radarEnabled">Monitoramento automático</label><select class="field" id="radarEnabled"><option value="true">Ativado enquanto o sistema estiver aberto</option><option value="false">Pausado</option></select></div>
+        <div class="group"><label for="radarInterval">Frequência de verificação</label><select class="field" id="radarInterval"><option value="6">A cada 6 horas</option><option value="12" selected>A cada 12 horas</option><option value="24">Uma vez por dia</option></select></div>
+      </div>
+      <div class="radar-actions"><button class="secondary" id="radarSaveSettings" type="button">Salvar configuração</button><span class="mini" id="radarLastRun">Aguardando primeira verificação.</span></div>
+      <div class="report-grid" style="margin-top:12px">
+        <div class="report-card"><small>Alertas encontrados</small><div class="report-value" id="radarAlertCount">0</div></div>
+        <div class="report-card"><small>Última verificação</small><div class="report-value" id="radarRunTime" style="font-size:16px">Ainda não realizada</div></div>
+        <div class="report-card"><small>Termos monitorados</small><div class="report-value" id="radarTermCount">0</div></div>
+      </div>
+      <div id="radarAlertsList" class="intel-list"><div class="empty">Os alertas automáticos aparecerão aqui.</div></div>
+      <p class="mini">A coleta usa Google Notícias RSS com filtros para domínios públicos. O resultado é um aviso preliminar: abra sempre a fonte original e confirme se o modelo, lote e versão correspondem ao produto comprado. A verificação periódica ocorre enquanto o aplicativo estiver aberto; agendamento contínuo em segundo plano será ativado numa etapa posterior.</p>
+    </div>
     <div class="report-grid" style="margin-top:14px">
       <div class="report-card"><small>Não entrega / atraso</small><div class="report-value">23,09%</div><small>Principal problema citado no boletim Consumidor.gov.br 2025</small></div>
       <div class="report-card"><small>Atraso / dificuldade de reembolso</small><div class="report-value">19,33%</div><small>Entre os principais problemas registrados no comércio eletrônico</small></div>
@@ -277,7 +575,7 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
         <div class="source-chip"><b>União Europeia · Safety Gate</b><a target="_blank" rel="noopener" href="https://ec.europa.eu/safety-gate-alerts/">Alertas de produtos ↗</a></div>
         <div class="source-chip"><b>Global · OECD</b><a target="_blank" rel="noopener" href="https://globalrecalls.oecd.org/">Portal global de recalls ↗</a></div>
       </div>
-      <p class="mini" style="margin-top:9px">As consultas abrem os portais oficiais. Nesta versão, a coleta e a validação dos resultados são feitas pelo usuário; não há integração automática nem varredura contínua dessas bases.</p>
+      <p class="mini" style="margin-top:9px">As consultas manuais continuam disponíveis como complemento. O Radar automático também realiza verificações periódicas de notícias indexadas com filtros para fontes públicas; confirme sempre o aviso na página oficial do órgão responsável.</p>
     </div>
     <div class="report-card" style="margin-top:14px">
       <b>6. Registrar sinal encontrado (nacional ou internacional)</b>
@@ -314,8 +612,57 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
     </div>
     <div class="notice">Importante: esta versão faz pesquisas sob comando e guarda monitoramentos e protocolos neste navegador. Não rastreia a internet continuamente, não acessa contas das lojas e não envia notificações externas. Confirme prazos e informações diretamente na fonte oficial.</div>
   </section>
+  <section class="view-section" data-section="customers" hidden>
+    <div class="view-heading"><div><h2>Cadastro de Clientes</h2><p>Cadastre, consulte, edite e mantenha os dados dos seus clientes salvos na nuvem.</p></div><button class="primary" id="newCustomerBtn">＋ Novo cliente</button></div>
+    <div class="panel" id="customerFormPanel" hidden>
+      <h3 id="customerFormTitle">Novo cliente</h3>
+      <form id="customerForm">
+        <input type="hidden" id="customerId">
+        <div class="formgrid">
+          <div class="group"><label for="customerPersonType">Tipo de pessoa *</label><select class="field" id="customerPersonType" required><option value="juridica">Pessoa Jurídica</option><option value="fisica">Pessoa Física</option></select></div>
+          <div class="group"><label for="customerName">Nome completo / Razão social *</label><input class="field" id="customerName" required maxlength="180"></div>
+          <div class="group"><label for="customerTradeName">Nome fantasia</label><input class="field" id="customerTradeName" maxlength="180"></div>
+          <div class="group"><label for="customerCnpj">CNPJ</label><div style="display:flex;gap:7px;align-items:center"><input class="field" id="customerCnpj" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="00.000.000/0000-00" style="flex:1;min-width:0"><button type="button" class="secondary" id="customerLookupCnpj" title="Buscar dados pelo CNPJ" aria-label="Buscar dados pelo CNPJ" style="padding:10px 13px;flex:0 0 auto">🔍</button></div></div>
+          <div class="group"><label for="customerCpf">CPF</label><input class="field" id="customerCpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></div>
+          <div class="group"><label for="customerBirthDate">Data de nascimento</label><input class="field" id="customerBirthDate" type="date"></div>
+          <div class="group"><label for="customerContact">Nome do contato</label><input class="field" id="customerContact" maxlength="120"></div>
+          <div class="group"><label for="customerPhone">Telefone / WhatsApp</label><input class="field" id="customerPhone" maxlength="30"></div>
+          <div class="group"><label for="customerEmail">E-mail</label><input class="field" id="customerEmail" type="email" maxlength="180"></div>
+          <div class="group"><label for="customerPostalCode">CEP</label><div style="display:flex;gap:7px;align-items:center"><input class="field" id="customerPostalCode" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" style="flex:1;min-width:0"><button type="button" class="secondary" id="customerLookupCep" title="Buscar endereço pelo CEP" aria-label="Buscar endereço pelo CEP" style="padding:10px 13px;flex:0 0 auto">🔍</button></div></div>
+          <div class="group"><label for="customerStreet">Logradouro</label><input class="field" id="customerStreet" maxlength="180"></div>
+          <div class="group"><label for="customerNumber">Número</label><input class="field" id="customerNumber" maxlength="20"></div>
+          <div class="group"><label for="customerComplement">Complemento</label><input class="field" id="customerComplement" maxlength="100"></div>
+          <div class="group"><label for="customerNeighborhood">Bairro</label><input class="field" id="customerNeighborhood" maxlength="100"></div>
+          <div class="group"><label for="customerCity">Cidade</label><input class="field" id="customerCity" maxlength="100"></div>
+          <div class="group"><label for="customerState">Estado</label><input class="field" id="customerState" maxlength="2" placeholder="MA"></div>
+          <div class="group"><label for="customerFederalStatus">Situação cadastral</label><input class="field" id="customerFederalStatus" maxlength="80" placeholder="Informação consultada na Receita Federal"></div>
+          <div class="group" style="grid-column:1/-1"><label for="customerNotes">Observações</label><textarea class="field" id="customerNotes" rows="3" maxlength="2000"></textarea></div>
+        </div>
+        <div class="quick"><button class="primary" type="submit" id="saveCustomerBtn">Salvar cliente</button><button class="secondary" type="button" id="cancelCustomerBtn">Cancelar</button></div>
+        <p class="mini" id="customerFormMessage" role="status"></p>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="toolbar"><input class="field" id="customerSearch" placeholder="Buscar por nome, documento, cidade ou telefone..."><button class="secondary" id="refreshCustomersBtn" type="button">↻ Atualizar</button></div>
+      <div id="customersList"><div class="empty">Carregando cadastro de clientes...</div></div>
+    </div>
+  </section>
+
   <div class="view-heading view-section" data-section="purchases" hidden><div><h2>Minhas compras</h2><p>Consulte, organize e acompanhe seus produtos e garantias.</p></div><button class="primary" onclick="document.getElementById('addBtn').click()">＋ Nova compra</button></div>
-  <section class="layout view-section" data-section="purchases" hidden>
+  <section class="view-section" data-section="creditQueries" hidden>
+<div class="view-heading"><div><h2>Consultas de Crédito</h2><p>Central de consultas Serasa e SPC Brasil do Compra Protegida 14bis.</p></div></div>
+<div class="stats" style="margin-bottom:18px"><div class="stat stat-blue"><small>Minha carteira</small><strong id="creditBalance">--</strong><span>Créditos disponíveis</span><i>💳</i></div><div class="stat stat-purple"><small>Consultas realizadas</small><strong id="creditUsed">0</strong><span>Histórico desta conta</span><i>🔎</i></div><div class="stat stat-green"><small>Provedores</small><strong>2</strong><span>Serasa e SPC Brasil</span><i>🏦</i></div></div>
+<div class="report-grid" style="margin-bottom:16px">
+  <div class="report-card"><small>Créditos disponíveis</small><div class="report-value" id="creditWalletBalance">0</div></div>
+  <div class="report-card"><small>Créditos utilizados</small><div class="report-value" id="creditWalletUsed">0</div></div>
+  <div class="report-card"><small>Provedores separados</small><div class="report-value">2</div><small>Serasa · SPC Brasil</small></div>
+</div>
+<div class="panel" style="margin-bottom:18px"><h3>Nova consulta</h3><div style="padding:14px;border-radius:10px;background:#eff6ff;color:#1e40af;margin:10px 0 16px">A integração está em preparação. As consultas reais serão liberadas após contratação, recebimento das credenciais e homologação com Serasa e SPC Brasil. Nenhuma consulta ou cobrança será simulada nesta etapa.</div>
+<div class="formgrid"><div class="group"><label for="creditProvider">Órgão de proteção ao crédito</label><select class="field" id="creditProvider"><option value="serasa">Serasa Experian</option><option value="spc">SPC Brasil</option></select></div><div class="group"><label for="creditPersonType">Tipo de documento</label><select class="field" id="creditPersonType"><option value="cpf">CPF — Pessoa Física</option><option value="cnpj">CNPJ — Pessoa Jurídica</option></select></div><div class="group"><label for="creditDocument">CPF ou CNPJ</label><input class="field" id="creditDocument" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="Digite o CPF" aria-describedby="creditTestHelp"><small id="creditTestHelp" class="muted">Modo de teste: digite apenas números; a máscara será aplicada automaticamente. Nenhuma consulta será enviada.</small></div></div>
+<button class="primary" type="button" disabled style="opacity:.55;cursor:not-allowed;margin-top:14px">Consultas serão liberadas após homologação</button></div>
+<div class="panel" style="margin-bottom:16px"><h3>Extrato da carteira de créditos</h3><div id="creditLedgerList" class="mini">Nenhuma movimentação registrada.</div></div>
+<div class="panel"><h3>Histórico de consultas</h3><p class="muted">As consultas realizadas, protocolos, créditos utilizados e respectivos resultados aparecerão aqui, separados por conta.</p><div class="table-wrap"><table><thead><tr><th>Data e hora</th><th>Órgão</th><th>Documento</th><th>Solicitante</th><th>Protocolo</th><th>Status</th><th>Créditos</th></tr></thead><tbody><tr><td colspan="7" class="muted">Nenhuma consulta registrada.</td></tr></tbody></table></div></div></section>
+<section class="layout view-section" data-section="purchases" hidden>
     <div class="panel">
       <h3>Minhas compras</h3>
       <div class="toolbar"><input class="field" id="search" placeholder="Buscar produto ou loja..."><select class="field" id="filter"><option value="all">Todas as compras</option><option value="active">Garantia ativa</option><option value="soon">Vencendo em 30 dias</option><option value="issue">Com problema</option></select></div>
@@ -328,10 +675,25 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
     </aside>
   </section>
 
+<section class="view-section purchase-form-area" data-section="purchase-form" id="modal" hidden><div class="panel purchase-form-card"><div class="dialog-head"><div><h3 id="modalTitle">Registrar compra</h3><p class="mini">Preencha os dados abaixo para manter sua compra organizada e protegida.</p></div><button class="close" id="closeBtn" type="button">✕ Fechar</button></div>
+<form id="purchaseForm"><input type="hidden" id="editId"><div id="xmlImportArea" class="notice" style="margin:0 0 14px">A compra pode ser preenchida manualmente ou por arquivo XML de NF-e. <button type="button" class="secondary" id="xmlReadButton">Leitura de XML</button><input type="file" id="xmlFile" accept=".xml,text/xml,application/xml" hidden><div id="xmlReadMessage" class="mini"></div></div><div class="formgrid">
+<div class="group"><label for="product">Produto / serviço *</label><input class="field" id="product" required maxlength="90" placeholder="Ex.: Celular Samsung"></div>
+<div class="group"><label for="store">Loja / fornecedor *</label><input class="field" id="store" required maxlength="90" placeholder="Ex.: Loja Central"></div>
+<div class="group"><label for="price">Valor (R$) *</label><input class="field" id="price" required type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="group"><label for="purchaseDate">Data da compra *</label><input class="field" id="purchaseDate" required type="date"></div>
+<div class="group"><label for="returnDate">Prazo de devolução (se informado)</label><input class="field" id="returnDate" type="date"></div>
+<div class="group"><label for="warrantyDate">Fim da garantia (conforme documento)</label><input class="field" id="warrantyDate" type="date"></div>
+<div class="group"><label for="receipt">Comprovante (descrição ou nome)</label><input class="field" id="receipt" maxlength="150" placeholder="Ex.: Nota fiscal da compra"></div><div class="group"><label for="receiptFile">Anexar nota fiscal ou comprovante (PDF/JPG/PNG/WEBP até 3 MB)</label><input class="field" id="receiptFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
+<div class="group"><label for="issue">Situação</label><select class="field" id="issue"><option value="ok">Sem problema</option><option value="issue">Com problema / reclamação</option><option value="resolved">Problema resolvido</option></select></div>
+<div class="group"><label for="refundStatus">Reembolso / benefício</label><select class="field" id="refundStatus"><option value="none">Não se aplica</option><option value="requested">Solicitado / pendente</option><option value="received">Recebido</option><option value="discount">Desconto concedido</option><option value="repair">Reparo coberto</option><option value="replacement">Produto substituído</option></select></div>
+<div class="group"><label for="refundAmount">Valor recuperado / solicitado (R$)</label><input class="field" id="refundAmount" type="number" min="0" step="0.01" placeholder="0,00"></div>
+<div class="group full"><label for="notes">Observações / protocolo / providências</label><textarea class="field" id="notes" rows="3" maxlength="1200" placeholder="Descreva defeitos, contatos realizados ou números de protocolo..."></textarea></div>
+</div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></section>
+
   <div class="view-heading view-section" data-section="occurrences" hidden><div><h2>Registro de ocorrências</h2><p>Registre problemas conhecidos ou qualquer situação inesperada relacionada às suas compras.</p></div></div>
-  <section class="panel view-section" data-section="occurrences" hidden>
+  <section class="panel view-section" id="occurrenceFormPanel" data-section="occurrences" hidden>
     <div class="report-head"><div><h3>Nova ocorrência</h3><div class="p-meta">Use o formulário guiado ou descreva livremente uma situação não prevista.</div></div><span class="status warn">Registro local</span></div>
-    <div class="report-controls"><button class="primary" type="button" onclick="setOccurrenceMode('guided')">＋ Formulário por tipo de problema</button><button class="secondary" type="button" onclick="setOccurrenceMode('free')">✎ Registro livre</button></div>
+    <div class="report-controls"><button class="primary" type="button" onclick="setOccurrenceMode('guided')">Formulário por tipo de problema</button></div>
     <form id="occurrenceForm" class="radar-form">
       <input type="hidden" id="occurrenceMode" value="guided">
       <select class="field" id="occurrenceType"><option>Problema na entrega</option><option>Produto diferente do anunciado</option><option>Defeito após a compra</option><option>Garantia negada</option><option>Assistência técnica não resolveu</option><option>Reembolso / estorno pendente</option><option>Cobrança indevida ou duplicada</option><option>Cancelamento não respeitado</option><option>Vendedor não responde</option><option>Suspeita de fraude ou falsificação</option><option>Recall / alerta de segurança</option><option>Problema com produto usado ou recondicionado</option><option>Outro problema</option></select>
@@ -357,19 +719,22 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
     <div class="report-head"><div><h3 style="margin-bottom:4px">Central de relatórios</h3><div class="p-meta">Relatórios gerados a partir dos registros da sua conta, sincronizados com a nuvem após o login.</div></div><div class="quick" style="margin:0"><button class="secondary" id="printReport">Imprimir / salvar PDF</button><button class="secondary" id="csvReport">Exportar Excel (CSV)</button></div></div>
     <div class="report-controls">
       <select class="field" id="reportType">
-        <option value="overview">1. Geral de compras</option>
-        <option value="warranties">2. Garantias e vencimentos</option>
-        <option value="issues">3. Problemas e reclamações</option>
-        <option value="refunds">4. Reembolsos e benefícios</option>
-        <option value="documents">5. Documentos e comprovantes</option>
-        <option value="monthly">6. Resumo mensal</option>
-        <option value="intelligence">7. Inteligência de risco registrada pelo usuário</option>
+        <option value="purchases">1. Minhas compras — relatório detalhado</option>
+        <option value="overview">2. Geral de compras</option>
+        <option value="warranties">3. Garantias e vencimentos</option>
+        <option value="issues">4. Problemas e reclamações</option>
+        <option value="refunds">5. Reembolsos e benefícios</option>
+        <option value="documents">6. Documentos e comprovantes</option>
+        <option value="monthly">7. Resumo mensal</option>
+        <option value="radar">Radar de proteção — relatório de sinais</option>
+        <option value="intelligence">Inteligência de risco registrada pelo usuário</option>
         <option value="market_br">8. Panorama Brasil — comércio eletrônico 2025</option>
         <option value="global_sources">9. Mapa internacional — segurança e recalls</option>
-        <option value="occurrences">10. Histórico de ocorrências</option>
+        <option value="occurrences">10. Ocorrências — relatório detalhado</option>
         <option value="returns">11. Devoluções e prazos</option>
         <option value="alerts">12. Alertas e itens que exigem atenção</option>
         <option value="consolidated">13. Relatório consolidado</option>
+        <option value="audit">14. Auditoria e conformidade — visão geral</option>
       </select>
       <select class="field" id="reportPeriod">
         <option value="all">Todo o histórico</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Últimos 12 meses</option>
@@ -383,21 +748,9 @@ button{transition:transform .16s ease,filter .16s ease,border-color .16s ease}bu
 
   <div class="footer">COMPRA PROTEGIDA 14bis · Sistema em evolução · Conta individual com sincronização em nuvem.</div>
 </main>
-<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h3 id="modalTitle">Registrar compra</h3><button class="close" id="closeBtn">✕</button></div>
-<form id="purchaseForm"><input type="hidden" id="editId"><div id="xmlImportArea" class="notice" style="margin:0 0 14px">A compra pode ser preenchida manualmente ou por arquivo XML de NF-e. <button type="button" class="secondary" id="xmlReadButton">Leitura de XML</button><input type="file" id="xmlFile" accept=".xml,text/xml,application/xml" hidden><div id="xmlReadMessage" class="mini"></div></div><div class="formgrid">
-<div class="group"><label for="product">Produto / serviço *</label><input class="field" id="product" required maxlength="90" placeholder="Ex.: Celular Samsung"></div>
-<div class="group"><label for="store">Loja / fornecedor *</label><input class="field" id="store" required maxlength="90" placeholder="Ex.: Loja Central"></div>
-<div class="group"><label for="price">Valor (R$) *</label><input class="field" id="price" required type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="group"><label for="purchaseDate">Data da compra *</label><input class="field" id="purchaseDate" required type="date"></div>
-<div class="group"><label for="returnDate">Prazo de devolução (se informado)</label><input class="field" id="returnDate" type="date"></div>
-<div class="group"><label for="warrantyDate">Fim da garantia (conforme documento)</label><input class="field" id="warrantyDate" type="date"></div>
-<div class="group"><label for="receipt">Comprovante (descrição ou nome)</label><input class="field" id="receipt" maxlength="150" placeholder="Ex.: Nota fiscal da compra"></div><div class="group"><label for="receiptFile">Anexar nota fiscal ou comprovante (PDF/JPG/PNG até 10 MB)</label><input class="field" id="receiptFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"></div>
-<div class="group"><label for="issue">Situação</label><select class="field" id="issue"><option value="ok">Sem problema</option><option value="issue">Com problema / reclamação</option><option value="resolved">Problema resolvido</option></select></div>
-<div class="group"><label for="refundStatus">Reembolso / benefício</label><select class="field" id="refundStatus"><option value="none">Não se aplica</option><option value="requested">Solicitado / pendente</option><option value="received">Recebido</option><option value="discount">Desconto concedido</option><option value="repair">Reparo coberto</option><option value="replacement">Produto substituído</option></select></div>
-<div class="group"><label for="refundAmount">Valor recuperado / solicitado (R$)</label><input class="field" id="refundAmount" type="number" min="0" step="0.01" placeholder="0,00"></div>
-<div class="group full"><label for="notes">Observações / protocolo / providências</label><textarea class="field" id="notes" rows="3" maxlength="1200" placeholder="Descreva defeitos, contatos realizados ou números de protocolo..."></textarea></div>
-</div><div class="actions"><button type="button" class="secondary" id="cancelBtn">Cancelar</button><button class="primary" type="submit">Salvar compra</button></div></form></div></div>
+
 <div class="modal" id="viewModal"><div class="dialog"><div class="dialog-head"><h3>Detalhes da compra</h3><button class="close" id="viewClose">✕</button></div><div id="details"></div></div></div>
+<div id="customerSwitchConfirm" role="dialog" aria-modal="true" aria-labelledby="customerSwitchConfirmTitle"><div class="confirm-card"><h3 id="customerSwitchConfirmTitle">Deseja concluir o cadastro?</h3><p>Há informações preenchidas neste cadastro. Se escolher Não, os dados não salvos serão descartados para mudar o tipo de pessoa.</p><div class="confirm-actions"><button type="button" id="customerSwitchYes">Sim</button><button type="button" id="customerSwitchNo">Não</button></div></div>
 <script>
 const KEY='compraProtegida_v1';
 let items=JSON.parse(localStorage.getItem(KEY)||'[]');
@@ -408,12 +761,25 @@ function showView(view){
    el.hidden=!views.includes(view);
  });
  document.querySelectorAll('.nav-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.view===view));
- const titles={home:'Dashboard',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',profile:'Meu cadastro',plans:'Planos do sistema',reports:'Central de relatórios',backup:'Backup e restauração'};
+ const settingsOpen=view==='plans'||view==='users';
+ const settingsMenu=document.getElementById('settingsSubmenu');
+ const settingsToggle=document.getElementById('settingsNavToggle');
+ if(settingsMenu&&settingsToggle){settingsMenu.hidden=!settingsOpen;settingsToggle.setAttribute('aria-expanded',String(settingsOpen));settingsToggle.classList.toggle('active',settingsOpen);}
+ const titles={home:'Dashboard',customers:'Cadastro de Clientes',users:'Usuários do sistema',purchases:'Minhas compras',radar:'Radar de proteção',occurrences:'Registro de ocorrências',profile:'Meu cadastro',plans:'Planos e assinaturas',reports:'Central de relatórios',creditQueries:'Consultas de Crédito',backup:'Backup e restauração'};
+ if(view==='radar'&&typeof window.cpLoadRadar==='function')window.cpLoadRadar().catch(e=>console.warn('Radar:',e.message));
+ if((view==='plans'||view==='creditQueries')&&typeof window.cpLoadCommercial==='function')window.cpLoadCommercial().catch(e=>console.warn('Carteira/assinatura:',e.message));
  document.title=(titles[view]||'Compra Protegida')+' · Compra Protegida';
+ if(view==='occurrences'){if(typeof renderOccurrences==='function')renderOccurrences();setTimeout(()=>{const panel=document.getElementById('occurrenceFormPanel');if(panel){panel.scrollIntoView({behavior:'smooth',block:'start'});const first=document.getElementById('occurrenceType');if(first)first.focus({preventScroll:true});}},80);}
+ if(view==='reports'&&typeof loadReportIssuer==='function'){loadReportIssuer().then(()=>reportRows()).catch(e=>console.warn('Cabeçalho dos relatórios:',e.message));}
  if(view==='profile'){setTimeout(()=>{if(typeof loadProfile==='function')loadProfile().catch(err=>{const m=document.getElementById('profileMessage');if(m)m.textContent='Não foi possível carregar os dados: '+(err.message||'');});},0)}
+ if(view==='customers'&&typeof window.loadClientCompanies==='function'){window.loadClientCompanies()}
  window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>showView(btn.dataset.view)));
+document.getElementById('settingsNavToggle').addEventListener('click',()=>{
+ const menu=document.getElementById('settingsSubmenu'),toggle=document.getElementById('settingsNavToggle');
+ const willOpen=menu.hidden;menu.hidden=!willOpen;toggle.setAttribute('aria-expanded',String(willOpen));
+});
 
 const RADAR_KEY='compraProtegida_radar_v1', CASE_KEY='compraProtegida_cases_v1';
 let watches=JSON.parse(localStorage.getItem(RADAR_KEY)||'[]'), cases=JSON.parse(localStorage.getItem(CASE_KEY)||'[]');
@@ -462,8 +828,8 @@ const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'Não informado';
 const days=s=>s?Math.ceil((new Date(s+'T23:59:59')-new Date())/86400000):null;
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(items));render()};
-function openForm(item){$('purchaseForm').reset();$('editId').value=item?.id||'';$('modalTitle').textContent=item?'Editar compra':'Registrar compra';$('product').value=item?.product||'';$('store').value=item?.store||'';$('price').value=item?.price??'';$('purchaseDate').value=item?.purchaseDate||new Date().toISOString().slice(0,10);$('returnDate').value=item?.returnDate||'';$('warrantyDate').value=item?.warrantyDate||'';$('receipt').value=item?.receipt||'';$('issue').value=item?.issue||'ok';$('refundStatus').value=item?.refundStatus||'none';$('refundAmount').value=item?.refundAmount??'';$('notes').value=item?.notes||'';$('modal').classList.add('open')}
-function closeForm(){$('modal').classList.remove('open')}
+function openForm(item){$('purchaseForm').reset();$('editId').value=item?.id||'';$('modalTitle').textContent=item?'Editar compra':'Registrar compra';$('product').value=item?.product||'';$('store').value=item?.store||'';$('price').value=item?.price??'';$('purchaseDate').value=item?.purchaseDate||new Date().toISOString().slice(0,10);$('returnDate').value=item?.returnDate||'';$('warrantyDate').value=item?.warrantyDate||'';$('receipt').value=item?.receipt||'';$('issue').value=item?.issue||'ok';$('refundStatus').value=item?.refundStatus||'none';$('refundAmount').value=item?.refundAmount??'';$('notes').value=item?.notes||'';$('modal').hidden=false;$('modal').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeForm(){$('modal').hidden=true}
 function status(item){if(item.issue==='issue')return ['Com problema','bad'];if(item.issue==='resolved')return ['Resolvido',''];let d=days(item.warrantyDate);if(d===null)return ['Sem prazo informado',''];if(d<0)return ['Garantia vencida','bad'];if(d<=30)return ['Vence em '+d+' dias','warn'];return ['Garantia ativa','']}
 function render(){
  const total=items.length,sum=items.reduce((a,x)=>a+Number(x.price||0),0),active=items.filter(x=>x.warrantyDate&&days(x.warrantyDate)>=0&&x.issue!=='resolved'&&x.issue!=='issue').length,attention=items.filter(x=>(x.warrantyDate&&days(x.warrantyDate)<=30)||x.issue==='issue'||(x.returnDate&&days(x.returnDate)>=0&&days(x.returnDate)<=7)).length+occurrences.filter(x=>['open','progress'].includes(x.status)).length;
@@ -482,8 +848,8 @@ function render(){
  const recent=items.slice().sort((a,b)=>b.purchaseDate.localeCompare(a.purchaseDate)).slice(0,4);$('recentPurchases').innerHTML=recent.length?recent.map(x=>{let [st,cl]=status(x);return `<div class="purchase"><div class="p-left"><div class="p-icon">🛍️</div><div style="min-width:0"><div class="p-name">${esc(x.product)}</div><div class="p-meta">${esc(x.store)} · ${date(x.purchaseDate)}</div></div></div><div class="p-right"><div class="price">${money(x.price)}</div><span class="status ${cl}">${st}</span></div></div>`}).join(''):'<div class="empty">Nenhuma compra cadastrada. Registre sua primeira compra para começar.</div>';
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-$('addBtn').onclick=()=>{const byXml=confirm('Deseja cadastrar pelo XML?\n\nOK = Sim, importar XML\nCancelar = Não, preencher manualmente');openForm();$('xmlImportArea').hidden=!byXml;if(byXml){$('xmlReadMessage').textContent='Selecione o arquivo XML da nota fiscal.';}else{$('xmlReadMessage').textContent='Cadastro manual selecionado.';}};$('closeBtn').onclick=$('cancelBtn').onclick=closeForm;$('search').oninput=render;$('filter').onchange=render;
-$('purchaseForm').onsubmit=async e=>{e.preventDefault();let id=$('editId').value||crypto.randomUUID();let obj={id,product:$('product').value.trim(),store:$('store').value.trim(),price:Number($('price').value),purchaseDate:$('purchaseDate').value,returnDate:$('returnDate').value,warrantyDate:$('warrantyDate').value,receipt:$('receipt').value.trim(),issue:$('issue').value,refundStatus:$('refundStatus').value,refundAmount:Number($('refundAmount').value||0),notes:$('notes').value.trim()};let i=items.findIndex(x=>x.id===id);if(i>=0)items[i]=obj;else items.push(obj);save();const file=$('receiptFile')?.files?.[0];if(file){if(file.size>10*1024*1024){alert('O arquivo ultrapassa o limite de 10 MB. A compra foi salva sem o anexo.')}else if(window.cpUploadReceipt){try{obj.receipt=await window.cpUploadReceipt(file,id);let j=items.findIndex(x=>x.id===id);if(j>=0)items[j]=obj;save();alert('Comprovante enviado para a área privada da sua conta.')}catch(err){alert('A compra foi salva, mas o anexo não foi enviado: '+err.message)}}}closeForm()};
+$('addBtn').onclick=()=>{showView('purchases');const byXml=confirm('Deseja cadastrar pelo XML?\n\nOK = Sim, importar XML\nCancelar = Não, preencher manualmente');openForm();$('xmlImportArea').hidden=!byXml;if(byXml){$('xmlReadMessage').textContent='Selecione o arquivo XML da nota fiscal.';}else{$('xmlReadMessage').textContent='Cadastro manual selecionado.';}};$('closeBtn').onclick=$('cancelBtn').onclick=closeForm;$('search').oninput=render;$('filter').onchange=render;
+$('purchaseForm').onsubmit=async e=>{e.preventDefault();let id=$('editId').value||crypto.randomUUID();let obj={id,product:$('product').value.trim(),store:$('store').value.trim(),price:Number($('price').value),purchaseDate:$('purchaseDate').value,returnDate:$('returnDate').value,warrantyDate:$('warrantyDate').value,receipt:$('receipt').value.trim(),issue:$('issue').value,refundStatus:$('refundStatus').value,refundAmount:Number($('refundAmount').value||0),notes:$('notes').value.trim()};let i=items.findIndex(x=>x.id===id);if(i>=0)items[i]=obj;else items.push(obj);save();const file=$('receiptFile')?.files?.[0];if(file){if(file.size>3*1024*1024){alert('O arquivo ultrapassa o limite de 3 MB. A compra foi salva sem o anexo.')}else if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(file.type)){alert('Formato não permitido. Use PDF, JPG, PNG ou WEBP. A compra foi salva sem o anexo.')}else if(window.cpUploadReceipt){try{obj.receipt=await window.cpUploadReceipt(file,id);let j=items.findIndex(x=>x.id===id);if(j>=0)items[j]=obj;save();alert('Comprovante enviado para a área privada da sua conta.')}catch(err){alert('A compra foi salva, mas o anexo não foi enviado: '+err.message)}}}closeForm()};
 window.viewItem=id=>{let x=items.find(a=>a.id===id);if(!x)return;let [st,cl]=status(x);$('details').innerHTML=`<div class="p-name" style="font-size:20px">${esc(x.product)}</div><p class="p-meta">${esc(x.store)} · ${date(x.purchaseDate)}</p><h2>${money(x.price)}</h2><p><b>Situação:</b> <span class="status ${cl}">${st}</span></p><p><b>Prazo de devolução:</b> ${date(x.returnDate)}</p><p><b>Fim da garantia:</b> ${date(x.warrantyDate)}</p><p><b>Comprovante:</b> ${x.receipt?`<button class="secondary" onclick="window.cpOpenReceipt('${esc(x.receipt)}')">Abrir comprovante</button>`:'Não informado'}</p><p><b>Observações:</b><br>${esc(x.notes||'Nenhuma observação').replace(/\n/g,'<br>')}</p><div class="detail-actions"><button class="primary" onclick="editItem('${id}')">Editar</button><button class="danger" onclick="deleteItem('${id}')">Excluir</button></div>`;$('viewModal').classList.add('open')};
 window.editItem=id=>{let x=items.find(a=>a.id===id);$('viewModal').classList.remove('open');openForm(x)};
 window.deleteItem=id=>{if(confirm('Deseja excluir este registro?')){if(window.cpMarkDeleted)window.cpMarkDeleted('purchases',id);items=items.filter(x=>x.id!==id);save();$('viewModal').classList.remove('open')}};
@@ -496,14 +862,36 @@ $('restoreBackup').onclick=()=>$('backupFile').click();
 $('backupFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),newItems=Array.isArray(data)?data:data.purchases;if(!Array.isArray(newItems))throw Error('Formato inválido');let newWatches=Array.isArray(data.watches)?data.watches:[],newCases=Array.isArray(data.cases)?data.cases:[],newIntel=Array.isArray(data.intelligence)?data.intelligence:[],newOccurrences=Array.isArray(data.occurrences)?data.occurrences:[];if(confirm('Restaurar '+newItems.length+' compras, '+newWatches.length+' monitoramentos, '+newCases.length+' reclamações, '+newIntel.length+' sinais de inteligência e '+newOccurrences.length+' ocorrências? Os dados atuais serão substituídos.')){if(window.cpPrepareRestore)window.cpPrepareRestore({purchases:newItems,watches:newWatches,cases:newCases,intelligence:newIntel,occurrences:newOccurrences});items=newItems;watches=newWatches;cases=newCases;intelligence=newIntel;occurrences=newOccurrences;save();persistRadar();persistCases();persistIntel();persistOccurrences();renderRadar();renderIntel();renderOccurrences();render();reportRows();$('physicalStatus').textContent='Backup restaurado em '+new Date().toLocaleString('pt-BR')+'.';document.getElementById('cpSyncNow').click();alert('Backup restaurado localmente. A sincronização com a nuvem foi solicitada.')}}catch(err){alert('Não foi possível restaurar. Verifique se selecionou um arquivo JSON válido do Compra Protegida.')}e.target.value=''};
 $('importFile').onclick=()=>$('backupFile').click();
 
-function reportRows(){
+let reportIssuer={name:'Cadastro do usuário não informado',details:[],logo:''};
+ async function loadReportIssuer(){
+  const local=JSON.parse(localStorage.getItem('compraProtegida_user_profile_v1')||'null');
+  const fields=local?.fields||{};
+  let name=fields.companyLegal||fields.profileName||fields.companyResponsible||'Cadastro do usuário não informado';
+  let details=[];
+  if(fields.companyCnpj)details.push('CNPJ: '+fields.companyCnpj);
+  else if(fields.profileCpf)details.push('CPF: '+fields.profileCpf);
+  const address=[fields.companyStreet,fields.companyNumber,fields.companyComplement,fields.companyNeighborhood,fields.companyCity,fields.companyState].filter(Boolean).join(', ');
+  if(address)details.push(address);
+  if(fields.companyPhone||fields.profilePhone)details.push('Telefone: '+(fields.companyPhone||fields.profilePhone));
+  if(fields.profileEmail)details.push('E-mail: '+fields.profileEmail);
+  let logo=document.querySelector('#brandLogo img')?.src||'';
+  if(window.loadReportIssuerData){const remote=await window.loadReportIssuerData();if(remote){name=remote.name||name;details=remote.details||details;logo=remote.logo||logo;}}
+  reportIssuer={name,details,logo};
+  return reportIssuer;
+ }
+ function reportIssuerHtml(){
+  const logo=reportIssuer.logo?'<img class="report-issuer-logo" src="'+esc(reportIssuer.logo)+'" alt="Logotipo">':'<div class="report-issuer-mark">14bis</div>';
+  return '<div class="report-issuer">'+logo+'<div><div class="report-issuer-name">'+esc(reportIssuer.name)+'</div><div class="report-issuer-details">'+reportIssuer.details.map(esc).join(' · ')+'</div><div class="report-issuer-system">COMPRA PROTEGIDA 14bis</div></div></div>';
+ }
+ function reportRows(){
  const type=$('reportType').value, period=$('reportPeriod').value, q=$('reportSearch').value.toLowerCase();
  const cutoff=period==='all'?null:new Date(Date.now()-Number(period)*86400000);
- const data=items.filter(x=>(x.product+' '+x.store).toLowerCase().includes(q)).filter(x=>!cutoff||new Date(x.purchaseDate+'T23:59:59')>=cutoff);
+ const searchable=x=>Object.values(x||{}).map(v=>typeof v==='object'?JSON.stringify(v):String(v??'')).join(' ').toLowerCase();
+ const data=items.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date(x.purchaseDate+'T23:59:59')>=cutoff);
  const val=a=>a.reduce((s,x)=>s+Number(x.price||0),0);
  const escv=esc;
  let title='',cards=[],rows=[],headers=[];
- if(type==='overview'){
+ if(type==='purchases'||type==='overview'){
   title='Relatório geral de compras';headers=['Produto / serviço','Loja','Data','Valor','Situação','Garantia até'];
   rows=data.map(x=>[x.product,x.store,date(x.purchaseDate),money(x.price),status(x)[0],date(x.warrantyDate)]);
   cards=[['Compras',data.length],['Total registrado',money(val(data))],['Lojas / fornecedores',new Set(data.map(x=>x.store.toLowerCase())).size]];
@@ -531,17 +919,17 @@ function reportRows(){
   headers=['Produto','Loja','Data da compra','Prazo de devolução','Dias restantes','Valor','Situação'];
   rows=d.map(x=>{const remaining=days(x.returnDate);return [x.product,x.store,date(x.purchaseDate),date(x.returnDate),remaining,money(x.price),remaining<0?'Prazo encerrado':remaining===0?'Último dia':remaining<=7?'Prazo próximo':'No prazo'];});
   cards=[['Itens com prazo informado',d.length],['Prazos ainda abertos',d.filter(x=>days(x.returnDate)>=0).length],['Prazos encerrados',d.filter(x=>days(x.returnDate)<0).length],['Valor dos itens',money(val(d))]];
- }else if(type==='intelligence'){
+ }else if(type==='radar'||type==='intelligence'){
   title='Relatório de inteligência de risco registrada pelo usuário';
-  const d=intelligence.filter(x=>(x.product+' '+x.brand+' '+x.source+' '+x.country+' '+x.type).toLowerCase().includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
+  const d=intelligence.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
   headers=['Produto / modelo','Marca','País','Tipo de sinal','Prioridade','Data','Fonte','Resumo'];
   rows=d.map(x=>[x.product,x.brand||'—',x.country,x.type,x.severityLabel,date(x.date),x.source,x.summary||'—']);
   const high=d.filter(x=>x.severity==='high').length, countries=new Set(d.map(x=>x.country)).size, products=new Set(d.map(x=>(x.brand+' '+x.product).toLowerCase())).size;
   cards=[['Sinais registrados',d.length],['Prioridade alta',high],['Países / regiões',countries],['Produtos distintos',products]];
   if(d.length){const groups={};d.forEach(x=>{const k=(x.brand+' '+x.product).trim().toLowerCase();groups[k]=(groups[k]||0)+1});const repeated=Object.entries(groups).filter(([,n])=>n>1).length;cards.push(['Produtos com sinais repetidos',repeated]);}
  }else if(type==='occurrences'){
-  title='Relatório de ocorrências e situações registradas';
-  const d=occurrences.filter(x=>(x.type+' '+x.product+' '+x.store+' '+x.description+' '+x.protocol).toLowerCase().includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
+  title='10. Relatório de ocorrências e situações registradas';
+  const d=occurrences.filter(x=>searchable(x).includes(q)).filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff);
   headers=['Data','Tipo de ocorrência','Produto','Loja / vendedor','Prioridade','Situação','Protocolo','Valor','Prazo','Evidência','Descrição'];
   const labels={open:'Em aberto',progress:'Em andamento',resolved:'Resolvida',closed:'Encerrada sem solução'};
   rows=d.map(x=>[date(x.date),x.type,x.product||'—',x.store||'—',x.severity==='high'?'Alta':x.severity==='medium'?'Média':'Baixa',labels[x.status]||x.status,x.protocol||'—',money(x.amount),date(x.deadline),x.evidence||'—',x.description]);
@@ -567,7 +955,32 @@ function reportRows(){
   const occurrenceRows=occurrences.filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff).map(x=>['Ocorrência',date(x.date),x.type+(x.product?' · '+x.product:''),x.store||'—',({open:'Em aberto',progress:'Em andamento',resolved:'Resolvida',closed:'Encerrada sem solução'})[x.status]||x.status,money(x.amount)]);
   rows=[...purchaseRows,...occurrenceRows].filter(r=>!q||r.join(' ').toLowerCase().includes(q)).sort((a,b)=>String(b[1]).localeCompare(String(a[1])));
   cards=[['Compras registradas',data.length],['Valor total das compras',money(val(data))],['Ocorrências registradas',occurrences.length],['Ocorrências em aberto / andamento',occurrences.filter(x=>['open','progress'].includes(x.status)).length],['Valor envolvido em ocorrências',money(occurrences.reduce((sum,x)=>sum+Number(x.amount||0),0))]];
- }else if(type==='market_br'){
+ }else if(type==='audit'){
+  title='Relatório Geral de Auditoria e Conformidade';
+  const occ=occurrences.filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff).filter(x=>searchable(x).includes(q));
+  const intel=intelligence.filter(x=>!cutoff||new Date((x.date||'2000-01-01')+'T23:59:59')>=cutoff).filter(x=>searchable(x).includes(q));
+  const compras=data;
+  const semComprovante=compras.filter(x=>!x.receipt);
+  const dadosIncompletos=compras.filter(x=>!x.product||!x.store||!x.purchaseDate||x.price===undefined||x.price===null||x.price==='');
+  const abertas=occ.filter(x=>['open','progress'].includes(x.status));
+  const semEvidencia=occ.filter(x=>!x.evidence);
+  const altas=occ.filter(x=>x.severity==='high');
+  const sinaisAltos=intel.filter(x=>x.severity==='high');
+  const totalCompras=compras.reduce((sum,x)=>sum+Number(x.price||0),0);
+  const valorOcorrencias=occ.reduce((sum,x)=>sum+Number(x.amount||0),0);
+  const checks=[
+   ['Compras','Compras analisadas',compras.length,money(totalCompras),'Informativo','Conferir com notas fiscais, recibos e extratos.'],
+   ['Documentos','Compras sem comprovante informado',semComprovante.length,money(semComprovante.reduce((sum,x)=>sum+Number(x.price||0),0)),semComprovante.length?'Pendente · Média':'Sem pendência · Baixa','Anexar nota fiscal, recibo ou comprovante de pagamento.'],
+   ['Cadastro','Compras com dados incompletos',dadosIncompletos.length,money(dadosIncompletos.reduce((sum,x)=>sum+Number(x.price||0),0)),dadosIncompletos.length?'Revisar · Média':'Sem pendência · Baixa','Completar produto, loja, data e valor do registro.'],
+   ['Ocorrências','Ocorrências em aberto ou andamento',abertas.length,money(abertas.reduce((sum,x)=>sum+Number(x.amount||0),0)),abertas.length?'Em acompanhamento · '+(abertas.some(x=>x.severity==='high')?'Alta':'Média'):'Sem pendência · Baixa','Atualizar situação, responsável, prazo e providências.'],
+   ['Evidências','Ocorrências sem evidência informada',semEvidencia.length,money(semEvidencia.reduce((sum,x)=>sum+Number(x.amount||0),0)),semEvidencia.length?'Pendente · Média':'Sem pendência · Baixa','Anexar fotos, protocolos, conversas ou documentos.'],
+   ['Risco','Ocorrências de prioridade alta',altas.length,money(altas.reduce((sum,x)=>sum+Number(x.amount||0),0)),altas.length?'Atenção necessária · Alta':'Sem prioridade alta · Baixa','Analisar cada caso e registrar a decisão tomada.'],
+   ['Radar','Sinais de risco com prioridade alta',sinaisAltos.length,'—',sinaisAltos.length?'Requer verificação · Alta':'Sem prioridade alta · Baixa','Conferir fonte, modelo, lote e aplicabilidade ao produto.']
+  ].filter(r=>!q||r.join(' ').toLowerCase().includes(q));
+  headers=['Área','Verificação','Quantidade','Valor relacionado','Situação / prioridade','Ação recomendada'];
+  rows=checks;
+  cards=[['Compras analisadas',compras.length],['Valor total das compras',money(totalCompras)],['Pendências documentais',semComprovante.length],['Ocorrências em aberto',abertas.length],['Ocorrências prioritárias',altas.length],['Valor informado em ocorrências',money(valorOcorrencias)]];
+   }else if(type==='market_br'){
   title='Panorama Brasil — comércio eletrônico | Boletim Consumidor.gov.br 2025';
   headers=['Indicador oficial','Percentual','Leitura útil para o Compra Protegida'];
   const market=[
@@ -601,18 +1014,23 @@ function reportRows(){
  }
  const cardHtml=cards.map(c=>`<div class="report-card"><small>${escv(c[0])}</small><div class="report-value">${escv(c[1])}</div></div>`).join('');
  const table=rows.length?`<div class="report-table-wrap"><table class="report-table"><thead><tr>${headers.map(h=>`<th>${escv(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${escv(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum registro neste relatório</b>Cadastre compras ou ajuste os filtros.</div>';
- const sourceNotes = type==='market_br'
+ const sourceNotes = type==='audit'
+  ? `<div class="notice"><b>Como interpretar:</b> este é um relatório gerencial de conferência dos dados cadastrados no Compra Protegida 14bis. “Sem comprovante informado” significa que não há comprovante indicado no cadastro, não que a compra não tenha sido paga. Os resultados não substituem conciliação bancária, escrituração, documentos fiscais nem auditoria independente. Confira os documentos originais e registre as correções.</div>`
+  : type==='market_br'
   ? `<div class="notice"><b>Fonte e interpretação:</b> Boletim Consumidor.gov.br 2025, seção Comércio Eletrônico. Percentuais representam a participação dos problemas detalhados no boletim, não a probabilidade de uma loja específica causar o problema. <a href="https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/defesadoconsumidor/Biblioteca/boletins-1/boletim-consumidor-gov-br-2025-vfinal.pdf" target="_blank" rel="noopener">Abrir boletim oficial ↗</a></div>`
   : type==='global_sources'
   ? `<div class="notice"><b>Fontes oficiais para consulta:</b><br><a href="https://portaliq.mdic.gov.br/listagem-alertas" target="_blank" rel="noopener">Portal IQ / MDIC ↗</a> · <a href="https://consultas.anvisa.gov.br/#/alertas-sanitarios/" target="_blank" rel="noopener">Anvisa ↗</a> · <a href="https://www.cpsc.gov/Recalls" target="_blank" rel="noopener">CPSC ↗</a> · <a href="https://ec.europa.eu/safety-gate-alerts/" target="_blank" rel="noopener">Safety Gate ↗</a> · <a href="https://globalrecalls.oecd.org/" target="_blank" rel="noopener">OECD GlobalRecalls ↗</a> · <a href="https://recalls-rappels.canada.ca/en" target="_blank" rel="noopener">Health Canada ↗</a> · <a href="https://www.productsafety.gov.au/recalls" target="_blank" rel="noopener">ACCC / Austrália ↗</a><br><small>Um alerta estrangeiro é um sinal para investigação, não prova automática de que a unidade vendida no Brasil está afetada. Conferir modelo, lote, data de fabricação e comunicado do fabricante.</small></div>`
   : '';
  const periodText=period==='all'?'Todo o histórico':'Últimos '+period+' dias';
  const generatedAt=new Date().toLocaleString('pt-BR');
- $('reportOutput').innerHTML=`<div class="report-print-heading"><div class="report-print-brand">COMPRA PROTEGIDA <span>14bis</span></div><h2>${escv(title)}</h2><div class="report-print-meta">Período: ${periodText} · Emitido em: ${generatedAt}${q?' · Filtro: '+escv(q):''}</div></div><div class="report-grid">${cardHtml}</div>${table}${sourceNotes}<div class="report-print-footer">Compra Protegida 14bis · Relatório gerado com base nos dados cadastrados pelo usuário.</div>`;
+ $('reportOutput').classList.toggle('landscape',type!=='occurrences'&&type!=='audit'&&headers.length>7);
+ $('reportOutput').classList.toggle('audit-report',type==='audit');
+ $('reportOutput').innerHTML=`<div class="report-print-heading">${reportIssuerHtml()}<h2>${escv(title)}</h2><div class="report-print-meta">Período: ${periodText} · Emitido em: ${generatedAt}${q?' · Filtro: '+escv(q):''} · Registros: ${rows.length}</div></div><div class="report-grid">${cardHtml}</div>${table}${sourceNotes}<div class="report-print-footer">Documento emitido pelo Compra Protegida 14bis · ${generatedAt} · Página <span class="page-number"></span></div>`;
  window.currentReport={title,headers,rows,cards};
 }
-$('refreshReport').onclick=reportRows;$('reportType').onchange=reportRows;$('reportPeriod').onchange=reportRows;$('reportSearch').oninput=reportRows;
-$('printReport').onclick=()=>{reportRows();window.print()};
+function updateReportSearchHint(){const hints={purchases:'Buscar produto, loja, data, valor, situação ou garantia...',overview:'Buscar produto, loja, data, valor ou situação...',occurrences:'Buscar tipo, produto, loja, prioridade, situação, protocolo ou descrição...',radar:'Buscar produto, marca, país, tipo de sinal, prioridade ou fonte...',intelligence:'Buscar produto, marca, país, tipo de sinal, prioridade ou fonte...'};$('reportSearch').placeholder=hints[$('reportType').value]||'Buscar em todos os campos do relatório...';}
+$('refreshReport').onclick=reportRows;$('reportType').onchange=()=>{updateReportSearchHint();reportRows()};$('reportPeriod').onchange=reportRows;$('reportSearch').oninput=reportRows;updateReportSearchHint();
+$('printReport').onclick=async()=>{try{await loadReportIssuer();reportRows();window.print()}catch(e){alert('Não foi possível carregar os dados do cabeçalho: '+e.message)}};
 $('csvReport').onclick=()=>{reportRows();let r=window.currentReport;if(!r)return;let lines=[r.title,...r.headers,...r.rows.map(row=>row.map(v=>String(v).replace(/"/g,'""')).map(v=>'"'+v+'"').join(';'))];let blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='relatorio-compra-protegida.csv';a.click();URL.revokeObjectURL(a.href)};
 
 render();reportRows();renderRadar();renderIntel();renderOccurrences();showView('home');// Atualizações de cadastro: máscaras nacionais e dígitos verificadores.
@@ -628,8 +1046,8 @@ function validCnpj(v){let d=onlyDigits(v);if(d.length!==14||/^([0-9])\1{13}$/.te
 // Valida os documentos antes de consultar/salvar. A consulta CNPJ existente confirma existência na base pública.
 const cpfInput=$('profileCpf');if(cpfInput){cpfInput.addEventListener('blur',()=>{if(cpfInput.value.trim()&&!validCpf(cpfInput.value))cpfInput.setCustomValidity('CPF inválido. Confira os 11 dígitos.');else cpfInput.setCustomValidity('')});cpfInput.addEventListener('input',()=>cpfInput.setCustomValidity(''))}
 const cnpjInput=$('companyCnpj');if(cnpjInput){cnpjInput.addEventListener('blur',()=>{if(cnpjInput.value.trim()&&!validCnpj(cnpjInput.value))cnpjInput.setCustomValidity('CNPJ inválido. Confira os 14 dígitos.');else cnpjInput.setCustomValidity('')});cnpjInput.addEventListener('input',()=>cnpjInput.setCustomValidity(''))}
-// Cadastro de usuário pelo Supabase Auth (não concede privilégios administrativos).
-$('systemUserForm')?.addEventListener('submit',async e=>{e.preventDefault();const box=$('systemUserMessage');const email=$('systemUserEmail').value.trim();const password=$('systemUserPassword').value; if(password!==$('systemUserPassword2').value){box.textContent='As senhas não conferem.';return;}if(!client?.auth){box.textContent='Serviço de autenticação ainda não foi inicializado. Entre na conta e tente novamente.';return;}box.textContent='Criando conta...';try{const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:$('systemUserName').value.trim()}}});if(error)throw error;box.textContent=data?.session?'Usuário cadastrado. A nova conta foi criada; faça login com o e-mail informado.':'Solicitação enviada. Verifique o e-mail para confirmar a conta, se a confirmação estiver habilitada.';e.target.reset();}catch(err){box.textContent='Não foi possível cadastrar: '+(err.message||'verifique os dados.')}});
+// Cadastro de usuário pelo serviço próprio de autenticação do 14BIS.
+$('systemUserForm')?.addEventListener('submit',async e=>{e.preventDefault();const box=$('systemUserMessage');const email=$('systemUserEmail').value.trim();const password=$('systemUserPassword').value; if(password!==$('systemUserPassword2').value){box.textContent='As senhas não conferem.';return;}if(!client?.auth){box.textContent='Serviço de autenticação ainda não foi inicializado. Entre na conta e tente novamente.';return;}box.textContent='Criando conta...';try{const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:$('systemUserName').value.trim()}}});if(error)throw error;box.textContent=data?.session?'Usuário cadastrado. A nova conta foi criada no Neon; faça login com o e-mail informado.':'Solicitação enviada. Verifique o e-mail para confirmar a conta, se a confirmação estiver habilitada.';e.target.reset();}catch(err){box.textContent='Não foi possível cadastrar: '+(err.message||'verifique os dados.')}});
 // Leitura básica do XML de NF-e: aproveita os campos comuns sem substituir a conferência manual.
 $('xmlReadButton')?.addEventListener('click',()=>$('xmlFile').click());
 $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;const msg=$('xmlReadMessage');try{const xml=new DOMParser().parseFromString(await file.text(),'application/xml');if(xml.querySelector('parsererror'))throw new Error('Arquivo XML inválido.');const txt=(tag)=>xml.getElementsByTagName(tag)[0]?.textContent?.trim()||'';const product=txt('xProd'),store=txt('xNome'),total=txt('vNF'),dateRaw=txt('dhEmi')||txt('dEmi');if(product)$('product').value=product.slice(0,90);if(store)$('store').value=store.slice(0,90);if(total)$('price').value=(Number(total)||0).toFixed(2);if(dateRaw){const d=dateRaw.slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(d))$('purchaseDate').value=d;else if(/^\d{8}$/.test(d))$('purchaseDate').value=d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6,8);}if(!$('receipt').value)$('receipt').value=file.name;msg.textContent='XML lido. Confira produto, fornecedor, valor e data; prazo de garantia e devolução devem ser informados conforme a política/documento da loja.';}catch(err){msg.textContent='Não foi possível ler o XML: '+err.message;} });
@@ -646,18 +1064,20 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
 #cpAuthGate .cp-secondary{background:transparent;border:1px solid #40577c}#cpAuthMsg{font-size:13px;min-height:20px;margin-top:12px;color:#9ec5ff}
 #cpCloudBar{position:fixed;right:12px;bottom:12px;z-index:9998;display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:9px 12px;color:#a9c6ef;font-size:12px;background:#08152bea;border:1px solid #29456d;border-radius:12px;box-shadow:0 8px 30px #0008}
 #cpCloudBar button{background:transparent;border:1px solid #40577c;color:#dbeafe;border-radius:8px;padding:5px 9px;cursor:pointer}
+
+/* Destaque azul do item selecionado no menu */
+.app-nav .nav-btn.active{background:linear-gradient(110deg,#0875f5,#2457e8)!important;border-color:#58a0ff!important;color:#fff!important;box-shadow:0 0 0 1px #58a0ff55,0 6px 18px #0875f555!important}
+.app-nav .nav-group-toggle.active{background:linear-gradient(110deg,#0875f5,#2457e8)!important;border-color:#58a0ff!important;color:#fff!important;box-shadow:0 0 0 1px #58a0ff55,0 6px 18px #0875f555!important}
 </style>
-<div id="cpAuthGate" style="display:none"><div class="cp-auth-card"><div style="font-size:12px;letter-spacing:2px;color:#8bb9ff;margin-bottom:10px">COMPRA PROTEGIDA · 14BIS</div><h2>Acesse sua conta</h2><p>Entre ou crie sua conta para guardar suas compras, ocorrências e relatórios com segurança na nuvem.</p><form id="cpAuthForm"><label for="cpFullName" id="cpFullNameLabel" style="display:none">Nome completo</label><input id="cpFullName" type="text" autocomplete="name" maxlength="160" placeholder="Seu nome completo" style="display:none"><label for="cpEmail">E-mail</label><input id="cpEmail" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="cpPassword">Senha</label><input id="cpPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo de 8 caracteres"><button id="cpAuthSubmit" type="submit">Entrar</button></form><form id="cpRecoveryForm" style="display:none"><label for="cpNewPassword">Nova senha</label><input id="cpNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres"><label for="cpConfirmPassword">Confirme a nova senha</label><input id="cpConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite novamente"><button id="cpSaveNewPassword" type="submit">Salvar nova senha</button></form><button id="cpForgotPassword" class="cp-secondary" type="button">Esqueci minha senha</button><button id="cpToggleAuth" class="cp-secondary" type="button">Ainda não tenho conta · Criar cadastro</button><div id="cpAuthMsg" role="status"></div><p style="font-size:11px;margin-bottom:0">Para criar contas, habilite o provedor Email no Supabase. Para entrar sem confirmação, deixe Confirm email desativado.</p></div></div>
-<div id="cpCloudBar"><span id="cpCloudStatus">Conexão com a nuvem aguardando login</span><button id="cpSyncNow" type="button">Sincronizar</button><button id="cpSignOut" type="button">Sair</button></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="cpAuthGate" style="display:none"><div class="cp-auth-card"><div style="font-size:12px;letter-spacing:2px;color:#8bb9ff;margin-bottom:10px">COMPRA PROTEGIDA · 14BIS</div><h2>Acesse sua conta</h2><p>Entre ou crie sua conta para guardar suas compras, ocorrências e relatórios com segurança na nuvem.</p><form id="cpAuthForm"><label for="cpFullName" id="cpFullNameLabel" style="display:none">Nome completo</label><input id="cpFullName" type="text" autocomplete="name" maxlength="160" placeholder="Seu nome completo" style="display:none"><label for="cpEmail">E-mail</label><input id="cpEmail" type="email" autocomplete="email" required placeholder="seu@email.com"><label for="cpPassword">Senha</label><input id="cpPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo de 8 caracteres"><button id="cpAuthSubmit" type="submit">Entrar</button></form><form id="cpRecoveryForm" style="display:none"><label for="cpNewPassword">Nova senha</label><input id="cpNewPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres"><label for="cpConfirmPassword">Confirme a nova senha</label><input id="cpConfirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite novamente"><button id="cpSaveNewPassword" type="submit">Salvar nova senha</button></form><button id="cpForgotPassword" class="cp-secondary" type="button" disabled title="Configure o serviço de e-mail antes de liberar a recuperação.">Recuperação por e-mail indisponível</button><button id="cpToggleAuth" class="cp-secondary" type="button">Ainda não tenho conta · Criar cadastro</button><div id="cpAuthMsg" role="status"></div><p style="font-size:11px;margin-bottom:0">Crie sua conta com e-mail e senha. Seus dados ficam protegidos e armazenados no banco Neon.</p></div></div>
+<div id="cpCloudBar"><span id="cpCloudStatus">Conexão com a nuvem aguardando login</span><button id="cpOpenAuth" type="button">Entrar / Criar conta</button><button id="cpSyncNow" type="button">Sincronizar</button><button id="cpSignOut" type="button">Sair</button></div>
+<script src="/neon-client.js"></script>
 <script>
 (()=>{
- const SUPABASE_URL='https://ttbequbnixfcfrbofxmy.supabase.co';
- const APP_URL='https://compra-protegida-14bis.vercel.app';
- const SUPABASE_PUBLISHABLE_KEY='sb_publishable_enc63o65sAp7PHktScdeRA_buTeDfUY';
- const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const client=window.neon14bis.createClient();
  const gate=document.getElementById('cpAuthGate'), form=document.getElementById('cpAuthForm'), recoveryForm=document.getElementById('cpRecoveryForm'), msg=document.getElementById('cpAuthMsg');
  const status=document.getElementById('cpCloudStatus');
+ document.getElementById('cpOpenAuth').addEventListener('click',()=>{mode='login';form.style.display='block';recoveryForm.style.display='none';document.getElementById('cpFullName').style.display='none';document.getElementById('cpFullNameLabel').style.display='none';document.getElementById('cpFullName').required=false;document.getElementById('cpAuthSubmit').textContent='Entrar';document.getElementById('cpToggleAuth').textContent='Ainda não tenho conta · Criar cadastro';msg.textContent='Informe seu e-mail e senha ou escolha Esqueci minha senha.';showGate(true)});
  document.getElementById('cpSignOut').style.display='none';
  let mode='login', currentUser=null, syncing=false, timer=null, ready=false, startingUser=null, startPromise=null;
  const keys={p:'compraProtegida_v1',r:'compraProtegida_radar_v1',c:'compraProtegida_cases_v1',i:'compraProtegida_intelligence_v1',o:'compraProtegida_occurrences_v1',t:'cp_sync_tombstones_v1'};
@@ -686,9 +1106,9 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
  function applyTombstonesToMemory(tombs){const gone=new Set(tombs.filter(x=>x.table_name==='purchases').map(x=>String(x.client_id)));items=items.filter(x=>!gone.has(String(x.id)));const cg=new Set(tombs.filter(x=>x.table_name==='complaint_cases').map(x=>String(x.client_id)));cases=cases.filter(x=>!cg.has(String(x.id)));const ig=new Set(tombs.filter(x=>x.table_name==='intelligence_signals').map(x=>String(x.client_id)));intelligence=intelligence.filter(x=>!ig.has(String(x.id)));const og=new Set(tombs.filter(x=>x.table_name==='occurrences').map(x=>String(x.client_id)));occurrences=occurrences.filter(x=>!og.has(String(x.id)));const wg=new Set(tombs.filter(x=>x.table_name==='watch_terms').map(x=>String(x.client_id)));watches=watches.filter(x=>!wg.has(String(x)));persistAllState()}
  function renderAll(){render();reportRows();renderRadar();renderIntel();renderOccurrences()}
  document.getElementById('cpToggleAuth').onclick=()=>{mode=mode==='login'?'signup':'login';document.getElementById('cpAuthSubmit').textContent=mode==='login'?'Entrar':'Criar minha conta';document.getElementById('cpToggleAuth').textContent=mode==='login'?'Ainda não tenho conta · Criar cadastro':'Já tenho conta · Voltar para entrar';document.getElementById('cpFullName').style.display=mode==='signup'?'block':'none';document.getElementById('cpFullNameLabel').style.display=mode==='signup'?'block':'none';document.getElementById('cpFullName').required=mode==='signup';msg.textContent=''};
- document.getElementById('cpForgotPassword').onclick=async()=>{const email=document.getElementById('cpEmail').value.trim();if(!email)return msg.textContent='Informe seu e-mail primeiro.';msg.textContent='Enviando solicitação...';const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:APP_URL});msg.textContent=error?('Não foi possível enviar: '+error.message):'Se o e-mail estiver cadastrado, você receberá as instruções de recuperação. Verifique também o spam.'};
+ document.getElementById('cpForgotPassword').onclick=async()=>{const email=document.getElementById('cpEmail').value.trim();if(!email)return msg.textContent='Informe seu e-mail primeiro.';msg.textContent='Enviando solicitação...';const {error}=await client.auth.resetPasswordForEmail(email);msg.textContent=error?('Não foi possível enviar: '+error.message):'Se o e-mail estiver cadastrado, você receberá as instruções de recuperação. Verifique também o spam.'};
  recoveryForm.addEventListener('submit',async e=>{e.preventDefault();const p1=document.getElementById('cpNewPassword').value,p2=document.getElementById('cpConfirmPassword').value;if(p1.length<8){msg.textContent='A nova senha precisa ter pelo menos 8 caracteres.';return}if(p1!==p2){msg.textContent='As senhas não conferem.';return}msg.textContent='Atualizando sua senha...';const {data,error}=await client.auth.updateUser({password:p1});if(error){msg.textContent='Não foi possível atualizar a senha: '+error.message;return}recoveryForm.reset();recoveryForm.style.display='none';form.style.display='block';msg.textContent='Senha atualizada com sucesso. Você já pode acessar sua conta.';if(data?.user)document.getElementById('cpEmail').value=data.user.email||document.getElementById('cpEmail').value;});
- form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Aguarde...';const email=document.getElementById('cpEmail').value.trim(),password=document.getElementById('cpPassword').value,fullName=document.getElementById('cpFullName').value.trim();try{if(mode==='signup'&&!fullName)throw new Error('Informe seu nome completo para criar o cadastro.');const result=mode==='login'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{emailRedirectTo:APP_URL,data:{full_name:fullName}}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Cadastro solicitado. A confirmação de e-mail está ativa; confirme pelo link recebido e depois entre.';return}msg.textContent='Acesso autorizado. Preparando seus dados...';if(result.data.session)await startSession(result.data.session)}catch(err){const detail=String(err.message||'');msg.textContent=/email signups are disabled/i.test(detail)?'O cadastro por e-mail está desativado no Supabase. Ative Authentication > Sign In / Providers > Email.':(detail||'Não foi possível autenticar.')}});
+ form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Aguarde...';const email=document.getElementById('cpEmail').value.trim(),password=document.getElementById('cpPassword').value,fullName=document.getElementById('cpFullName').value.trim();try{if(mode==='signup'&&!fullName)throw new Error('Informe seu nome completo para criar o cadastro.');const result=mode==='login'?await client.auth.signInWithPassword({email,password}):await client.auth.signUp({email,password,options:{data:{full_name:fullName}}});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){msg.textContent='Cadastro solicitado. A confirmação de e-mail está ativa; confirme pelo link recebido e depois entre.';return}msg.textContent='Acesso autorizado. Preparando seus dados...';if(result.data.session)await startSession(result.data.session)}catch(err){const detail=String(err.message||'');msg.textContent=/email signups are disabled/i.test(detail)?'Não foi possível habilitar o cadastro no servidor. Verifique a conexão com o Neon.':(detail||'Não foi possível autenticar.')}});
  function ensureIds(arr){arr.forEach(x=>{if(!x.id)x.id=uid()})}
  async function fetchTable(table){const {data,error}=await client.from(table).select('*').eq('user_id',currentUser.id);if(error)throw error;return data||[]}
  async function pullMerge(table,localKey,fromRow){const remote=await fetchTable(table),local=get(localKey),map=new Map(),gone=new Set(get(keys.t).filter(x=>x.table_name===table).map(x=>String(x.client_id)));local.forEach(x=>map.set(String(x.id),x));remote.forEach(row=>{const obj=fromRow(row),rid=String(obj.id||row.client_id||row.term);if(!gone.has(rid))map.set(rid,obj)});const merged=[...map.values()];set(localKey,merged);return merged}
@@ -717,16 +1137,33 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
  async function cloudBackup(manual=true){if(!currentUser)throw new Error('Entre na sua conta para fazer backup.');const payload=makeBackupCloud();const {error}=await client.from('account_backups').insert({user_id:currentUser.id,backup_json:payload,note:manual?'Backup manual':'Backup automático diário'});if(error)throw error;const {data:old,error:oe}=await client.from('account_backups').select('id').eq('user_id',currentUser.id).order('created_at',{ascending:false}).range(10,1000);if(oe)throw oe;if(old?.length){const {error:de}=await client.from('account_backups').delete().eq('user_id',currentUser.id).in('id',old.map(x=>x.id));if(de)throw de}document.getElementById('cloudStatus').textContent='Backup protegido na nuvem salvo em '+new Date().toLocaleString('pt-BR')+'.'}
  async function autoCloudBackup(){try{const {data,error}=await client.from('account_backups').select('created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;const last=data?.[0]?.created_at?new Date(data[0].created_at).getTime():0;if(Date.now()-last>24*60*60*1000)await cloudBackup(false)}catch(e){document.getElementById('cloudStatus').textContent='Backup automático não confirmado: '+e.message}}
  async function restoreCloudBackup(){const {data,error}=await client.from('account_backups').select('backup_json,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1);if(error)throw error;if(!data?.length)throw new Error('Ainda não existe backup na nuvem para esta conta.');const b=data[0].backup_json;if(!Array.isArray(b.purchases))throw new Error('O backup mais recente está inválido.');if(!confirm('Restaurar o backup de '+new Date(data[0].created_at).toLocaleString('pt-BR')+'? Os dados locais desta conta serão substituídos.'))return;window.cpPrepareRestore(b);items=b.purchases;watches=b.watches||[];cases=b.cases||[];intelligence=b.intelligence||[];occurrences=b.occurrences||[];persistAllState();renderAll();await syncUp();document.getElementById('cloudStatus').textContent='Backup restaurado e sincronizado com a nuvem.'}
+ window.loadReportIssuerData=async function(){
+  if(!currentUser)return null;
+  const [{data:p,error:pe},{data:companies,error:ce}]=await Promise.all([
+   client.from('user_profiles').select('full_name,cpf,phone').eq('user_id',currentUser.id).maybeSingle(),
+   client.from('companies').select('cnpj,legal_name,trade_name,phone,street,number,complement,neighborhood,city,state').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1)
+  ]);
+  if(pe)throw pe;if(ce)throw ce;
+  const c=companies?.[0];let name=c?(c.trade_name||c.legal_name):(p?.full_name||currentUser.email||'Usuário do sistema');
+  let details=[];
+  if(c){if(c.cnpj)details.push('CNPJ: '+c.cnpj);const address=[c.street,c.number,c.complement,c.neighborhood,c.city,c.state].filter(Boolean).join(', ');if(address)details.push(address);if(c.phone)details.push('Telefone: '+c.phone);}
+  else if(p){if(p.cpf)details.push('CPF: '+p.cpf);if(p.phone)details.push('Telefone: '+p.phone);}
+  if(currentUser.email)details.push('E-mail: '+currentUser.email);
+  let logo='';const path=currentUser.user_metadata?.profile_logo_path;
+  if(path){const {data,error}=await client.storage.from('purchase-evidence').createSignedUrl(path,3600);if(!error&&data?.signedUrl)logo=data.signedUrl;}
+  return {name,details,logo};
+ };
  async function loadProfileLogo(){
   if(!currentUser)return;const path=currentUser.user_metadata?.profile_logo_path;if(!path)return;
   const {data,error}=await client.storage.from('purchase-evidence').createSignedUrl(path,3600);if(error){console.warn('Logo não carregado:',error.message);return;}
   const url=data.signedUrl;const preview=document.getElementById('profileLogoPreview');preview.innerHTML='<img alt="Logotipo cadastrado" src="'+url+'">';
   const brand=document.getElementById('brandLogo');brand.innerHTML='<img alt="Logotipo" src="'+url+'">';
  }
+ document.getElementById('profileLogoFile').addEventListener('change',()=>{if(currentUser?.user_metadata?.profile_logo_path){document.getElementById('profileLogoFile').value='';document.getElementById('logoUploadMessage').textContent='Só é permitido apenas um logotipo por cadastro';}});
  document.getElementById('uploadProfileLogo').addEventListener('click',async()=>{
-  const file=document.getElementById('profileLogoFile').files[0],msg=document.getElementById('logoUploadMessage');if(!currentUser){msg.textContent='Entre na sua conta para enviar o logotipo.';return;}if(!file){msg.textContent='Escolha uma imagem primeiro.';return;}
+  const file=document.getElementById('profileLogoFile').files[0],msg=document.getElementById('logoUploadMessage'),button=document.getElementById('uploadProfileLogo');if(!currentUser){msg.textContent='Entre na sua conta para enviar o logotipo.';return;}if(currentUser.user_metadata?.profile_logo_path){document.getElementById('profileLogoFile').value='';msg.textContent='Só é permitido apenas um logotipo por cadastro';return;}if(!file){msg.textContent='Escolha uma imagem primeiro.';return;}
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>2*1024*1024){msg.textContent='Use PNG, JPG ou WEBP de até 2 MB.';return;}
-  msg.textContent='Enviando logotipo...';try{const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=currentUser.id+'/profile/logo-'+Date.now()+'.'+ext;const {error:up}=await client.storage.from('purchase-evidence').upload(path,file,{upsert:true,contentType:file.type});if(up)throw up;const {data,error}=await client.auth.updateUser({data:{profile_logo_path:path}});if(error)throw error;currentUser=data.user;await loadProfileLogo();msg.textContent='Logotipo enviado e associado à sua conta.';}catch(e){msg.textContent='Não foi possível enviar: '+(e.message||'verifique as permissões do armazenamento.');}
+  button.disabled=true;msg.textContent='Enviando logotipo...';try{const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=currentUser.id+'/profile/logo-'+Date.now()+'.'+ext;const {error:up}=await client.storage.from('purchase-evidence').upload(path,file,{upsert:false,contentType:file.type});if(up)throw up;const {data,error}=await client.auth.updateUser({data:{profile_logo_path:path}});if(error)throw error;currentUser=data.user;await loadProfileLogo();document.getElementById('profileLogoFile').value='';msg.textContent='Logotipo enviado e associado à sua conta.';}catch(e){msg.textContent='Não foi possível enviar: '+(e.message||'verifique as permissões do armazenamento.');}finally{button.disabled=false;}
  });
  const PROFILE_LOCAL_KEY='compraProtegida_user_profile_v1';
  let activeProfileType=null;
@@ -794,6 +1231,89 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
    box.textContent='Consulta pública concluída. Confira os dados e clique em Salvar meu cadastro. Para validação oficial, abra também o link da Receita Federal.';
   }catch(err){box.textContent='Consulta não concluída: '+err.message+' Você pode preencher os dados manualmente e consultar o portal oficial.';}
  };
+
+ let radarTimer=null;
+ const radarFmtDate=value=>value?new Date(value).toLocaleString('pt-BR'):'Ainda não realizada';
+ function renderRadarAlerts(rows){
+  const host=document.getElementById('radarAlertsList');if(!host)return;
+  document.getElementById('radarAlertCount').textContent=String(rows.length);
+  host.innerHTML=rows.length?rows.map(row=>'<div class="radar-item"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+esc(row.title)+'</strong><span class="case-status '+(row.severity==='high'?'':'done')+'">'+(row.severity==='high'?'Atenção alta':row.severity==='attention'?'Verificar':'Informativo')+'</span></div><small>Termo: '+esc(row.matched_term)+' · '+esc(row.source_name)+' · '+radarFmtDate(row.published_at||row.detected_at)+'</small><p class="mini">'+esc(row.summary||'Abra a fonte para consultar os detalhes.')+'</p><a class="pill-link" href="'+esc(row.source_url)+'" target="_blank" rel="noopener">Abrir fonte original ↗</a></div>').join(''):'<div class="empty">Nenhum alerta novo encontrado nas verificações realizadas.</div>';
+ }
+ async function loadRadarPanel(){
+  if(!currentUser)return;
+  const {data:pref,error:pe}=await client.from('radar_preferences').select('*').eq('user_id',currentUser.id).maybeSingle();
+  if(pe)throw pe;
+  const settings=pref||{enabled:true,interval_hours:12};
+  document.getElementById('radarEnabled').value=String(settings.enabled!==false);
+  document.getElementById('radarInterval').value=String(settings.interval_hours||12);
+  const [{data:alerts,error:ae},{data:runs,error:re},{data:terms,error:te}] = await Promise.all([
+   client.from('radar_alerts').select('*').eq('user_id',currentUser.id).order('detected_at',{ascending:false}).limit(30),
+   client.from('radar_scan_runs').select('started_at,finished_at,status,terms_checked,alerts_found,error_message').eq('user_id',currentUser.id).order('started_at',{ascending:false}).limit(1),
+   client.from('watch_terms').select('term').eq('user_id',currentUser.id)
+  ]);
+  if(ae)throw ae;if(re)throw re;if(te)throw te;
+  renderRadarAlerts(alerts||[]);
+  const last=runs?.[0];
+  document.getElementById('radarRunTime').textContent=last?radarFmtDate(last.finished_at||last.started_at):'Ainda não realizada';
+  document.getElementById('radarLastRun').textContent=last?'Última execução: '+radarFmtDate(last.finished_at||last.started_at)+' · '+(last.status==='completed'?'Concluída':last.status==='partial'?'Parcial':'Falha')+(last.error_message?' · '+last.error_message:''):'Aguardando primeira verificação.';
+  document.getElementById('radarTermCount').textContent=String(new Set([...(terms||[]).map(x=>x.term),...items.map(x=>x.product).filter(Boolean)]).size);
+  document.getElementById('radarAutoStatus').textContent=settings.enabled===false?'Monitoramento pausado':'Monitoramento automático ativado';
+ }
+ async function runRadarScan(){
+  if(!currentUser){alert('Entre na sua conta para executar o Radar automático.');return}
+  const button=document.getElementById('radarRunNow');button.disabled=true;button.textContent='Verificando...';
+  document.getElementById('radarAutoStatus').textContent='Buscando avisos públicos...';
+  try{
+   const {data,error}=await client.functions.invoke('radar-monitor',{body:{}});
+   if(error)throw error;
+   await loadRadarPanel();
+   document.getElementById('radarLastRun').textContent='Verificação concluída: '+(data.termsChecked||0)+' termos analisados, '+(data.alertsFound||0)+' alertas novos ou atualizados.'+(data.failures?' Falhas em '+data.failures+' consulta(s).':'');
+   if(data.failures)document.getElementById('radarAutoStatus').textContent='Verificação parcial — confira o histórico';
+   else document.getElementById('radarAutoStatus').textContent='Verificação concluída';
+  }catch(error){
+   document.getElementById('radarAutoStatus').textContent='Não foi possível executar a verificação';
+   document.getElementById('radarLastRun').textContent='Erro: '+(error.message||'verifique a conexão e tente novamente');
+  }finally{button.disabled=false;button.textContent='↻ Verificar agora'}
+ }
+ async function saveRadarSettings(){
+  if(!currentUser)return;
+  const enabled=document.getElementById('radarEnabled').value==='true';
+  const interval=Number(document.getElementById('radarInterval').value);
+  const {error}=await client.from('radar_preferences').upsert({user_id:currentUser.id,enabled,interval_hours:interval,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;
+  if(radarTimer)clearTimeout(radarTimer);
+  document.getElementById('radarAutoStatus').textContent=enabled?'Configuração salva · automático ativado':'Monitoramento pausado';
+  if(enabled)scheduleRadar(interval);
+ }
+ function scheduleRadar(hours){
+  if(radarTimer)clearTimeout(radarTimer);
+  radarTimer=setTimeout(async()=>{if(!currentUser||document.visibilityState==='hidden')return;await runRadarScan();scheduleRadar(hours)},Math.max(1,Number(hours)||12)*60*60*1000);
+ }
+ window.cpLoadRadar=loadRadarPanel;
+ window.cpLoadCommercial=loadCommercialData;
+ document.getElementById('radarRunNow').addEventListener('click',runRadarScan);
+ document.getElementById('radarSaveSettings').addEventListener('click',()=>saveRadarSettings().catch(e=>alert('Não foi possível salvar: '+e.message)));
+ async function loadCommercialData(){
+  if(!currentUser)return;
+  const [{data:wallet,error:we},{data:ledger,error:le},{data:subs,error:se},{data:events,error:ee}]=await Promise.all([
+   client.from('credit_wallets').select('balance').eq('user_id',currentUser.id).maybeSingle(),
+   client.from('credit_ledger').select('provider,entry_type,quantity,description,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20),
+   client.from('user_subscriptions').select('id,plan_id,status,billing_cycle,current_period_end,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(1),
+   client.from('subscription_events').select('event_type,description,provider,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(10)
+  ]);
+  if(we)throw we;if(le)throw le;if(se)throw se;if(ee)throw ee;
+  const balance=wallet?.balance||0,used=(ledger||[]).filter(x=>x.entry_type==='usage').reduce((sum,x)=>sum+Number(x.quantity||0),0);
+  ['creditWalletBalance','creditBalance'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(balance)});
+  ['creditWalletUsed','creditUsed'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=String(used)});
+  const ledgerHost=document.getElementById('creditLedgerList');
+  ledgerHost.innerHTML=ledger?.length?ledger.map(x=>'<div class="radar-item"><strong>'+esc(x.provider==='serasa'?'Serasa Experian':'SPC Brasil')+' · '+esc(x.entry_type==='usage'?'Utilização':x.entry_type==='purchase'?'Crédito adquirido':x.entry_type==='refund'?'Estorno':'Ajuste')+'</strong><small>'+esc(x.description||'Movimentação de créditos')+' · '+radarFmtDate(x.created_at)+' · '+(x.entry_type==='usage'?'-':'+')+x.quantity+'</small></div>').join(''):'Nenhuma movimentação registrada. Os créditos serão lançados quando a compra de créditos e as consultas oficiais estiverem conectadas.';
+  const current=document.getElementById('subscriptionCurrent'),history=document.getElementById('subscriptionHistory');
+  if(subs?.length){
+   const sub=subs[0];const {data:plan}=await client.from('subscription_plans').select('name').eq('id',sub.plan_id).maybeSingle();
+   current.innerHTML='<strong>'+esc(plan?.name||'Plano cadastrado')+'</strong> · '+esc(sub.status)+' · '+esc(sub.billing_cycle==='annual'?'Anual':'Mensal')+'<br><span class="mini">Período atual até: '+radarFmtDate(sub.current_period_end)+'</span>';
+  }else current.textContent='Nenhuma assinatura ativa registrada. Escolha um plano para conhecer os recursos; a contratação será habilitada quando o gateway de pagamento estiver integrado.';
+  history.innerHTML=events?.length?'<strong>Histórico da assinatura</strong>'+events.map(x=>'<div class="radar-item">'+esc(x.event_type)+' · '+esc(x.description)+' · '+radarFmtDate(x.created_at)+'</div>').join(''):'Nenhum evento de assinatura registrado.';
+ }
  async function loadPlans(){
   const host=document.getElementById('plansList');try{const {data,error}=await client.from('subscription_plans').select('code,name,description,monthly_price,annual_price,features,limits').eq('is_active',true).order('display_order');if(error)throw error;
    if(!data?.length){host.innerHTML='<div class="panel"><h3>Plano gratuito</h3><div class="report-value">R$ 0,00</div><p>Plano demonstrativo enquanto a administração cadastra os planos comerciais.</p><small>Nenhuma contratação ou cobrança é realizada nesta tela.</small></div>';return;}
@@ -801,33 +1321,132 @@ $('xmlFile')?.addEventListener('change',async e=>{const file=e.target.files?.[0]
   }catch(err){host.innerHTML='<div class="panel">Não foi possível carregar os planos: '+esc(err.message)+'</div>';}
  }
 
- async function startSession(session){if(!session?.user){currentUser=null;activeStorageUser=null;startingUser=null;startPromise=null;ready=true;loadAccountState();renderAll();showGate(false);status.textContent='Modo sem login · dados salvos neste navegador';return}const userId=session.user.id;if(startingUser===userId&&startPromise)return startPromise;startingUser=userId;currentUser=session.user;activeStorageUser=userId;ready=false;showGate(false);status.textContent='Conta conectada · carregando dados...';startPromise=(async()=>{try{loadAccountState();renderAll();await syncDown();await syncUp();ready=true;status.textContent='Nuvem conectada · dados sincronizados';await loadProfile();await loadProfileLogo();await loadPlans();await autoCloudBackup()}catch(err){ready=false;status.textContent='Erro ao carregar nuvem: '+(err.message||'tente novamente');console.error(err)}finally{if(startingUser===userId)startPromise=null}})();return startPromise}
+ // Cadastro de clientes — dados isolados por usuário via RLS em public.client_companies
+ const customerFields={person_type:'customerPersonType',legal_name:'customerName',trade_name:'customerTradeName',cnpj:'customerCnpj',cpf:'customerCpf',birth_date:'customerBirthDate',contact_name:'customerContact',phone:'customerPhone',email:'customerEmail',postal_code:'customerPostalCode',street:'customerStreet',number:'customerNumber',complement:'customerComplement',neighborhood:'customerNeighborhood',city:'customerCity',state:'customerState',federal_status:'customerFederalStatus',notes:'customerNotes'};
+ let cachedCustomers=[];
+ const customerValue=id=>document.getElementById(id)?.value?.trim()||'';
+ function formatCustomerDocument(value,type){const max=type==='cnpj'?14:11;const digits=String(value||'').replace(/\D/g,'').slice(0,max);if(type==='cpf')return digits.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'$1-$2');return digits.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2');}
+ function updateCustomerDocumentFields(clearHidden=true){const pj=document.getElementById('customerPersonType').value==='juridica';const cnpj=document.getElementById('customerCnpj'),cpf=document.getElementById('customerCpf');const cnpjGroup=cnpj.closest('.group'),cpfGroup=cpf.closest('.group');cnpjGroup.style.display=pj?'':'none';cpfGroup.style.display=pj?'none':'';cnpj.disabled=!pj;cpf.disabled=pj;cnpj.required=pj;cpf.required=!pj;cnpj.maxLength=18;cpf.maxLength=14;if(clearHidden){if(pj)cpf.value='';else cnpj.value='';}}
+ function resetCustomerForm(keepOpen=false){document.getElementById('customerForm').reset();document.getElementById('customerId').value='';document.getElementById('customerPersonType').value='juridica';updateCustomerDocumentFields();document.getElementById('customerFormTitle').textContent='Novo cliente';document.getElementById('customerFormMessage').textContent='';document.getElementById('customerFormPanel').hidden=!keepOpen;}
+ function fillCustomerForm(row){document.getElementById('customerId').value=row.id;for(const [key,id] of Object.entries(customerFields)){const el=document.getElementById(id);if(el)el.value=row[key]??''}updateCustomerDocumentFields(false);document.getElementById('customerFormTitle').textContent='Editar cliente';document.getElementById('customerFormMessage').textContent='';document.getElementById('customerFormPanel').hidden=false;document.getElementById('customerFormPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+ function renderCustomerList(){const host=document.getElementById('customersList');if(!host)return;const q=customerValue('customerSearch').toLocaleLowerCase('pt-BR');const rows=cachedCustomers.filter(r=>[r.legal_name,r.trade_name,r.cnpj,r.cpf,r.phone,r.email,r.city].some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(q)));if(!rows.length){host.innerHTML='<div class="empty">'+(q?'Nenhum cliente encontrado para essa busca.':'Nenhum cliente cadastrado. Clique em “Novo cliente” para começar.')+'</div>';return}host.innerHTML='<div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;padding:10px">Cliente</th><th style="text-align:left;padding:10px">Documento</th><th style="text-align:left;padding:10px">Contato</th><th style="text-align:left;padding:10px">Cidade</th><th style="text-align:right;padding:10px">Ações</th></tr></thead><tbody>'+rows.map(r=>'<tr style="border-top:1px solid #e2e8f0"><td style="padding:10px"><b>'+esc(r.legal_name)+'</b><div class="mini">'+esc(r.trade_name|| (r.person_type==='fisica'?'Pessoa Física':'Pessoa Jurídica'))+'</div></td><td style="padding:10px">'+esc(r.person_type==='fisica'?(r.cpf||'—'):(r.cnpj||'—'))+'</td><td style="padding:10px">'+esc(r.phone||r.email||'—')+'</td><td style="padding:10px">'+esc([r.city,r.state].filter(Boolean).join('/ ')||'—')+'</td><td style="padding:10px;text-align:right;white-space:nowrap"><button type="button" class="secondary customer-edit" data-id="'+esc(r.id)+'">Editar</button> <button type="button" class="secondary customer-delete" data-id="'+esc(r.id)+'">Excluir</button></td></tr>').join('')+'</tbody></table></div>';host.querySelectorAll('.customer-edit').forEach(b=>b.addEventListener('click',()=>{const row=cachedCustomers.find(x=>x.id===b.dataset.id);if(row)fillCustomerForm(row)}));host.querySelectorAll('.customer-delete').forEach(b=>b.addEventListener('click',async()=>{const row=cachedCustomers.find(x=>x.id===b.dataset.id);if(!row||!confirm('Excluir o cadastro de '+row.legal_name+'?'))return;try{const {error}=await client.from('client_companies').delete().eq('id',row.id).eq('owner_user_id',currentUser.id);if(error)throw error;await window.loadClientCompanies();}catch(e){alert('Não foi possível excluir: '+e.message)}}));}
+ window.loadClientCompanies=async function(){const host=document.getElementById('customersList');if(!host)return;if(!currentUser){host.innerHTML='<div class="empty">Conecte-se à sua conta para salvar e consultar clientes na nuvem.</div>';return}host.innerHTML='<div class="empty">Carregando clientes...</div>';const {data,error}=await client.from('client_companies').select('*').eq('owner_user_id',currentUser.id).order('legal_name',{ascending:true});if(error){host.innerHTML='<div class="empty">Não foi possível carregar os clientes: '+esc(error.message)+'</div>';return}cachedCustomers=data||[];renderCustomerList();};
+ 
+ document.getElementById('cancelCustomerBtn').addEventListener('click',resetCustomerForm);
+ document.getElementById('refreshCustomersBtn').addEventListener('click',()=>window.loadClientCompanies());
+ document.getElementById('customerSearch').addEventListener('input',renderCustomerList);
+ document.getElementById('customerPostalCode').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d;});
+ document.getElementById('customerLookupCep').addEventListener('click',async()=>{const field=document.getElementById('customerPostalCode');const cep=field.value.replace(/\D/g,'');const message=document.getElementById('customerFormMessage');if(cep.length!==8){message.textContent='Informe um CEP com 8 números para pesquisar.';field.focus();return}const button=document.getElementById('customerLookupCep');button.disabled=true;button.textContent='…';message.textContent='Consultando CEP atualizado...';try{const response=await fetch('https://viacep.com.br/ws/'+cep+'/json/');if(!response.ok)throw new Error('Serviço de consulta indisponível no momento.');const d=await response.json();if(d.erro)throw new Error('CEP não encontrado. Confira os números digitados.');const fill={customerStreet:d.logradouro,customerComplement:d.complemento,customerNeighborhood:d.bairro,customerCity:d.localidade,customerState:d.uf};for(const [id,value] of Object.entries(fill)){const el=document.getElementById(id);if(el&&value)el.value=value}message.textContent='Endereço encontrado! Confira os dados preenchidos e informe o número do imóvel.';document.getElementById('customerNumber').focus();}catch(err){message.textContent='Não foi possível consultar o CEP: '+err.message;}finally{button.disabled=false;button.textContent='🔍'}});
+ (function(){const typeField=document.getElementById('customerPersonType'),dialog=document.getElementById('customerSwitchConfirm'),title=document.getElementById('customerSwitchConfirmTitle'),message=dialog.querySelector('p');let pendingType=null,mode='type';typeField.dataset.currentValue=typeField.value;function hasDraft(){return [...document.querySelectorAll('#customerForm input:not([type="hidden"]),#customerForm textarea,#customerForm select')].some(el=>el.id!=='customerPersonType'&&el.value.trim()!=='')}function openDialog(nextMode,nextType=null){mode=nextMode;pendingType=nextType;title.textContent='Cadastro Incompleto, deseja concluir?';message.textContent=nextMode==='new'?'Você iniciou um cadastro e ainda não terminou. Deseja continuar preenchendo este cadastro?':'Há informações preenchidas. Deseja continuar este cadastro antes de mudar o tipo de pessoa?';dialog.classList.add('show');document.getElementById('customerSwitchYes').focus()}function applyType(value,clear=true){typeField.value=value;typeField.dataset.currentValue=value;updateCustomerDocumentFields(clear)}typeField.addEventListener('change',()=>{const previous=typeField.dataset.currentValue||'juridica',next=typeField.value;if(!hasDraft()){applyType(next,true);return}typeField.value=previous;openDialog('type',next)});document.getElementById('newCustomerBtn').addEventListener('click',()=>{const panel=document.getElementById('customerFormPanel');if(!panel.hidden&&hasDraft()){openDialog('new');return}resetCustomerForm(true);panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'})});document.getElementById('customerSwitchYes').addEventListener('click',()=>{dialog.classList.remove('show');if(mode==='type')typeField.value=typeField.dataset.currentValue||'juridica';mode='type';pendingType=null});document.getElementById('customerSwitchNo').addEventListener('click',()=>{const next=pendingType;dialog.classList.remove('show');if(mode==='new'){resetCustomerForm(true);document.getElementById('customerFormPanel').hidden=false;document.getElementById('customerFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}else{resetCustomerForm(true);applyType(next,true)}mode='type';pendingType=null});})();
+ updateCustomerDocumentFields(false);
+ document.getElementById('customerCnpj').addEventListener('input',e=>{e.target.value=formatCustomerDocument(e.target.value,'cnpj')});
+ document.getElementById('customerCpf').addEventListener('input',e=>{e.target.value=formatCustomerDocument(e.target.value,'cpf')});
+ document.getElementById('customerLookupCnpj').addEventListener('click',async()=>{const field=document.getElementById('customerCnpj');const cnpj=field.value.replace(/\D/g,'');const message=document.getElementById('customerFormMessage');if(!validCnpj(cnpj)){message.textContent='Informe um CNPJ válido com 14 números antes de pesquisar.';field.focus();return}const button=document.getElementById('customerLookupCnpj');button.disabled=true;button.textContent='…';message.textContent='Consultando os dados públicos da empresa...';try{const response=await fetch('https://brasilapi.com.br/api/cnpj/v1/'+cnpj);if(!response.ok)throw new Error(response.status===404?'CNPJ não encontrado.':'Consulta temporariamente indisponível.');const d=await response.json();const fill={customerName:d.razao_social,customerTradeName:d.nome_fantasia,customerPhone:d.ddd_telefone_1,customerEmail:d.email,customerPostalCode:d.cep,customerStreet:d.logradouro,customerNumber:d.numero,customerComplement:d.complemento,customerNeighborhood:d.bairro,customerCity:d.municipio,customerState:d.uf,customerFederalStatus:d.descricao_situacao_cadastral};for(const [id,value] of Object.entries(fill)){const el=document.getElementById(id);if(el&&value!=null)el.value=String(value)}message.textContent='Dados encontrados! Confira as informações e salve o cadastro.';}catch(err){message.textContent='Não foi possível consultar: '+err.message+' Você pode preencher os dados manualmente.';}finally{button.disabled=false;button.textContent='🔍'}});
+ document.getElementById('customerForm').addEventListener('submit',async e=>{e.preventDefault();const message=document.getElementById('customerFormMessage');if(!currentUser){message.textContent='Sua sessão não está conectada. Entre novamente para salvar.';return}const isCompany=customerValue('customerPersonType')==='juridica';const docField=document.getElementById(isCompany?'customerCnpj':'customerCpf');const digits=docField.value.replace(/\D/g,'');if(isCompany&&!validCnpj(digits)){message.textContent='Cadastro não salvo: informe um CNPJ válido com exatamente 14 números.';docField.focus();return}if(!isCompany&&!validCpf(digits)){message.textContent='Cadastro não salvo: informe um CPF válido com exatamente 11 números.';docField.focus();return}const payload={};for(const [key,id] of Object.entries(customerFields)){payload[key]=customerValue(id)||null}payload.cnpj=isCompany?digits:null;payload.cpf=isCompany?null:digits;if(!payload.legal_name){message.textContent='Informe o nome ou a razão social.';document.getElementById('customerName').focus();return}payload.owner_user_id=currentUser.id;const id=customerValue('customerId');const button=document.getElementById('saveCustomerBtn');button.disabled=true;message.textContent='Salvando no banco de dados...';try{let result;if(id)result=await client.from('client_companies').update(payload).eq('id',id).eq('owner_user_id',currentUser.id).select().single();else result=await client.from('client_companies').insert(payload).select().single();if(result.error)throw result.error;resetCustomerForm(true);message.textContent='Cliente salvo com sucesso! Os campos foram limpos. Você já pode cadastrar o próximo cliente.';await window.loadClientCompanies();document.getElementById('customerName').focus();}catch(err){message.textContent='Erro ao salvar cliente: '+err.message;}finally{button.disabled=false}});
+ async function startSession(session){if(!session?.user){currentUser=null;activeStorageUser=null;startingUser=null;startPromise=null;ready=false;clearMemory();showGate(true);status.textContent='Acesso bloqueado · entre na sua conta para continuar';return}const userId=session.user.id;if(startingUser===userId&&startPromise)return startPromise;startingUser=userId;currentUser=session.user;const legacyMarker='cp_legacy_browser_data_migrated_v1';if(nativeGet.call(localStorage,legacyMarker)!=='done'){for(const key of Object.values(keys)){const legacy=nativeGet.call(localStorage,key);const scoped='cp_user_'+userId+'_'+key;if(legacy!==null&&nativeGet.call(localStorage,scoped)===null)nativeSet.call(localStorage,scoped,legacy)}nativeSet.call(localStorage,legacyMarker,'done')}activeStorageUser=userId;ready=false;showGate(false);status.textContent='Conta conectada · carregando dados...';startPromise=(async()=>{try{loadAccountState();renderAll();await syncDown();await syncUp();ready=true;status.textContent='Nuvem conectada · dados sincronizados';await loadProfile();await loadProfileLogo();await loadPlans();await loadCommercialData();await loadRadarPanel();const {data:radarPref}=await client.from('radar_preferences').select('enabled,interval_hours,last_scan_at').eq('user_id',userId).maybeSingle();if(!radarPref){await client.from('radar_preferences').upsert({user_id:userId,enabled:true,interval_hours:12},{onConflict:'user_id'});}if(radarPref?.enabled!==false){const due=!radarPref?.last_scan_at||(Date.now()-new Date(radarPref.last_scan_at).getTime())>=((radarPref.interval_hours||12)*3600000);if(due)await runRadarScan();scheduleRadar(radarPref?.interval_hours||12);}await autoCloudBackup()}catch(err){ready=false;status.textContent='Erro ao carregar nuvem: '+(err.message||'tente novamente');console.error(err)}finally{if(startingUser===userId)startPromise=null}})();return startPromise}
  document.getElementById('cpSyncNow').onclick=async()=>{if(!currentUser){status.textContent='Sincronização em nuvem exige login; seus dados continuam salvos neste navegador.';return}try{await syncDown();await syncUp()}catch(e){status.textContent='Erro: '+e.message}};
  document.getElementById('cpSignOut').onclick=async()=>{ready=false;await client.auth.signOut()};
  document.getElementById('cloudBackup').onclick=async()=>{try{await syncUp();await cloudBackup(true)}catch(e){document.getElementById('cloudStatus').textContent='Falha no backup: '+e.message}};
  document.getElementById('cloudRestore').onclick=async()=>{try{await restoreCloudBackup()}catch(e){document.getElementById('cloudStatus').textContent='Falha na restauração: '+e.message}};
  document.getElementById('openDrive').onclick=()=>window.open('https://drive.google.com/drive/my-drive','_blank','noopener');document.getElementById('openOneDrive').onclick=()=>window.open('https://onedrive.live.com/','_blank','noopener');
  const originalSet=localStorage.setItem.bind(localStorage);localStorage.setItem=function(k,v){originalSet(k,v);if(ready&&appStorageKeys.has(String(k))){clearTimeout(timer);timer=setTimeout(()=>syncUp().catch(()=>{}),1300)}};
- // Login removido: abre diretamente em modo local, preservando a estrutura de dados e os recursos do sistema.
- showGate(false);
- client.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){showGate(true);form.style.display='none';recoveryForm.style.display='block';msg.textContent='Defina uma nova senha para sua conta.';return}if(event==='SIGNED_OUT'){startSession(null);return}if(session&&['SIGNED_IN','INITIAL_SESSION','TOKEN_REFRESHED','USER_UPDATED'].includes(event)){setTimeout(()=>startSession(session),0)}});
+ // Retoma a sincronização quando a conexão volta ou o usuário retorna à aplicação.
+ let cloudRefreshRunning=false;
+ async function refreshCloudOnReturn(){
+  if(!currentUser||!navigator.onLine||cloudRefreshRunning||syncing)return;
+  cloudRefreshRunning=true;
+  status.textContent='Atualizando dados da nuvem...';
+  try{
+   await syncDown();
+   await syncUp();
+   status.textContent='Nuvem conectada · dados atualizados';
+  }catch(err){
+   status.textContent='Não foi possível atualizar a nuvem: '+(err.message||'verifique sua conexão');
+   console.warn('Atualização ao retornar:',err);
+  }finally{cloudRefreshRunning=false}
+ }
+ window.addEventListener('online',refreshCloudOnReturn);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshCloudOnReturn()});
+ window.addEventListener('focus',refreshCloudOnReturn);
+ // Acesso autenticado obrigatório; nenhuma sessão anônima ou modo local substitui o banco.
+ showGate(true);
+ client.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'){startSession(null);return}
+  if(session&&['SIGNED_IN','INITIAL_SESSION','USER_UPDATED'].includes(event)){setTimeout(()=>startSession(session),0)}
+ });
  client.auth.getSession().then(async({data,error})=>{
   if(error){status.textContent='Não foi possível verificar a sessão: '+error.message;startSession(null);return}
   if(data.session){await startSession(data.session);return}
-  status.textContent='Preparando acesso automático seguro...';
-  try{
-   const result=await client.auth.signInAnonymously();
-   if(result.error)throw result.error;
-   if(result.data.session){await startSession(result.data.session);return}
-   throw new Error('O Supabase não retornou uma sessão anônima.');
-  }catch(err){
-   startSession(null);
-   status.textContent='Acesso local ativo. Para sincronizar com a nuvem, habilite logins anônimos no Supabase. '+(err.message||'');
-   console.warn('Acesso anônimo indisponível:',err);
-  }
+  status.textContent='Entre ou crie sua conta para acessar os dados do 14BIS.';
+  startSession(null);
  });
+
 })();
 </script>
 
+
+</div>
+<script>
+(function(){
+  const type = document.getElementById('creditPersonType');
+  const doc = document.getElementById('creditDocument');
+  if (!type || !doc) return;
+
+  function formatDocument(value) {
+    const limit = type.value === 'cpf' ? 11 : 14;
+    const digits = value.replace(/\D/g, '').slice(0, limit);
+    if (type.value === 'cpf') {
+      return digits
+        .replace(/^(\d{3})(\d)/, '$1.$2')
+        .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    }
+    return digits
+      .replace(/^(\d{2})(\d)/, '$1.$2')
+      .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+      .replace(/\.(\d{3})(\d)/, '.$1/$2')
+      .replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+  }
+
+  function refresh() {
+    doc.value = '';
+    doc.maxLength = type.value === 'cpf' ? 14 : 18;
+    doc.placeholder = type.value === 'cpf' ? '000.000.000-00' : '00.000.000/0000-00';
+    doc.setAttribute('aria-label', type.value === 'cpf' ? 'CPF para teste' : 'CNPJ para teste');
+  }
+
+  type.addEventListener('change', refresh);
+  doc.addEventListener('input', function() {
+    const start = doc.selectionStart;
+    const before = doc.value;
+    doc.value = formatDocument(before);
+    const next = Math.min(doc.value.length, start + (doc.value.length > before.length ? 1 : 0));
+    try { doc.setSelectionRange(next, next); } catch (e) {}
+  });
+  refresh();
+})();
+</script>
+<script>
+(function(){
+  const button = document.getElementById('navCollapseToggle');
+  const nav = document.querySelector('.app-nav');
+  if (!button || !nav) return;
+  function update(collapsed) {
+    document.body.classList.toggle('nav-collapsed', collapsed);
+    button.innerHTML = collapsed ? '<span>Expandir</span>' : '<span>Recolher</span>';
+    button.setAttribute('aria-expanded', String(!collapsed));
+    button.setAttribute('aria-label', collapsed ? 'Expandir menu lateral' : 'Recolher menu lateral');
+    button.title = collapsed ? 'Expandir menu' : 'Recolher menu';
+  }
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('compraProtegida_menuRecolhido') === 'true'; } catch(e) {}
+  update(collapsed);
+  button.addEventListener('click', function(){
+    collapsed = !document.body.classList.contains('nav-collapsed');
+    update(collapsed);
+    try { localStorage.setItem('compraProtegida_menuRecolhido', String(collapsed)); } catch(e) {}
+  });
+})();
+</script>
 </body>
 </html>
