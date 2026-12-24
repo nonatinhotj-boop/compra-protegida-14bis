@@ -6,11 +6,11 @@ function check(source, filename) {
   process.stdout.write("OK " + filename + "\n");
 }
 const html = fs.readFileSync("index.html", "utf8");
-const scriptTags = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 let inlineCount = 0;
 for (const match of scriptTags) {
   const attrs = match[1] || "";
-  if (/\\bsrc\\s*=/.test(attrs) || /application\\/json/i.test(attrs)) continue;
+  if (/\bsrc\s*=/.test(attrs) || /application\/json/i.test(attrs)) continue;
   const code = match[2] || "";
   if (!code.trim()) continue;
   check(code, "index.html:inline-" + (++inlineCount));
