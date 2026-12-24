@@ -1,5 +1,5 @@
 const crypto = require("node:crypto");
-const { db, ensureSchema, getUser, sendJson, readBody, TABLES, GLOBAL_READ_ONLY } = require("../lib/server");
+const { db, ensureSchema, getUser, sendJson, readBody, TABLES, GLOBAL_READ_ONLY, assertSameOrigin } = require("../lib/server");
 function matches(row, filters) {
   return (filters || []).every(f => {
     const value = row[f.column];
@@ -13,6 +13,7 @@ module.exports = async function handler(req, res) {
   try {
     await ensureSchema();
     if (req.method !== "POST") return sendJson(res, 405, { error: "Método não permitido." });
+    if (!assertSameOrigin(req)) return sendJson(res, 403, { error: "Origem da solicitação não autorizada." });
     const user = await getUser(req);
     if (!user) return sendJson(res, 401, { error: "Sua sessão expirou. Entre novamente." });
     const body = await readBody(req);
