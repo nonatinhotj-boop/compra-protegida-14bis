@@ -57,7 +57,39 @@ module.exports = async function handler(req, res) {
       const updated = await db().query("UPDATE app_users SET password_hash=$2,full_name=$3,user_metadata=$4::jsonb,updated_at=now() WHERE id=$1 RETURNING id,email,full_name,user_metadata",[user.id,nextHash,fullName,JSON.stringify(metadata)]);
       return sendJson(res, 200, { user: cleanUser(updated.rows[0]) });
     }
-    if (action === "recover") return sendJson(res, 501, { error: "A recuperação por e-mail ainda depende da configuração de um serviço de envio de mensagens. Entre em contato com o administrador para redefinir a senha." });
+    if (action === "recover") {
+      const email = String(body.email || "").trim().toLowerCase();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return sendJson(res, 400, { error: "Informe um e-mail válido." });
+      const generic = { ok: true, message: "Se o e-mail estiver cadastrado, enviaremos as instruções de recuperação." };
+      const account = (await db().query("SELECT id,email FROM app_users WHERE email=$1", [email])).rows[0];
+      if (!account) return sendJson(res, 200, generic);
+      if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return sendJson(res, 503, { error: "A recuperação está pronta, mas falta configurar RESEND_API_KEY e EMAIL_FROM na Vercel." });
+      const rawToken = crypto.randomBytes(32).toString("base64url");
+      await db().query("DELETE FROM app_password_resets WHERE user_id=$1 OR expires_at<now()", [account.id]);
+      await db().query("INSERT INTO app_password_resets(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval '30 minutes')", [hash(rawToken), account.id]);
+      const base = String(process.env.APP_URL || req.headers.origin || "").replace(/\\/$/, "");
+      const resetUrl = base + "/?resetToken=" + encodeURIComponent(rawToken);
+      const sent = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: process.env.EMAIL_FROM, to: [account.email], subject: "Recuperação de senha — 14BIS ERP", html: '<p>Recebemos uma solicitação para redefinir sua senha.</p><p><a href="' + resetUrl + '">Criar nova senha</a></p><p>O link expira em 30 minutos. Se não solicitou, ignore esta mensagem.</p>' })
+      });
+      if (!sent.ok) { await db().query("DELETE FROM app_password_resets WHERE token_hash=$1", [hash(rawToken)]); console.error("14BIS email provider:", await sent.text()); return sendJson(res, 502, { error: "Não foi possível enviar o e-mail de recuperação." }); }
+      return sendJson(res, 200, generic);
+    }
+    if (action === "reset") {
+      const token = String(body.token || ""), password = String(body.password || "");
+      if (token.length < 30 || password.length < 8) return sendJson(res, 400, { error: "Link inválido ou senha com menos de 8 caracteres." });
+      const reset = (await db().query("SELECT user_id FROM app_password_resets WHERE token_hash=$1 AND expires_at>now() AND used_at IS NULL", [hash(token)])).rows[0];
+      if (!reset) return sendJson(res, 400, { error: "Link de recuperação inválido ou expirado. Solicite outro." });
+      const encoded = passwordHash(password).encoded;
+      await db().query("BEGIN");
+      await db().query("UPDATE app_users SET password_hash=$2,updated_at=now() WHERE id=$1", [reset.user_id, encoded]);
+      await db().query("UPDATE app_password_resets SET used_at=now() WHERE token_hash=$1", [hash(token)]);
+      await db().query("DELETE FROM app_sessions WHERE user_id=$1", [reset.user_id]);
+      await db().query("COMMIT");
+      return sendJson(res, 200, { ok: true, message: "Senha redefinida. Entre novamente." });
+    }
     return sendJson(res, 400, { error: "Ação de autenticação desconhecida." });
   } catch (err) {
     console.error("14BIS auth:", err);
