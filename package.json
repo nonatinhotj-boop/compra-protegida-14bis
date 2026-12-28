@@ -10,6 +10,7 @@
     "pg": "^8.16.3"
   },
   "scripts": {
-    "build": "node scripts/check-syntax.js"
+    "build": "node scripts/check-syntax.js",
+    "start": "node server.js"
   }
 }
