@@ -59,7 +59,7 @@ module.exports = async function handler(req, res) {
     }
     if (action === "recover") {
       const email = String(body.email || "").trim().toLowerCase();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return sendJson(res, 400, { error: "Informe um e-mail válido." });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return sendJson(res, 400, { error: "Informe um e-mail válido." });
       const generic = { ok: true, message: "Se o e-mail estiver cadastrado, enviaremos as instruções de recuperação." };
       const account = (await db().query("SELECT id,email FROM app_users WHERE email=$1", [email])).rows[0];
       if (!account) return sendJson(res, 200, generic);
