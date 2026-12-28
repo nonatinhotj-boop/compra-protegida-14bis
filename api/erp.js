@@ -4,13 +4,13 @@ const RESOURCES = {
  customers:{table:"erp_customers",fields:["branch_id","person_type","legal_name","trade_name","cpf","cnpj","email","phone","postal_code","address","notes","status"],required:["legal_name"]},
  suppliers:{table:"erp_suppliers",fields:["branch_id","legal_name","trade_name","cpf","cnpj","email","phone","address","notes","status"],required:["legal_name"]},
  products:{table:"erp_products",fields:["branch_id","sku","gtin","description","brand","category","product_type","unit","ncm","cest","origin","tax_data","dimensions","cost","sale_price","min_stock","max_stock","status","extra"],required:["description"]},
- stock_locations:{table:"erp_stock_locations",fields:["branch_id","code","name","status"],required:["code","name"]},
+ stock_locations:{table:"erp_stock_locations",actor:null,fields:["branch_id","code","name","status"],required:["code","name"]},
  stock_movements:{table:"erp_stock_movements",fields:["branch_id","product_id","location_id","movement_type","quantity","unit_cost","reference_type","reference_id","notes"],required:["product_id","movement_type","quantity"]},
  sales:{table:"erp_sales",fields:["branch_id","customer_id","status","subtotal","discount","total","sold_at"],required:["status"]},
- sale_items:{table:"erp_sale_items",fields:["sale_id","product_id","description","quantity","unit_price","discount","total"],required:["sale_id","product_id","description","quantity","unit_price","total"]},
- cash_sessions:{table:"erp_cash_sessions",fields:["branch_id","opening_amount","status"],required:["branch_id"]},
+ sale_items:{table:"erp_sale_items",actor:null,fields:["sale_id","product_id","description","quantity","unit_price","discount","total"],required:["sale_id","product_id","description","quantity","unit_price","total"]},
+ cash_sessions:{table:"erp_cash_sessions",actor:"opened_by",fields:["branch_id","opening_amount","status"],required:["branch_id"]},
  cash_movements:{table:"erp_cash_movements",fields:["branch_id","cash_session_id","sale_id","movement_type","payment_method","amount","notes"],required:["branch_id","cash_session_id","movement_type","payment_method","amount"]},
- financial_accounts:{table:"erp_financial_accounts",fields:["branch_id","name","account_type","opening_balance","status"],required:["name","account_type"]},
+ financial_accounts:{table:"erp_financial_accounts",actor:null,fields:["branch_id","name","account_type","opening_balance","status"],required:["name","account_type"]},
  financial_entries:{table:"erp_financial_entries",fields:["branch_id","account_id","entry_type","description","amount","status","due_date","settled_at","document_ref","notes"],required:["entry_type","description","amount"]}
 };
 const PERMS={companies:"companies.manage",branches:"branches.manage",permissions:"members.manage",customers:"customers.manage",suppliers:"suppliers.manage",products:"products.manage",stock_locations:"stock.manage",stock_movements:"stock.manage",sales:"sales.manage",sale_items:"sales.manage",cash_sessions:"cash.manage",cash_movements:"cash.manage",financial_accounts:"finance.manage",financial_entries:"finance.manage"};
@@ -62,7 +62,7 @@ module.exports=async function(req,res){
   if(req.method==="POST"){
    const d=b.data||{};for(const k of spec.required)if(d[k]===undefined||d[k]===null||d[k]==="")return sendJson(res,400,{error:"Campo obrigatório: "+k});
    if(d.branch_id&&!validId(d.branch_id))return sendJson(res,400,{error:"Filial inválida."});
-   const keys=spec.fields.filter(k=>d[k]!==undefined),cols=["company_id","created_by",...keys],vals=[company,user.id,...keys.map(k=>jsonFields.has(k)?JSON.stringify(d[k]):d[k])];
+   const keys=spec.fields.filter(k=>d[k]!==undefined),actor=spec.actor===undefined?"created_by":spec.actor,cols=["company_id",...(actor?[actor]:[]),...keys],vals=[company,...(actor?[user.id]:[]),...keys.map(k=>jsonFields.has(k)?JSON.stringify(d[k]):d[k])];
    const marks=vals.map((_,i)=>"$"+(i+1));for(let i=0;i<keys.length;i++)if(jsonFields.has(keys[i]))marks[i+2]+="::jsonb";
    const r=await c.query("INSERT INTO "+spec.table+"("+cols.join(",")+") VALUES("+marks.join(",")+") RETURNING *",vals);return sendJson(res,201,{data:r.rows[0]});
   }
