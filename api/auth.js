@@ -63,7 +63,7 @@ module.exports = async function handler(req, res) {
       const generic = { ok: true, message: "Se o e-mail estiver cadastrado, enviaremos as instruções de recuperação." };
       const account = (await db().query("SELECT id,email FROM app_users WHERE email=$1", [email])).rows[0];
       if (!account) return sendJson(res, 200, generic);
-      if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return sendJson(res, 503, { error: "A recuperação está pronta, mas falta configurar RESEND_API_KEY e EMAIL_FROM na Vercel." });
+      if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM) return sendJson(res, 503, { error: "A recuperação está pronta, mas falta configurar o serviço de envio de e-mail (RESEND_API_KEY e EMAIL_FROM) na hospedagem." });
       const rawToken = crypto.randomBytes(32).toString("base64url");
       await db().query("DELETE FROM app_password_resets WHERE user_id=$1 OR expires_at<now()", [account.id]);
       await db().query("INSERT INTO app_password_resets(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval '30 minutes')", [hash(rawToken), account.id]);
