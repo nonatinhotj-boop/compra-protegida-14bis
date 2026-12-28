@@ -92,8 +92,9 @@ module.exports=async function(req,res){
   }
   if(req.method==="DELETE"){
    if(!validId(b.id))return sendJson(res,400,{error:"Identificador inválido."});
-   if(["sales","sale_items","stock_movements","cash_movements","financial_entries"].includes(resource))return sendJson(res,409,{error:"Registro histórico/financeiro não pode ser apagado; use cancelamento ou estorno."});
-   const r=await c.query("UPDATE "+spec.table+" SET status='inactive',updated_at=now() WHERE company_id=$1 AND id=$2 RETURNING id,status",[company,b.id]);return sendJson(res,r.rowCount?200:404,{data:r.rows[0]||null,message:"Registro inativado; histórico preservado."});
+   if(["sales","sale_items","stock_movements","cash_sessions","cash_movements","financial_entries"].includes(resource))return sendJson(res,409,{error:"Registro histórico/financeiro não pode ser apagado; use cancelamento, fechamento ou estorno."});
+   const timestamp=spec.updated===false?"":",updated_at=now()";
+   const r=await c.query("UPDATE "+spec.table+" SET status='inactive'"+timestamp+" WHERE company_id=$1 AND id=$2 RETURNING id,status",[company,b.id]);return sendJson(res,r.rowCount?200:404,{data:r.rows[0]||null,message:"Registro inativado; histórico preservado."});
   }
   return sendJson(res,400,{error:"Operação não suportada."});
  }catch(e){if(c){try{await c.query("ROLLBACK")}catch{}}console.error("14BIS ERP API",e);if(e.code==="23505")return sendJson(res,409,{error:"Registro duplicado nesta empresa."});if(e.code==="23503")return sendJson(res,400,{error:"Vínculo não pertence à empresa/filial selecionada."});return sendJson(res,500,{error:"Falha na operação no banco Neon."});}
