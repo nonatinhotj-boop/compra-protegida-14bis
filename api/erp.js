@@ -8,7 +8,7 @@ const RESOURCES = {
  stock_movements:{table:"erp_stock_movements",fields:["branch_id","product_id","location_id","movement_type","quantity","unit_cost","reference_type","reference_id","notes"],required:["product_id","movement_type","quantity"]},
  sales:{table:"erp_sales",fields:["branch_id","customer_id","status","subtotal","discount","total","sold_at"],required:["status"]},
  sale_items:{table:"erp_sale_items",actor:null,updated:false,branch:false,fields:["sale_id","product_id","description","quantity","unit_price","discount","total"],required:["sale_id","product_id","description","quantity","unit_price","total"]},
- cash_sessions:{table:"erp_cash_sessions",actor:"opened_by",fields:["branch_id","opening_amount","status"],required:["branch_id"]},
+ cash_sessions:{table:"erp_cash_sessions",actor:"opened_by",updated:false,order:"opened_at DESC",fields:["branch_id","opening_amount","status"],required:["branch_id"]},
  cash_movements:{table:"erp_cash_movements",fields:["branch_id","cash_session_id","sale_id","movement_type","payment_method","amount","notes"],required:["branch_id","cash_session_id","movement_type","payment_method","amount"]},
  financial_accounts:{table:"erp_financial_accounts",actor:null,updated:false,order:"name",fields:["branch_id","name","account_type","opening_balance","status"],required:["name","account_type"]},
  financial_entries:{table:"erp_financial_entries",fields:["branch_id","account_id","entry_type","description","amount","status","due_date","settled_at","document_ref","notes"],required:["entry_type","description","amount"]}
