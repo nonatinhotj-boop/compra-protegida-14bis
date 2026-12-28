@@ -4,13 +4,13 @@ const RESOURCES = {
  customers:{table:"erp_customers",fields:["branch_id","person_type","legal_name","trade_name","cpf","cnpj","email","phone","postal_code","address","notes","status"],required:["legal_name"]},
  suppliers:{table:"erp_suppliers",fields:["branch_id","legal_name","trade_name","cpf","cnpj","email","phone","address","notes","status"],required:["legal_name"]},
  products:{table:"erp_products",fields:["branch_id","sku","gtin","description","brand","category","product_type","unit","ncm","cest","origin","tax_data","dimensions","cost","sale_price","min_stock","max_stock","status","extra"],required:["description"]},
- stock_locations:{table:"erp_stock_locations",actor:null,fields:["branch_id","code","name","status"],required:["code","name"]},
+ stock_locations:{table:"erp_stock_locations",actor:null,updated:false,order:"code",fields:["branch_id","code","name","status"],required:["code","name"]},
  stock_movements:{table:"erp_stock_movements",fields:["branch_id","product_id","location_id","movement_type","quantity","unit_cost","reference_type","reference_id","notes"],required:["product_id","movement_type","quantity"]},
  sales:{table:"erp_sales",fields:["branch_id","customer_id","status","subtotal","discount","total","sold_at"],required:["status"]},
- sale_items:{table:"erp_sale_items",actor:null,fields:["sale_id","product_id","description","quantity","unit_price","discount","total"],required:["sale_id","product_id","description","quantity","unit_price","total"]},
+ sale_items:{table:"erp_sale_items",actor:null,updated:false,fields:["sale_id","product_id","description","quantity","unit_price","discount","total"],required:["sale_id","product_id","description","quantity","unit_price","total"]},
  cash_sessions:{table:"erp_cash_sessions",actor:"opened_by",fields:["branch_id","opening_amount","status"],required:["branch_id"]},
  cash_movements:{table:"erp_cash_movements",fields:["branch_id","cash_session_id","sale_id","movement_type","payment_method","amount","notes"],required:["branch_id","cash_session_id","movement_type","payment_method","amount"]},
- financial_accounts:{table:"erp_financial_accounts",actor:null,fields:["branch_id","name","account_type","opening_balance","status"],required:["name","account_type"]},
+ financial_accounts:{table:"erp_financial_accounts",actor:null,updated:false,order:"name",fields:["branch_id","name","account_type","opening_balance","status"],required:["name","account_type"]},
  financial_entries:{table:"erp_financial_entries",fields:["branch_id","account_id","entry_type","description","amount","status","due_date","settled_at","document_ref","notes"],required:["entry_type","description","amount"]}
 };
 const PERMS={companies:"companies.manage",branches:"branches.manage",permissions:"members.manage",customers:"customers.manage",suppliers:"suppliers.manage",products:"products.manage",stock_locations:"stock.manage",stock_movements:"stock.manage",sales:"sales.manage",sale_items:"sales.manage",cash_sessions:"cash.manage",cash_movements:"cash.manage",financial_accounts:"finance.manage",financial_entries:"finance.manage"};
@@ -57,7 +57,7 @@ module.exports=async function(req,res){
    const params=[company],where=["company_id=$1"];
    if(b.branch_id){if(!validId(b.branch_id))return sendJson(res,400,{error:"Filial inválida."});params.push(b.branch_id);where.push("branch_id=$"+params.length);}
    if(b.id){if(!validId(b.id))return sendJson(res,400,{error:"Identificador inválido."});params.push(b.id);where.push("id=$"+params.length);}
-   const r=await c.query("SELECT * FROM "+spec.table+" WHERE "+where.join(" AND ")+" ORDER BY created_at DESC LIMIT 500",params);return sendJson(res,200,{data:r.rows});
+   const r=await c.query("SELECT * FROM "+spec.table+" WHERE "+where.join(" AND ")+" ORDER BY "+(spec.order||"created_at DESC")+" LIMIT 500",params);return sendJson(res,200,{data:r.rows});
   }
   if(req.method==="POST"){
    const d=b.data||{};for(const k of spec.required)if(d[k]===undefined||d[k]===null||d[k]==="")return sendJson(res,400,{error:"Campo obrigatório: "+k});
@@ -70,7 +70,7 @@ module.exports=async function(req,res){
    if(!validId(b.id))return sendJson(res,400,{error:"Identificador inválido."});
    const d=b.data||{},keys=spec.fields.filter(k=>d[k]!==undefined);if(!keys.length)return sendJson(res,400,{error:"Nenhum campo válido para atualizar."});
    const vals=[company,b.id],sets=keys.map(k=>{vals.push(jsonFields.has(k)?JSON.stringify(d[k]):d[k]);return k+"=$"+vals.length+(jsonFields.has(k)?"::jsonb":"");});
-   const r=await c.query("UPDATE "+spec.table+" SET "+sets.join(",")+",updated_at=now() WHERE company_id=$1 AND id=$2 RETURNING *",vals);return sendJson(res,r.rowCount?200:404,{data:r.rows[0]||null});
+   const r=await c.query("UPDATE "+spec.table+" SET "+sets.join(",")+(spec.updated===false?"":",updated_at=now()")+" WHERE company_id=$1 AND id=$2 RETURNING *",vals);return sendJson(res,r.rowCount?200:404,{data:r.rows[0]||null});
   }
   if(req.method==="DELETE"){
    if(!validId(b.id))return sendJson(res,400,{error:"Identificador inválido."});
