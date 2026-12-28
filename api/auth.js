@@ -67,7 +67,7 @@ module.exports = async function handler(req, res) {
       const rawToken = crypto.randomBytes(32).toString("base64url");
       await db().query("DELETE FROM app_password_resets WHERE user_id=$1 OR expires_at<now()", [account.id]);
       await db().query("INSERT INTO app_password_resets(token_hash,user_id,expires_at) VALUES($1,$2,now()+interval '30 minutes')", [hash(rawToken), account.id]);
-      const base = String(process.env.APP_URL || req.headers.origin || "").replace(/\\/$/, "");
+      const base = String(process.env.APP_URL || req.headers.origin || "").replace(/\/$/, "");
       const resetUrl = base + "/?resetToken=" + encodeURIComponent(rawToken);
       const sent = await fetch("https://api.resend.com/emails", {
         method: "POST",
