@@ -79,7 +79,8 @@ module.exports=async function(req,res){
   if(req.method==="POST"){
    const d=b.data||{};for(const k of spec.required)if(d[k]===undefined||d[k]===null||d[k]==="")return sendJson(res,400,{error:"Campo obrigatório: "+k});
    if(d.branch_id&&!validId(d.branch_id))return sendJson(res,400,{error:"Filial inválida."});
-   await validateReferences(c,company,resource,d);\n   const keys=spec.fields.filter(k=>d[k]!==undefined),actor=spec.actor===undefined?"created_by":spec.actor,cols=["company_id",...(actor?[actor]:[]),...keys],vals=[company,...(actor?[user.id]:[]),...keys.map(k=>jsonFields.has(k)?JSON.stringify(d[k]):d[k])];
+   await validateReferences(c,company,resource,d);
+   const keys=spec.fields.filter(k=>d[k]!==undefined),actor=spec.actor===undefined?"created_by":spec.actor,cols=["company_id",...(actor?[actor]:[]),...keys],vals=[company,...(actor?[user.id]:[]),...keys.map(k=>jsonFields.has(k)?JSON.stringify(d[k]):d[k])];
    const marks=vals.map((_,i)=>"$"+(i+1));for(let i=0;i<keys.length;i++)if(jsonFields.has(keys[i]))marks[i+2]+="::jsonb";
    const r=await c.query("INSERT INTO "+spec.table+"("+cols.join(",")+") VALUES("+marks.join(",")+") RETURNING *",vals);return sendJson(res,201,{data:r.rows[0]});
   }
