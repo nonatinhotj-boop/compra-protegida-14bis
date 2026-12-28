@@ -83,11 +83,17 @@ module.exports = async function handler(req, res) {
       const reset = (await db().query("SELECT user_id FROM app_password_resets WHERE token_hash=$1 AND expires_at>now() AND used_at IS NULL", [hash(token)])).rows[0];
       if (!reset) return sendJson(res, 400, { error: "Link de recuperação inválido ou expirado. Solicite outro." });
       const encoded = passwordHash(password).encoded;
-      await db().query("BEGIN");
-      await db().query("UPDATE app_users SET password_hash=$2,updated_at=now() WHERE id=$1", [reset.user_id, encoded]);
-      await db().query("UPDATE app_password_resets SET used_at=now() WHERE token_hash=$1", [hash(token)]);
-      await db().query("DELETE FROM app_sessions WHERE user_id=$1", [reset.user_id]);
-      await db().query("COMMIT");
+      const resetClient = await db().connect();
+      try {
+        await resetClient.query("BEGIN");
+        await resetClient.query("UPDATE app_users SET password_hash=$2,updated_at=now() WHERE id=$1", [reset.user_id, encoded]);
+        await resetClient.query("UPDATE app_password_resets SET used_at=now() WHERE token_hash=$1", [hash(token)]);
+        await resetClient.query("DELETE FROM app_sessions WHERE user_id=$1", [reset.user_id]);
+        await resetClient.query("COMMIT");
+      } catch (error) {
+        await resetClient.query("ROLLBACK");
+        throw error;
+      } finally { resetClient.release(); }
       return sendJson(res, 200, { ok: true, message: "Senha redefinida. Entre novamente." });
     }
     return sendJson(res, 400, { error: "Ação de autenticação desconhecida." });
