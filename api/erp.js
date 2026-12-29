@@ -9,7 +9,7 @@ const RESOURCES = {
  sales:{table:"erp_sales",fields:["branch_id","customer_id","status","subtotal","discount","total","sold_at"],required:["status"]},
  sale_items:{table:"erp_sale_items",actor:null,updated:false,branch:false,fields:["sale_id","product_id","description","quantity","unit_price","discount","total"],required:["sale_id","product_id","description","quantity","unit_price","total"]},
  cash_sessions:{table:"erp_cash_sessions",actor:"opened_by",updated:false,order:"opened_at DESC",fields:["branch_id","opening_amount","status"],required:["branch_id"]},
- cash_movements:{table:"erp_cash_movements",fields:["branch_id","cash_session_id","sale_id","movement_type","payment_method","amount","notes"],required:["branch_id","cash_session_id","movement_type","payment_method","amount"]},
+ cash_movements:{table:"erp_cash_movements",updated:false,fields:["branch_id","cash_session_id","sale_id","movement_type","payment_method","amount","notes"],required:["branch_id","cash_session_id","movement_type","payment_method","amount"]},
  financial_accounts:{table:"erp_financial_accounts",actor:null,updated:false,order:"name",fields:["branch_id","name","account_type","opening_balance","status"],required:["name","account_type"]},
  financial_entries:{table:"erp_financial_entries",fields:["branch_id","account_id","entry_type","description","amount","status","due_date","settled_at","document_ref","notes"],required:["entry_type","description","amount"]}
 };
@@ -84,7 +84,7 @@ module.exports=async function(req,res){
    const marks=vals.map((_,i)=>"$"+(i+1));for(let i=0;i<keys.length;i++)if(jsonFields.has(keys[i]))marks[i+2]+="::jsonb";
    const r=await c.query("INSERT INTO "+spec.table+"("+cols.join(",")+") VALUES("+marks.join(",")+") RETURNING *",vals);return sendJson(res,201,{data:r.rows[0]});
   }
-  if(req.method==="PATCH"&&resource==="stock_movements")return sendJson(res,409,{error:"Movimentações de estoque são históricas e não podem ser editadas. Registre um ajuste ou movimento de estorno."});
+  if(req.method==="PATCH"&&["stock_movements","cash_movements"].includes(resource))return sendJson(res,409,{error:"Movimentações de estoque e caixa são históricas e não podem ser editadas. Registre um ajuste, estorno ou lançamento corretivo."});
   if(req.method==="PATCH"){
    if(!validId(b.id))return sendJson(res,400,{error:"Identificador inválido."});
    const d=b.data||{};await validateReferences(c,company,resource,d);const keys=spec.fields.filter(k=>d[k]!==undefined);if(!keys.length)return sendJson(res,400,{error:"Nenhum campo válido para atualizar."});
