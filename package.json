@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build": "node scripts/check-syntax.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "prestart": "npm run build"
   }
 }
