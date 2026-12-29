@@ -65,7 +65,7 @@ module.exports=async function(req,res){
    if(req.method==="PATCH"&&validId(b.id)){const r=await c.query("UPDATE app_branches SET code=COALESCE($3,code),name=COALESCE($4,name),document=COALESCE($5,document),status=COALESCE($6,status),updated_at=now() WHERE company_id=$1 AND id=$2 RETURNING *",[company,b.id,b.code||null,b.name||null,b.document||null,b.status||null]);return sendJson(res,r.rowCount?200:404,{data:r.rows[0]||null});}
    return sendJson(res,405,{error:"Operação não permitida."});
   }
-  if(action==="permissions"&&req.method==="GET"){const r=await c.query("SELECT m.user_id,m.status,ro.code role_code,COALESCE(array_agg(p.permission_code) FILTER(WHERE p.permission_code IS NOT NULL),'{}') permissions FROM app_company_memberships m LEFT JOIN app_roles ro ON ro.id=m.role_id LEFT JOIN app_role_permissions p ON p.role_id=m.role_id WHERE m.company_id=$1 GROUP BY m.user_id,m.status,ro.code",[company]);return sendJson(res,200,{data:r.rows});}
+  if(action==="permissions"&&req.method==="GET"){if(!await can(c,m,"members.manage"))return sendJson(res,403,{error:"Somente administradores podem consultar usuários e permissões."});const r=await c.query("SELECT m.user_id,m.status,ro.code role_code,COALESCE(array_agg(p.permission_code) FILTER(WHERE p.permission_code IS NOT NULL),'{}') permissions FROM app_company_memberships m LEFT JOIN app_roles ro ON ro.id=m.role_id LEFT JOIN app_role_permissions p ON p.role_id=m.role_id WHERE m.company_id=$1 GROUP BY m.user_id,m.status,ro.code",[company]);return sendJson(res,200,{data:r.rows});}
   const resource=String(b.resource||"");
   if(action==="permissions")return sendJson(res,403,{error:"A edição de permissões exige um administrador da empresa e será habilitada após cadastro seguro de membros."});
   const spec=RESOURCES[resource];if(!spec)return sendJson(res,400,{error:"Módulo não reconhecido."});
@@ -84,6 +84,7 @@ module.exports=async function(req,res){
    const marks=vals.map((_,i)=>"$"+(i+1));for(let i=0;i<keys.length;i++)if(jsonFields.has(keys[i]))marks[i+2]+="::jsonb";
    const r=await c.query("INSERT INTO "+spec.table+"("+cols.join(",")+") VALUES("+marks.join(",")+") RETURNING *",vals);return sendJson(res,201,{data:r.rows[0]});
   }
+  if(req.method==="PATCH"&&resource==="stock_movements")return sendJson(res,409,{error:"Movimentações de estoque são históricas e não podem ser editadas. Registre um ajuste ou movimento de estorno."});
   if(req.method==="PATCH"){
    if(!validId(b.id))return sendJson(res,400,{error:"Identificador inválido."});
    const d=b.data||{};await validateReferences(c,company,resource,d);const keys=spec.fields.filter(k=>d[k]!==undefined);if(!keys.length)return sendJson(res,400,{error:"Nenhum campo válido para atualizar."});
