@@ -20,6 +20,18 @@ const server = http.createServer(async (req, res) => {
 
   if (url.pathname === '/healthz') return send(res, 200, 'ok');
 
+  if (url.pathname === '/readyz') {
+    try {
+      const { db, ensureSchema } = require('./lib/server');
+      await ensureSchema();
+      await db().query('SELECT 1');
+      return send(res, 200, JSON.stringify({ status: 'ready', database: 'connected', schema: 'ready' }), 'application/json; charset=utf-8');
+    } catch (error) {
+      console.error('14BIS readiness check failed:', error.message);
+      return send(res, 503, JSON.stringify({ status: 'not_ready', database: 'unavailable_or_schema_incomplete' }), 'application/json; charset=utf-8');
+    }
+  }
+
   if (url.pathname === '/api/auth' || url.pathname === '/api/erp') {
     req.query = Object.fromEntries(url.searchParams.entries());
     try {
