@@ -1,11 +1,11 @@
 # 14BIS
 
-Aplicação web do 14BIS hospedada na Vercel, com PostgreSQL gerenciado no Neon.
+Aplicação web do 14BIS hospedada no Render, com PostgreSQL gerenciado no Neon.
 
 ## Arquitetura definida
 
 - **Banco de dados:** Neon PostgreSQL. A variável `DATABASE_URL` é usada exclusivamente no backend.
-- **Hospedagem e API:** Vercel Functions em `/api`.
+- **Hospedagem e API:** serviço Node.js no Render (`server.js`), com rotas `/api/auth` e `/api/erp`.
 - **Interface:** `index.html` e `neon-client.js`.
 - **Autenticação:** serviço próprio do 14BIS, com senhas derivadas por scrypt e sessão em cookie HttpOnly.
 - **Dados:** registros isolados por usuário no PostgreSQL.
@@ -15,8 +15,8 @@ O projeto não usa Supabase. Não configurar nem conectar este repositório a um
 
 ## Variáveis de ambiente
 
-Obrigatória na Vercel:
-- `DATABASE_URL`: connection string do Neon, marcada como sensível/Secreto e configurada para Production. Para testar Preview, configurar também o ambiente Preview com a mesma connection string do Neon, sem expor o valor no código.
+Obrigatória no serviço Web do Render:
+- `DATABASE_URL`: connection string do Neon, marcada como sensível/Secreto e configurada para Production. Configure a variável no ambiente do serviço 14BIS-ERP, sem expor o valor no código.
 
 Nunca colocar a connection string no HTML, JavaScript do navegador, GitHub ou mensagens.
 
@@ -37,13 +37,13 @@ Os módulos funcionais existentes usam nomes lógicos como compras, ocorrências
 1. Trabalhar primeiro em branch separada.
 2. Validar API, login, criação de conta, isolamento entre duas contas, cadastros, sincronização, backup e anexos.
 3. Só integrar à `main` depois dos testes.
-4. A Vercel publica automaticamente a `main` em produção.
+4. O Render implanta automaticamente a branch configurada quando recebe novos commits.
 
 ## Limitações ainda a validar
 
 - A recuperação de senha por e-mail precisa de um provedor de envio configurado. Até lá, o endpoint informa claramente que o fluxo não está habilitado.
 - Planos comerciais, carteira/créditos e integrações externas precisam de configuração e validação próprias.
-- A migração de dados antigos que estejam apenas no Supabase não é automática; os dados locais do navegador também precisam ser avaliados antes de qualquer migração.
+- Dados antigos que não estejam no Neon não são migrados automaticamente; qualquer migração deve ser avaliada antes de alterar dados existentes.
 - O sistema não deve ser considerado pronto para produção até concluir os testes funcionais e de segurança descritos acima.
 
 ## Separação de projetos
